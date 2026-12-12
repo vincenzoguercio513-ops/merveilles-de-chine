@@ -44,15 +44,7 @@ def icon(name):
 
 
 # Logo : le pavillon du restaurant, toit de pagode vert, auvent rouge, balustrade blanche
-LOGO = """<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<path d="M2 21c6 .4 10-2 13.5-7.5L24 5l8.5 8.5C36 19 40 21.4 46 21c-3 1.6-6.5 2-9.5 1.6H11.5C8.5 23 5 22.6 2 21z" fill="#1f5a48"/>
-<path d="M24 9.5l5.2 5.6H18.8z" fill="#f4e8d0"/>
-<rect x="9.5" y="22.5" width="29" height="5" rx="1" fill="#b3221a"/>
-<rect x="11.5" y="27.5" width="25" height="11" fill="#f4e8d0" stroke="#74491b" stroke-width="1.2"/>
-<rect x="21" y="30" width="6" height="8.5" fill="#74491b"/>
-<path d="M5 38.5h38v3.5H5z" fill="#fffdf8" stroke="#74491b" stroke-width="1.1"/>
-<path d="M9 38.5v3.5M14 38.5v3.5M34 38.5v3.5M39 38.5v3.5" stroke="#74491b" stroke-width="1"/>
-</svg>"""
+LOGO = '<span class="seal" aria-hidden="true">龍</span>'
 
 
 def pagoda(x, y, s, color):
@@ -108,7 +100,7 @@ def head(title, desc, path):
 <meta property="og:image" content="{SITE}/assets/img/plats/canard.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/playfairsc-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lilitaone-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -268,7 +260,7 @@ def build_index():
     <div class="wrap">
       <div>
         <p class="hero__kicker">Restaurant chinois et thaï à Villecresnes</p>
-        <h1 id="titre">Les Merveilles de Chine</h1>
+        <h1 id="titre">Les Merveilles <span class="tilt">de Chine</span></h1>
         <p class="lead">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. À déguster dans notre pavillon, à emporter ou en livraison.</p>
         <div class="hero__actions">
           <a class="btn btn--lg" href="carte.html">{icon('book')}Voir la carte</a>
@@ -284,14 +276,19 @@ def build_index():
         {plate('v7', '', cls='p1', lazy=False)}
         {plate('n4b', '', cls='p2', lazy=False)}
         {plate('f1', '', cls='p3', lazy=False)}
-        <p class="plaque"><span>Canard laqué pékinois</span><strong>75 € pour 2</strong></p>
+        <p class="burst burst--hero"><span>Canard laqué<strong>75 €</strong>pour 2</span></p>
       </div>
     </div>
     {mountains('#f4e8d0')}
   </section>
 
-  <section id="commander" class="section section--tint" aria-labelledby="commander-titre">
-    <div class="wrap">
+
+  <div class="ribbons" aria-hidden="true">
+    <div class="ribbon ribbon--b"><div class="ribbon__track"><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i></div></div>
+    <div class="ribbon ribbon--a"><div class="ribbon__track"><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i></div></div>
+  </div>
+  <section id="commander" class="section" aria-labelledby="commander-titre">
+    <div class="wrap panel-red">
       <div class="section-head center reveal">
         <h2 id="commander-titre" class="section-title">Commander à emporter</h2>
         <p class="lead">Chaque plat de la carte a son numéro. Notez-le, appelez, c'est prêt.</p>
@@ -308,6 +305,7 @@ def build_index():
     <div class="wrap">
       <div class="section-head center reveal">
         <h2 id="plats-titre" class="section-title">Les plats qu'on commande le plus</h2>
+        <span class="burst burst--spin" aria-hidden="true"><span>Miam</span></span>
         <p class="lead">Un aperçu de la carte, du panier vapeur au bœuf tigre qui pleure.</p>
       </div>
       <div class="dishes-grid">
@@ -318,6 +316,7 @@ def build_index():
   </section>
 
   <section class="section section--tint" aria-labelledby="canard-titre">
+    <div class="echo" aria-hidden="true"><span>Canard laqué</span><span>Canard laqué</span><span>Canard laqué</span></div>
     <div class="wrap">
       <div class="duck">
         <div class="duck__img reveal">{wide('canard', 'Canard laqué pékinois entier, peau brillante et dorée', 779, 419)}</div>

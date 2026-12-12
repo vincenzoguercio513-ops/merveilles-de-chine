@@ -22,7 +22,9 @@
   --on-jade: #f4ebd6;
   --line: rgba(43, 31, 22, .14);
 
-  --f-title: "Playfair Display SC", Georgia, "Times New Roman", serif;
+  --f-title: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-brush: "Ma Shan Zheng", "KaiTi", "STKaiti", serif;
+  --brick: #b8432b;
   --f-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --r: 16px;
@@ -38,7 +40,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px)
 body { margin: 0; font: 400 1.0625rem/1.6 var(--f-body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--f-title); font-weight: 700; line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.02; text-transform: uppercase; margin: 0 0 .5em; text-wrap: balance; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -341,4 +343,79 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .carte-photos figure { width: calc((100% - 1.5rem) / 3); }
   .carte-photos img { width: 100%; height: auto; }
   .carte-photos figcaption { font-size: .8rem; }
+}
+
+/* ==========================================================================
+   Accents « affiche de cantine » : titres ronds en capitales, sceau,
+   bandeaux inclinés qui défilent, pastilles en étoile, rayons de soleil.
+   ========================================================================== */
+.section-title, .hero h1, .carte-hero h1, .duck h2 { color: var(--brick); letter-spacing: .005em; }
+.section-title--on-plaque { color: var(--plaque-text); }
+.step h3, .table-card h3, .info-card h3, .map__consent h3 { font-size: 1.3rem; }
+.dish h3, .facts b { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+.dish h3 { font-size: 1.15rem; line-height: 1.1; }
+.btn { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; border-radius: 8px; }
+.tabs a { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+.footer h2 { color: var(--gold); }
+
+/* Sceau 龍, le logo d'origine */
+.seal { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 9px; background: var(--red); color: #fff4e4; font-family: var(--f-brush); font-size: 1.75rem; line-height: 1; box-shadow: inset 0 0 0 2px rgba(255, 244, 228, .4); transform: rotate(-3deg); }
+.logo__name { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; color: var(--brick); letter-spacing: .01em; }
+.footer .seal { background: var(--red); }
+@media (max-width: 600px) { .seal { width: 38px; height: 38px; font-size: 1.45rem; } }
+
+/* Titre d'ouverture qui sautille */
+.hero h1 { font-size: clamp(3rem, 7.4vw, 5.6rem); }
+.tilt { display: inline-block; transform: rotate(-4deg) translate(.15em, .05em); color: var(--red); }
+
+/* Pastilles en étoile */
+.burst { --c: var(--red); position: relative; display: grid; place-items: center; width: 8.5rem; aspect-ratio: 1; margin: 0; color: #fff4e4; text-align: center; font: 400 1rem/1 var(--f-title); text-transform: uppercase; }
+.burst::before { content: ""; position: absolute; inset: 0; background: var(--c); clip-path: polygon(50% 0%, 57% 13%, 70% 4%, 72% 19%, 87% 15%, 83% 30%, 98% 32%, 89% 45%, 100% 55%, 87% 63%, 94% 77%, 79% 79%, 79% 94%, 65% 87%, 56% 100%, 47% 88%, 34% 97%, 31% 82%, 16% 86%, 19% 71%, 4% 67%, 13% 55%, 0% 44%, 13% 36%, 6% 22%, 21% 20%, 21% 5%, 35% 12%); }
+.burst > span { position: relative; display: grid; gap: .15rem; }
+.burst strong { font-weight: 400; font-size: 1.9rem; color: var(--gold); }
+.burst--hero { position: absolute; right: -2%; top: -2%; z-index: 4; transform: rotate(10deg); }
+.burst--spin { --c: transparent; width: 6.5rem; color: var(--brick); font-size: 1.15rem; margin-top: -.5rem; animation: spin 18s linear infinite; }
+.burst--spin::before { background: none; }
+.burst--spin::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 57,14 70,5 72,20 86,16 83,30 97,33 88,45 98,56 86,63 93,77 79,79 78,93 65,86 56,98 47,87 34,96 31,82 17,86 19,71 5,67 14,55 3,44 14,36 7,22 22,20 22,6 35,13' fill='none' stroke='%23b8432b' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Bandeaux inclinés qui défilent */
+.ribbons { position: relative; height: clamp(150px, 16vw, 210px); overflow: hidden; margin-top: -1px; background: var(--paper-2); }
+.ribbon { position: absolute; left: -5%; right: -5%; overflow: hidden; padding: .7rem 0; background: var(--red); color: #fff4e4; font: 400 clamp(1.4rem, 2.8vw, 2.1rem)/1 var(--f-title); text-transform: uppercase; white-space: nowrap; box-shadow: 0 10px 20px -14px rgba(60, 20, 10, .6); }
+.ribbon--a { top: 32%; transform: rotate(-3.5deg); z-index: 2; }
+.ribbon--b { top: 30%; transform: rotate(3deg); background: var(--paper); color: var(--brick); box-shadow: inset 0 0 0 2px rgba(184, 67, 43, .25); }
+.ribbon__track { display: inline-flex; align-items: center; gap: 1.4rem; animation: ribbon 48s linear infinite; }
+.ribbon--b .ribbon__track { animation-direction: reverse; animation-duration: 60s; }
+.ribbon__track i { width: .55em; height: .55em; flex: none; background: var(--gold); transform: rotate(45deg); }
+.ribbon--b .ribbon__track i { background: var(--brick); }
+@keyframes ribbon { to { transform: translateX(-33.333%); } }
+
+/* Panneau rouge pour commander */
+#commander { padding-top: clamp(2rem, 5vw, 3rem); background: var(--paper-2); }
+.panel-red { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 6vw, 4.5rem); border-radius: 22px; color: #fff4e4;
+  background: radial-gradient(120% 80% at 15% 10%, rgba(255, 255, 255, .09), transparent 55%), radial-gradient(90% 70% at 90% 100%, rgba(0, 0, 0, .14), transparent 60%), var(--brick); }
+.panel-red .section-title { color: #fff4e4; }
+.panel-red .lead { color: rgba(255, 244, 228, .85); }
+.panel-red .step { border: 0; }
+.panel-red .step::before { background: var(--gold); color: var(--bronze-dark); box-shadow: 0 0 0 5px var(--brick); }
+
+/* Rayons de soleil derrière les assiettes */
+.dish__img { width: 100%; padding: 12%; border-radius: 18px; overflow: hidden;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #c4482f 0deg 9deg, #b13a24 9deg 18deg); }
+.dish__img img { filter: drop-shadow(0 12px 14px rgba(40, 10, 5, .45)); }
+.dish__img .plaque { left: 8px; top: 8px; }
+.dishes-grid { gap: 2rem 1.25rem; }
+.section-head.center .burst--spin { position: absolute; right: max(1rem, calc(50% - 560px)); top: clamp(2.5rem, 7vw, 5rem); }
+@media (max-width: 760px) { .section-head.center .burst--spin { width: 4.5rem; font-size: .85rem; top: 1.5rem; right: .5rem; } }
+
+/* Mots en écho, en contour */
+.echo { display: grid; justify-items: center; margin-bottom: clamp(2rem, 4vw, 3rem); overflow: hidden; font: 400 clamp(2.6rem, 9vw, 7rem)/.95 var(--f-title); text-transform: uppercase; white-space: nowrap; }
+.echo span { color: transparent; -webkit-text-stroke: 1.5px var(--brick); }
+.echo span:nth-child(2) { color: var(--brick); -webkit-text-stroke: 0; transform: rotate(-2deg); }
+
+@media (prefers-reduced-motion: reduce) { .ribbon__track, .burst--spin { animation: none !important; } }
+@media (max-width: 600px) {
+  .burst--hero { width: 7.2rem; font-size: .82rem; right: 0; top: 0; }
+  .burst--hero strong { font-size: 1.5rem; }
+  .echo { font-size: 10.5vw; }
 }
