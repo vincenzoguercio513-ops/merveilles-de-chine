@@ -419,3 +419,28 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .burst--hero strong { font-size: 1.5rem; }
   .echo { font-size: 10.5vw; }
 }
+
+/* Ouverture : la photo des carpes koï du restaurant, comme sur leur site d'origine */
+.hero--koi { min-height: min(92vh, 860px); display: flex; align-items: center; padding: clamp(4rem, 9vw, 7rem) 0 clamp(8rem, 15vw, 12rem); color: #fff4e4; background: #12261f; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: 0; }
+.hero--koi::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(14, 24, 20, .82) 0%, rgba(14, 24, 20, .62) 45%, rgba(14, 24, 20, .15) 80%), linear-gradient(0deg, rgba(14, 24, 20, .35), transparent 40%); }
+.hero--koi .wrap { display: block; position: relative; z-index: 1; }
+.hero--koi .hero__text { max-width: 640px; }
+.hero--koi h1 { color: #fff4e4; text-shadow: 0 3px 18px rgba(0, 0, 0, .35); }
+.hero--koi .tilt { color: var(--gold); }
+.hero--koi .hero__kicker { color: var(--gold); }
+.hero--koi .lead { color: rgba(255, 244, 228, .9); }
+.hero--koi .hero__facts li { background: rgba(255, 244, 228, .12); border-color: rgba(255, 244, 228, .3); color: #fff4e4; backdrop-filter: blur(4px); }
+.hero--koi .hero__facts svg { color: var(--gold); }
+.hero--koi .mountains { z-index: 1; }
+.hero--koi .burst--hero { position: absolute; right: 2%; top: auto; bottom: -1rem; width: 9.5rem; }
+.btn--light { background: transparent; color: #fff4e4; border-color: rgba(255, 244, 228, .8); }
+.btn--light:hover { background: #fff4e4; color: var(--ink); border-color: #fff4e4; }
+@media (max-width: 860px) {
+  .hero--koi { min-height: auto; }
+  .hero--koi::before { background: linear-gradient(180deg, rgba(14, 24, 20, .55), rgba(14, 24, 20, .8)); }
+  .hero--koi .burst--hero { position: relative; right: auto; bottom: auto; margin: 2rem 0 0 auto; }
+}
+.hero--koi::before { z-index: 1; }
+.hero--koi .wrap, .hero--koi .mountains { z-index: 2; }
+@media (max-width: 860px) { .hero--koi::before { background: linear-gradient(180deg, rgba(14, 24, 20, .7), rgba(14, 24, 20, .85)); } }

@@ -256,15 +256,16 @@ def build_index():
         "",
     ) + header("home") + f"""
 <main id="main">
-  <section class="hero" aria-labelledby="titre">
+  <section class="hero hero--koi" aria-labelledby="titre">
+    <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" fetchpriority="high">
     <div class="wrap">
-      <div>
+      <div class="hero__text">
         <p class="hero__kicker">Restaurant chinois et thaï à Villecresnes</p>
         <h1 id="titre">Les Merveilles <span class="tilt">de Chine</span></h1>
         <p class="lead">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. À déguster dans notre pavillon, à emporter ou en livraison.</p>
         <div class="hero__actions">
           <a class="btn btn--lg" href="carte.html">{icon('book')}Voir la carte</a>
-          <a class="btn btn--line btn--lg" href="{TEL}">{icon('phone')}{PHONE}</a>
+          <a class="btn btn--light btn--lg" href="{TEL}">{icon('phone')}{PHONE}</a>
         </div>
         <ul class="hero__facts">
           <li>{icon('chair')}Sur place et terrasse</li>
@@ -272,14 +273,9 @@ def build_index():
           <li>{icon('truck')}Livraison</li>
         </ul>
       </div>
-      <div class="plates" aria-hidden="true">
-        {plate('v7', '', cls='p1', lazy=False)}
-        {plate('n4b', '', cls='p2', lazy=False)}
-        {plate('f1', '', cls='p3', lazy=False)}
-        <p class="burst burst--hero"><span>Canard laqué<strong>75 €</strong>pour 2</span></p>
-      </div>
+      <p class="burst burst--hero"><span>Canard laqué<strong>75 €</strong>pour 2</span></p>
     </div>
-    {mountains('#f4e8d0')}
+    {mountains('#f4e8d0', layers=('rgba(244,232,208,.35)', 'rgba(244,232,208,.6)', 'rgba(244,232,208,.85)'), pag='rgba(244,232,208,.5)', birds=False)}
   </section>
 
 
