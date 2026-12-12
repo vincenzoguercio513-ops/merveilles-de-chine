@@ -1,7 +1,7 @@
-"""Génère index.html et carte.html à partir de data/menu.json.
+"""Génère index.html, carte.html et confidentialite.html à partir de data/menu.json.
 
 Usage : python tools/build.py
-Pour modifier un prix ou un plat, éditez data/menu.json puis relancez ce script.
+Pour changer un prix ou un plat : modifier data/menu.json puis relancer ce script.
 """
 import json
 from html import escape as e
@@ -9,49 +9,90 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data/menu.json").read_text(encoding="utf-8"))
-CREDITS = json.loads((ROOT / "assets/credits.json").read_text(encoding="utf-8"))
+SITE = "https://merveilles-de-chine.onrender.com"
 
 PHONE = "01 45 69 51 61"
 TEL = "tel:+33145695161"
 ADDRESS = "2 avenue du Maréchal de Lattre de Tassigny"
 CITY = "94440 Villecresnes"
 MAPS = "https://maps.app.goo.gl/XT6tvj67gV193KpM7"
-DISHES_COUNT = sum(len(s["items"]) for s in DATA["sections"])
+MAP_EMBED = "https://www.google.com/maps?q=Les+Merveilles+de+Chine,+2+Avenue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny,+94440+Villecresnes&amp;output=embed"
 
-I = {
+ITEMS = {i[0]: i for s in DATA["sections"] for i in s["items"]}
+COUNT = len(ITEMS)
+
+# ------------------------------------------------------------------ icônes
+ICONS = {
     "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
     "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     "pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-    "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
-    "pot": '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
-    "star": '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     "menu": '<line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>',
     "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-    "steam": '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
     "bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
-    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-    "leaf": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
-    "smile": '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
-    "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-    "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-    "print": '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+    "truck": '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    "chair": '<path d="M3 11h18"/><path d="M5 11V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 11v10"/><path d="M19 11v10"/><path d="M8 15h8"/>',
+    "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
 }
+CHILI = ('<svg class="chili" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.6 3.2c.5-.6 1.4-.4 1.6.3.2.6.7 1.1 1.3 1.3 1.6.6 2.6 2.4 2.1 4.2-1.6 6.3-7.6 11.4-14.7 11.9-1.6.1-2.6-1.7-1.6-3 1-1.2 2.6-1.6 4-2.4 2.6-1.4 4.2-4 4.6-6.9.1-.9.7-1.6 1.6-1.9.4-.1.8-.4 1-.8.3-.9.1-1.8.1-2.7z"/>'
+         '<path fill="none" stroke="#1f5a48" stroke-width="1.8" stroke-linecap="round" d="M17.4 4.4c.6-1 1.6-1.6 2.8-1.6"/></svg>')
 
 
-def icon(name, cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return (f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{I[name]}</svg>')
+def icon(name):
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
 
 
-def img(name, alt, cls="", w=900, h=600, lazy=True, sizes="(max-width: 760px) 100vw, 50vw"):
-    c = f' class="{cls}"' if cls else ""
-    load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'<img{c} src="assets/img/{name}.webp" alt="{e(alt)}" width="{w}" height="{h}"{load}>'
+# Logo : le pavillon du restaurant, toit de pagode vert, auvent rouge, balustrade blanche
+LOGO = """<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<path d="M2 21c6 .4 10-2 13.5-7.5L24 5l8.5 8.5C36 19 40 21.4 46 21c-3 1.6-6.5 2-9.5 1.6H11.5C8.5 23 5 22.6 2 21z" fill="#1f5a48"/>
+<path d="M24 9.5l5.2 5.6H18.8z" fill="#f4e8d0"/>
+<rect x="9.5" y="22.5" width="29" height="5" rx="1" fill="#b3221a"/>
+<rect x="11.5" y="27.5" width="25" height="11" fill="#f4e8d0" stroke="#74491b" stroke-width="1.2"/>
+<rect x="21" y="30" width="6" height="8.5" fill="#74491b"/>
+<path d="M5 38.5h38v3.5H5z" fill="#fffdf8" stroke="#74491b" stroke-width="1.1"/>
+<path d="M9 38.5v3.5M14 38.5v3.5M34 38.5v3.5M39 38.5v3.5" stroke="#74491b" stroke-width="1"/>
+</svg>"""
 
 
-def head(title, desc, canonical):
+def pagoda(x, y, s, color):
+    """Silhouette de pagode à cinq toits, comme sur les fonds de la carte imprimée."""
+    parts = [f'<g transform="translate({x} {y}) scale({s})" fill="{color}">', '<rect x="-1" y="-74" width="2" height="10"/>']
+    yy = -64
+    for i in range(5):
+        w = 12 + i * 4
+        parts.append(f'<path d="M{-w} {yy + 8} Q0 {yy - 2} {w} {yy + 8} L{w - 4} {yy + 6} H{-w + 4} Z"/>')
+        parts.append(f'<rect x="{-w + 6}" y="{yy + 6}" width="{2 * w - 12}" height="7"/>')
+        yy += 13
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def mountains(front, layers=("#ece0c8", "#e2d3b6", "#d8c7a6"), pag="#c4b08c", birds=True):
+    """Montagnes à l'encre, en couches, avec une pagode et des oiseaux."""
+    l1, l2, l3 = layers
+    b = ('<g fill="none" stroke="#b9a684" stroke-width="2" stroke-linecap="round">'
+         '<path d="M250 52q8-7 16 0q8-7 16 0"/><path d="M296 38q6-5 12 0q6-5 12 0"/><path d="M226 70q5-4 10 0q5-4 10 0"/></g>') if birds else ""
+    return f"""<svg class="mountains" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+{b}
+<path d="M0 150C90 120 150 70 230 96s120 54 200 30 140-80 230-60 130 70 220 52 150-90 250-70 120 60 210 44 80-20 100-24V240H0z" fill="{l1}"/>
+{pagoda(1168, 150, 1.05, pag)}
+<path d="M0 178c120-30 210-62 330-34s150 40 250 22 170-66 300-40 160 54 280 40 190-40 280-24V240H0z" fill="{l2}"/>
+<path d="M0 206c160-24 300-40 470-16s250 22 380 6 240-38 380-20 150 18 210 14V240H0z" fill="{l3}"/>
+<path d="M0 226c220-14 460-22 720-10s520 12 720 0V240H0z" fill="{front}"/>
+</svg>"""
+
+
+def head(title, desc, path):
+    ld = {
+        "@context": "https://schema.org", "@type": "Restaurant", "name": "Les Merveilles de Chine",
+        "servesCuisine": ["Chinoise", "Thaïlandaise"], "priceRange": "€€", "telephone": "+33145695161",
+        "url": SITE + "/", "menu": SITE + "/carte.html", "acceptsReservations": "True",
+        "address": {"@type": "PostalAddress", "streetAddress": ADDRESS, "postalCode": "94440", "addressLocality": "Villecresnes", "addressCountry": "FR"},
+        "geo": {"@type": "GeoCoordinates", "latitude": 48.7278844, "longitude": 2.5366183},
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": o, "closes": c}
+                                      for o, c in (("11:45", "14:30"), ("18:30", "22:30"))],
+    }
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -59,84 +100,76 @@ def head(title, desc, canonical):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#0f1d1a">
-<link rel="canonical" href="{canonical}">
-<meta property="og:type" content="restaurant">
+<meta name="theme-color" content="#1f5a48">
+<link rel="canonical" href="{SITE}/{path}">
+<meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="assets/img/koi-1920.webp">
+<meta property="og:image" content="{SITE}/assets/img/plats/canard.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/playfair-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/karla-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfairsc-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script type="application/ld+json">
-{json.dumps({
-    "@context": "https://schema.org", "@type": "Restaurant", "name": "Les Merveilles de Chine",
-    "servesCuisine": ["Chinoise", "Thaïlandaise"], "priceRange": "€€", "telephone": "+33145695161",
-    "address": {"@type": "PostalAddress", "streetAddress": ADDRESS, "postalCode": "94440", "addressLocality": "Villecresnes", "addressCountry": "FR"},
-    "hasMenu": "carte.html", "acceptsReservations": "True",
-    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": o, "closes": c} for o, c in (("11:45", "14:30"), ("18:30", "22:30"))],
-}, ensure_ascii=False)}
-</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">Aller au contenu</a>
 """
 
 
-def header(active, solid=False):
+def header(active):
+    def link(label, href, key):
+        cur = ' aria-current="page"' if key == active else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
     home = "" if active == "home" else "index.html"
-    links = [("La maison", f"{home}#maison"), ("Signatures", f"{home}#signatures"), ("Menus", "carte.html#menus"), ("Infos", f"{home}#infos")]
-    nav = "".join(f'<a href="{h}">{t}</a>' for t, h in links)
-    carte_cur = ' aria-current="page"' if active == "carte" else ""
-    return f"""<header class="site-header{' site-header--solid' if solid else ''}">
-  <div class="container">
-    <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil">
-      <span class="seal brush" aria-hidden="true">龍</span>
-      <span class="brand__name">Les Merveilles de Chine<small>Villecresnes</small></span>
+    return f"""<div class="topbar">
+  <div class="wrap">
+    <p class="status" data-status style="margin:0"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche, midi et soir</span></p>
+    <p style="margin:0">Réservation et commande : <a href="{TEL}">{PHONE}</a></p>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Les Merveilles de Chine, retour à l'accueil">
+      {LOGO}
+      <span><span class="logo__name">Les Merveilles de Chine</span><span class="logo__sub">Restaurant chinois et thaï à Villecresnes</span></span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{icon('menu')}</button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{icon('menu')}</button>
     <nav id="nav" class="nav" aria-label="Navigation principale">
-      {nav}
-      <div class="nav__cta">
-        <a class="btn btn--gold" href="carte.html"{carte_cur}>{icon('book')}La carte</a>
-        <a class="btn" href="{TEL}">{icon('phone')}Réserver</a>
-      </div>
+      {link('Accueil', 'index.html', 'home')}
+      {link('La carte', 'carte.html', 'carte')}
+      <a href="carte.html#menus">Menus</a>
+      <a href="{home}#commander">À emporter</a>
+      <a href="{home}#infos">Infos</a>
+      <a class="btn" href="{TEL}">{icon('phone')}Appeler</a>
     </nav>
   </div>
 </header>
 """
 
 
-HOURS = f"""<table class="hours">
-  <caption class="sr-only">Horaires d'ouverture</caption>
-  <tbody>
-    <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
-    <tr data-day="2,3,4,5,6,0"><th scope="row">Du mardi au dimanche</th><td>11h45 à 14h30, puis 18h30 à 22h30</td></tr>
-  </tbody>
-</table>"""
-
-
 def footer():
-    return f"""<footer class="site-footer">
-  <div class="container">
+    return f"""<footer class="footer">
+  {mountains('#1f5a48', layers=('#e7dac0', '#3a7562', '#2a6653'), pag='#c9b38c', birds=False).replace('class="mountains"', 'class="mountains" style="background:var(--paper)"')}
+  <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html"><span class="seal brush" aria-hidden="true">龍</span><span class="brand__name">Les Merveilles de Chine<small>Villecresnes</small></span></a>
-        <p>Cuisine chinoise et thaïlandaise, bouchées vapeur, plats sur fonte et canard laqué pékinois. Sur place, à emporter et en livraison.</p>
+        <a class="logo" href="index.html">{LOGO}<span><span class="logo__name">Les Merveilles de Chine</span><span class="logo__sub">Restaurant chinois et thaï à Villecresnes</span></span></a>
+        <p>Sur place, à emporter et en livraison. Réservation conseillée pour le canard laqué et les fondues.</p>
       </div>
       <div>
-        <h4>Nous trouver</h4>
+        <h2>Nous trouver</h2>
         <ul>
-          <li>{ADDRESS}<br>{CITY}</li>
-          <li><a href="{MAPS}" target="_blank" rel="noopener">Itinéraire Google Maps</a></li>
+          <li>{ADDRESS}</li>
+          <li>{CITY}</li>
+          <li><a href="{MAPS}" target="_blank" rel="noopener">Itinéraire</a></li>
           <li><a href="{TEL}">{PHONE}</a></li>
         </ul>
       </div>
       <div>
-        <h4>Horaires</h4>
+        <h2>Horaires</h2>
         <ul>
           <li>Du mardi au dimanche</li>
           <li>Midi : 11h45 à 14h30</li>
@@ -146,13 +179,13 @@ def footer():
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Les Merveilles de Chine. Tous droits réservés.</span>
-      <span><a href="carte.html">La carte</a> · <a href="credits.html">Confidentialité et crédits</a> · <button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
+      <span>© <span data-year>2026</span> Les Merveilles de Chine</span>
+      <span><a href="carte.html">La carte</a> · <a href="confidentialite.html">Confidentialité</a> · <button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
     </div>
   </div>
 </footer>
-<div class="mobile-bar" aria-label="Actions rapides">
-  <a class="btn btn--gold" href="carte.html">{icon('book')}La carte</a>
+<div class="mobile-bar">
+  <a class="btn btn--bronze" href="carte.html">{icon('book')}La carte</a>
   <a class="btn" href="{TEL}">{icon('phone')}Appeler</a>
 </div>
 <script src="assets/js/main.js" defer></script>
@@ -161,191 +194,212 @@ def footer():
 """
 
 
-def menu_card(m, teaser=False):
-    feat = " menu-card--featured" if m.get("featured") else ""
-    per = f'<small>{e(m["per"])}</small>' if m.get("per") else ""
-    dl = "".join(
-        f'<div><dt>{e(k)}</dt><dd><ul>{"".join(f"<li>{e(x)}</li>" for x in v)}</ul></dd></div>' for k, v in m["courses"]
-    )
-    tag = "a" if teaser else "article"
-    href = ' href="carte.html#menus"' if teaser else ""
-    return f"""<{tag} class="menu-card{feat} reveal"{href}>
-  <span class="menu-card__tag">{e(m['tag'])}</span>
-  <h3>{e(m['name'])}</h3>
-  <p class="menu-card__price">{m['price']}<sup>€</sup>{per}</p>
-  <dl>{dl}</dl>
-</{tag}>"""
+def plate(name, alt, size=408, cls="", lazy=True):
+    load = ' loading="lazy" decoding="async"' if lazy else ""
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="assets/img/plats/{name}.webp" alt="{e(alt)}" width="{size}" height="{size}"{load}>'
 
 
-# --------------------------------------------------------------------- index
+def wide(name, alt, w, h, lazy=True):
+    load = ' loading="lazy" decoding="async"' if lazy else ""
+    return f'<img src="assets/img/plats/{name}.webp" alt="{e(alt)}" width="{w}" height="{h}"{load}>'
+
+
+WAVE = '<svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18C60 0 120 30 200 16S330 2 400 20V34H0z" fill="currentColor"/></svg>'
+
+
+def menu_sheet(m):
+    body = "".join(
+        f'<h4>{e(k)}</h4><ul>' + "".join(
+            (f'<li><b>{e(x.split(" ", 1)[0])}</b>{e(x.split(" ", 1)[1])}</li>' if x.split(" ", 1)[0] in ITEMS else f"<li>{e(x)}</li>")
+            for x in v) + "</ul>"
+        for k, v in m["courses"])
+    pic = {"hargow": ("Raviolis aux crevettes en panier vapeur", 784, 245), "shumai": ("Bouchées aux crevettes à la vapeur", 759, 285)}[m["photo"]]
+    return f"""<article class="menu-sheet reveal">
+  <div class="menu-sheet__photo">{wide(m['photo'], pic[0], pic[1], pic[2])}{WAVE}</div>
+  <div class="menu-sheet__head"><p class="plaque" style="margin:0"><span>{m['code']}</span><span>{e(m['name'])}</span><span>{m['price']},00 €</span></p></div>
+  <div class="menu-sheet__body">{body}</div>
+</article>"""
+
+
+def table_card(s):
+    pics = {"fondue": ("Légumes, champignons et fruits de mer de la fondue", 784, 262), "langouste": ("Deux queues de langouste", 799, 389), "canard": ("Canard laqué pékinois entier", 779, 419)}
+    alt, w, h = pics[s["photo"]]
+    per = f'<span>{e(s["per"])}</span>' if s["per"] else "<span>réservation conseillée</span>"
+    return f"""<article class="table-card reveal">
+  {wide(s['photo'], alt, w, h)}
+  <div class="table-card__body">
+    <p class="plaque plaque--sm" style="align-self:flex-start;margin:0 0 .4rem">{s['code']}</p>
+    <h3>{e(s['name'])}</h3>
+    <p>{e(s['text'])}</p>
+    <div class="table-card__price"><strong>{s['price']},00 €</strong>{per}</div>
+  </div>
+</article>"""
+
+
+HOURS = """<table class="hours">
+  <caption class="sr-only">Horaires d'ouverture</caption>
+  <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+  <tr data-day="2,3,4,5,6,0"><th scope="row">Du mardi au dimanche</th><td>11h45 à 14h30<br>18h30 à 22h30</td></tr>
+</table>"""
+
+
+# ------------------------------------------------------------------ accueil
 def build_index():
-    sig = [
-        ("dish--xl", "canard-laque", "Canard laqué pékinois en crêpe de riz", "Canard laqué pékinois", "Servi en trois services, à partager à deux.", "59,90 €", "Signature", 800, 600),
-        ("dish--tall", "nouilles", "Nouilles sautées au wok", "Nouilles sautées du chef", "Crevettes, bœuf et poulet, saisis au wok.", "8,00 €", None, 900, 1200),
-        ("", "dimsum", "Raviolis aux crevettes dans un panier vapeur", "Assortiment à la vapeur", "Raviolis, bouchées et boules de cristal.", "5,50 €", None, 900, 600),
-        ("", "homard-maison", "Homard au sel et poivre servi par la maison", "Homard sel & poivre", "Ou à la vapeur, selon votre envie.", "29,00 €", "Photo maison", 563, 334),
-        ("", "boeuf-fonte", "Bœuf grésillant sur plat en fonte", "Bœuf citronnelle sur fonte", "Servi grésillant à table. Épicé.", "11,00 €", None, 900, 600),
-    ]
-    cards = []
-    for i, (cls, im, alt, t, d, p, chip, w, h) in enumerate(sig):
-        chip_html = f'<span class="chip">{icon("star")}{chip}</span>' if chip else ""
-        cards.append(f"""<article class="dish {cls} reveal reveal-d{i % 3}">
-  {img(im, alt, w=w, h=h, sizes="(max-width: 960px) 100vw, 60vw")}
-  <div class="dish__body"><div>{chip_html}<h3>{t}</h3><p>{d}</p></div><span class="price-tag">{p}</span></div>
-</article>""")
-    teaser_menus = [m for m in DATA["menus"] if m["name"] in ("Menu Conseillé", "Menu du Chef", "Menu Thaï Fruits de mer", "Menu Gastronomique")]
+    featured = ["V7", "17", "1C", "N4B", "50", "23", "33", "F1"]
+    dishes = []
+    for code in featured:
+        c, name, en, price, *o = ITEMS[code]
+        dishes.append(f"""<a class="dish reveal" href="carte.html#{code}">
+  <div class="dish__img">{plate((o[0]['photo']), name)}<span class="plaque plaque--sm">{c}</span></div>
+  <h3>{e(name)}</h3>
+  <span class="dish__price">{price} €</span>
+</a>""")
+    s1 = DATA["specials"][0]
+    others = DATA["specials"][1:]
 
     html = head(
         "Les Merveilles de Chine, restaurant chinois et thaï à Villecresnes",
-        "Restaurant chinois et thaïlandais à Villecresnes : bouchées vapeur, plats sur fonte, fruits de mer et canard laqué pékinois. Ouvert du mardi au dimanche. Réservation au 01 45 69 51 61.",
-        "https://merveilles-de-chine.onrender.com/",
+        "Restaurant chinois et thaï à Villecresnes : vapeurs, plats sur plaque chauffante, fruits de mer, canard laqué pékinois et fondues. Sur place, à emporter et en livraison. 01 45 69 51 61.",
+        "",
     ) + header("home") + f"""
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media">
-      <img src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" fetchpriority="high">
-    </div>
-    <div class="container hero__inner">
-      <div class="hero__copy">
-        <p class="status" data-status role="status"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche, midi et soir</span></p>
-        <h1 id="hero-title" class="display">Cuisine chinoise et thaïlandaise à Villecresnes</h1>
-        <p class="hero__lead">Bouchées vapeur cuites minute, plats grésillants sur fonte, Saint-Jacques au wok et canard laqué pékinois en trois services. Une salle calme et climatisée, pour le déjeuner comme pour le dîner.</p>
+  <section class="hero" aria-labelledby="titre">
+    <div class="wrap">
+      <div>
+        <p class="hero__kicker">Restaurant chinois et thaï à Villecresnes</p>
+        <h1 id="titre">Les Merveilles de Chine</h1>
+        <p class="lead">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. À déguster dans notre pavillon, à emporter ou en livraison.</p>
         <div class="hero__actions">
-          <a class="btn btn--gold btn--lg" href="carte.html">{icon('book')}Découvrir la carte</a>
-          <a class="btn btn--ghost btn--lg" href="{TEL}">{icon('phone')}Réserver · {PHONE}</a>
+          <a class="btn btn--lg" href="carte.html">{icon('book')}Voir la carte</a>
+          <a class="btn btn--line btn--lg" href="{TEL}">{icon('phone')}{PHONE}</a>
         </div>
+        <ul class="hero__facts">
+          <li>{icon('chair')}Sur place et terrasse</li>
+          <li>{icon('bag')}À emporter</li>
+          <li>{icon('truck')}Livraison</li>
+        </ul>
       </div>
-      <p class="hero__vertical brush" aria-hidden="true">中華美味</p>
+      <div class="plates" aria-hidden="true">
+        {plate('v7', '', cls='p1', lazy=False)}
+        {plate('n4b', '', cls='p2', lazy=False)}
+        {plate('f1', '', cls='p3', lazy=False)}
+        <p class="plaque"><span>Canard laqué pékinois</span><strong>75 € pour 2</strong></p>
+      </div>
+    </div>
+    {mountains('#f4e8d0')}
+  </section>
+
+  <section id="commander" class="section section--tint" aria-labelledby="commander-titre">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2 id="commander-titre" class="section-title">Commander à emporter</h2>
+        <p class="lead">Chaque plat de la carte a son numéro. Notez-le, appelez, c'est prêt.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><h3>Choisissez</h3><p>Parcourez <a href="carte.html">la carte</a> et notez les numéros des plats qui vous font envie.</p><span class="code-sample" aria-hidden="true"><span>V7</span><span>43</span><span>F23</span></span></li>
+        <li class="step reveal"><h3>Appelez</h3><p>Passez commande au <a href="{TEL}">{PHONE}</a> pendant nos heures d'ouverture, midi et soir.</p></li>
+        <li class="step reveal"><h3>Régalez-vous</h3><p>Retirez votre commande au restaurant, ou faites-vous livrer à Villecresnes, Mandres-les-Roses, Marolles-en-Brie ou Santeny (dès 30 €).</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="maison" class="section" aria-labelledby="maison-title">
-    <div class="container maison">
-      <div class="maison__media reveal">
-        {img('dimsum', 'Raviolis aux crevettes translucides dans un panier vapeur en bambou', 'photo-main', 900, 600)}
-        {img('soupe-maison', 'Soupe de raviolis maison à la ciboulette, servie dans un bol blanc', 'photo-inset', 516, 292)}
-        <span class="seal seal-big brush" aria-hidden="true">龍</span>
+  <section class="section" aria-labelledby="plats-titre">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2 id="plats-titre" class="section-title">Les plats qu'on commande le plus</h2>
+        <p class="lead">Un aperçu de la carte, du panier vapeur au bœuf tigre qui pleure.</p>
       </div>
-      <div class="reveal reveal-d1">
-        <h2 id="maison-title" class="h2">Une cuisine de tradition, généreuse et parfumée</h2>
-        <p class="lead">Aux Merveilles de Chine, la carte voyage de Canton à Pékin et jusqu'en Thaïlande : vapeur délicate, wok ardent, basilic et citronnelle. Une adresse familiale où l'on vient pour la fraîcheur des plats et la gentillesse du service.</p>
-        <ul class="pillars">
-          <li><div><h3>La vapeur, notre fierté</h3><p>Raviolis aux crevettes, boules de cristal, bouchées pékinoises : nos clients les citent en premier.</p></div></li>
-          <li><div><h3>Le grésillement de la fonte</h3><p>Bœuf, canard, gambas ou Saint-Jacques arrivent à table encore crépitants sur leur plat en fonte.</p></div></li>
-          <li><div><h3>Une touche de Thaïlande</h3><p>Basilic thaï, citronnelle, soupe et salade relevées : deux menus thaï dédiés.</p></div></li>
+      <div class="dishes-grid">
+        {''.join(dishes)}
+      </div>
+      <div class="more"><a class="btn btn--bronze btn--lg" href="carte.html">{icon('book')}Toute la carte, {COUNT} plats</a></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="canard-titre">
+    <div class="wrap">
+      <div class="duck">
+        <div class="duck__img reveal">{wide('canard', 'Canard laqué pékinois entier, peau brillante et dorée', 779, 419)}</div>
+        <div class="reveal">
+          <p class="plaque plaque--sm" style="margin:0 0 1rem">S1</p>
+          <h2 id="canard-titre">Le canard laqué pékinois, en trois services</h2>
+          <p>Servi à l'origine à la cour impériale des Ming, le canard est tranché en fines lamelles pour allier chair tendre et peau croustillante.</p>
+          <div class="price-line"><strong>75,00 €</strong><span>le demi canard, pour 2 personnes</span></div>
+          <ol class="services">
+            <li><b>1</b><span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</span></li>
+            <li><b>2</b><span>Le canard sauté à la sauce de votre choix (gingembre et ciboulette, basilic, saté ou citronnelle), avec nouilles aux légumes, riz cantonais ou riz rouge.</span></li>
+            <li><b>3</b><span>Le bouillon de canard.</span></li>
+          </ol>
+          <a class="btn btn--lg" href="{TEL}">{icon('phone')}Réserver le canard</a>
+          <p class="note" style="margin-top:.8rem">Réservation conseillée.</p>
+        </div>
+      </div>
+      <div class="tables">
+        {''.join(table_card(s) for s in others)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="menus-titre">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2 id="menus-titre" class="section-title">Nos menus</h2>
+        <p class="lead">Une entrée, un plat, un accompagnement et un dessert, au choix.</p>
+      </div>
+      <div class="menus">
+        {''.join(menu_sheet(m) for m in DATA['menus'])}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="maison-titre">
+    <div class="wrap maison">
+      <div class="moon reveal"><img src="assets/img/koi-960.webp" alt="Carpes koï orange, blanches et dorées dans l'eau verte du bassin" width="960" height="640" loading="lazy" decoding="async"></div>
+      <div class="reveal">
+        <h2 id="maison-titre" class="section-title">Un pavillon, un bassin de koï</h2>
+        <p class="lead">On nous reconnaît de loin, avenue du Maréchal de Lattre de Tassigny : un pavillon coiffé d'un toit de pagode vert, un auvent rouge et une terrasse bordée de balustres blancs, gardée par deux lions.</p>
+        <p>À l'intérieur, les carpes koï nagent dans leur bassin, les tables sont dressées de nappes blanches et la salle reste calme, pour un déjeuner rapide comme pour un dîner en famille.</p>
+        <ul class="facts">
+          <li><b>Terrasse</b><span>aux beaux jours</span></li>
+          <li><b>Salle climatisée</b><span>accessible aux personnes à mobilité réduite</span></li>
+          <li><b>Paiement</b><span>CB, espèces, tickets restaurant</span></li>
+          <li><b>Livraison</b><span>dès 30 € dans quatre communes</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="signatures" class="section section--sepia" aria-labelledby="sig-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="sig-title" class="h2">Les plats qu'on vient chercher</h2>
-          <p class="lead">Une sélection de la carte, des bouchées vapeur aux grandes pièces à partager.</p>
-        </div>
-        <a class="btn btn--ghost-dark" href="carte.html">Voir toute la carte</a>
-      </div>
-      <div class="bento">
-        {''.join(cards)}
-      </div>
-      <p class="small-note" style="margin-top:1rem">Photos d'illustration, sauf mention « photo maison ».</p>
-    </div>
-  </section>
-
-  <section id="canard" class="section section--dark" aria-labelledby="canard-title">
-    <div class="container ritual">
-      <div class="reveal">
-        {img('canard', 'Canard laqué pékinois découpé, peau dorée et brillante', 'ritual__img', 900, 676)}
-      </div>
-      <div class="reveal reveal-d1">
-        <h2 id="canard-title" class="h2">Le canard laqué pékinois en trois services</h2>
-        <p class="lead">Un plat de fête, préparé pour deux, qui se déguste en trois temps.</p>
-        <ol class="steps">
-          <li><div><h3>La peau croustillante</h3><p>Roulée dans de fines crêpes de riz avec ciboulette et sauce caramélisée.</p></div></li>
-          <li><div><h3>La chair sautée</h3><p>Saisie au wok avec du gingembre, accompagnée de nouilles sautées aux légumes.</p></div></li>
-          <li><div><h3>Le consommé</h3><p>Un bouillon de canard pour clore le repas en douceur.</p></div></li>
-        </ol>
-        <div class="ritual__price">
-          <span class="amount">59 €<small>la ½ pièce, pour 2</small></span>
-          <span class="amount">78 €<small>en menu complet, pour 2</small></span>
-        </div>
-        <p style="margin-top:1.75rem"><a class="btn btn--gold" href="{TEL}">{icon('phone')}Le réserver par téléphone</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="menus" class="section" aria-labelledby="menus-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="menus-title" class="h2">Sept menus, de 24 à 78 €</h2>
-          <p class="lead">Entrée, plat, accompagnement et dessert. Menu conseillé, menu du chef, menus thaï, gastronomique au homard ou festin de canard laqué.</p>
-        </div>
-        <a class="btn" href="carte.html#menus">{icon('book')}Détail des menus</a>
-      </div>
-      <div class="menus menus--teaser">
-        {''.join(menu_card(m, teaser=True) for m in teaser_menus)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--dark" aria-labelledby="praise-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="praise-title" class="h2">Ce que nos clients disent le plus souvent</h2>
-        </div>
-      </div>
-      <div class="praise">
-        <div class="praise__item reveal"><h3>Des plats frais</h3><p>Une cuisine savoureuse et de qualité, avec une mention spéciale pour la vapeur.</p></div>
-        <div class="praise__item reveal reveal-d1"><h3>Un service souriant</h3><p>Une équipe aimable et attentionnée, du premier accueil au dessert.</p></div>
-        <div class="praise__item reveal reveal-d2"><h3>Une salle calme</h3><p>Un cadre reposant pour un déjeuner rapide comme pour un dîner qui prend son temps.</p></div>
-        <div class="praise__item reveal reveal-d3"><h3>Idéal en famille</h3><p>Beaucoup de choix, des plats à partager et un bon rapport qualité-prix.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="infos" class="section section--sepia" aria-labelledby="infos-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="infos-title" class="h2">Infos pratiques</h2>
-        </div>
+  <section id="infos" class="section" aria-labelledby="infos-titre">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2 id="infos-titre" class="section-title">Infos pratiques</h2>
       </div>
       <div class="infos">
-        <div class="reveal">
-          <div class="info-block">
+        <div>
+          <div class="info-card reveal">
             <h3>{icon('clock')}Horaires</h3>
             {HOURS}
           </div>
-          <div class="info-block">
-            <h3>{icon('pin')}Adresse</h3>
-            <address>{ADDRESS}<br>{CITY}</address>
-            <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">Itinéraire</a>
-          </div>
-          <div class="info-block">
-            <h3>{icon('phone')}Réservation</h3>
+          <div class="info-card reveal">
+            <h3>{icon('phone')}Réservation et commande</h3>
             <a class="phone-big" href="{TEL}">{PHONE}</a>
-            <p class="small-note" style="margin-top:.75rem">Réservation par téléphone uniquement.</p>
+            <p class="small" style="margin:.5rem 0 0">Par téléphone, aux heures d'ouverture.</p>
           </div>
-          <div class="info-block">
-            <h3>{icon('bag')}Services</h3>
-            <ul class="tags">
-              <li>Sur place</li><li>À emporter</li><li>Livraison</li><li>Terrasse</li><li>Climatisation</li><li>CB, espèces, Tickets Restaurant</li>
-            </ul>
-            <p class="small-note" style="margin-top:.85rem">Livraison à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny (minimum 30 €).</p>
+          <div class="info-card reveal">
+            <h3>{icon('pin')}Adresse</h3>
+            <p style="margin-bottom:.9rem">{ADDRESS}<br>{CITY}</p>
+            <ul class="chips"><li>Parking</li><li>Terrasse</li><li>Accès PMR</li><li>À emporter</li><li>Livraison</li></ul>
           </div>
         </div>
-        <div class="map reveal reveal-d1" data-map data-src="https://www.google.com/maps?q=Les+Merveilles+de+Chine,+2+Avenue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny,+94440+Villecresnes&amp;output=embed">
+        <div class="map reveal" data-map data-src="{MAP_EMBED}">
           <div class="map__consent">
-            <p class="map__title">Plan d'accès</p>
+            <h3>Plan d'accès</h3>
             <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
-            <p class="map__links"><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
+            <p><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
             <div class="map__actions">
               <button class="btn" type="button" data-map-accept>Accepter et afficher le plan</button>
-              <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              <a class="btn btn--line" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
             </div>
           </div>
         </div>
@@ -357,162 +411,114 @@ def build_index():
     (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
-# --------------------------------------------------------------------- carte
-def dish_row(item):
-    name, price, *opt = item
-    o = opt[0] if opt else {}
-    icons = ""
-    if o.get("star"):
-        icons += f'<span class="ic ic--star" title="Recommandé">{icon("star")}<span class="sr-only">Recommandé</span></span>'
-    if o.get("spicy"):
-        icons += f'<span class="ic ic--spicy" title="Épicé">{icon("flame")}<span class="sr-only">Épicé</span></span>'
-    if o.get("iron"):
-        icons += f'<span class="ic ic--iron" title="Servi sur plat en fonte">{icon("pot")}<span class="sr-only">Servi sur plat en fonte</span></span>'
-    photo = o.get("photo")
-    thumb = (f'<img class="dish-row__thumb" src="assets/img/{photo}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">'
-             if photo else '<span class="dish-row__thumb--empty"></span>')
-    cls = "dish-row" + (" has-photo" if photo else "") + (" is-star" if o.get("star") else "")
-    return f"""<li class="{cls}">{thumb}<div class="dish-row__name"><span class="t">{e(name)}</span><span class="dish-row__icons">{icons}</span><span class="leader" aria-hidden="true"></span></div><span class="dish-row__price">{price} €</span></li>"""
+# ------------------------------------------------------------------ carte
+def row(item):
+    code, name, en, price, *o = item
+    spicy = f'{CHILI}<span class="sr-only">(épicé)</span>' if o and o[0].get("spicy") else ""
+    return (f'<li class="row" id="{code}" data-code="{code}"><span class="row__code">{code}</span>'
+            f'<span class="row__name">{e(name)} {spicy}<span class="row__en" lang="en">{e(en)}</span></span>'
+            f'<span class="row__price">{price} €</span></li>')
 
 
 def build_carte():
-    alts = {
-        "dimsum": "Raviolis aux crevettes en panier vapeur", "soupe-maison": "Soupe de raviolis maison",
-        "nems": "Assiette de nêms croustillants", "boeuf-fonte": "Bœuf sauté servi sur plat en fonte",
-        "canard": "Canard laqué découpé", "trois-delices-maison": "Trois délices aux ananas, photo maison",
-        "homard-maison": "Homard au sel et poivre, photo maison", "riz-cantonais": "Riz cantonais aux crevettes",
-    }
-    chips = "".join(f'<a href="#{s["id"]}"><span class="brush" aria-hidden="true">{s["zh"]}</span>{e(s["title"])}</a>' for s in DATA["sections"])
-    chips += '<a href="#menus"><span class="brush" aria-hidden="true">宴</span>Menus</a><a href="#vins"><span class="brush" aria-hidden="true">酒</span>Vins</a>'
-
+    tabs = "".join(f'<a href="#{s["id"]}">{e(s["title"])}</a>' for s in DATA["sections"])
+    tabs = '<a href="#specialites">Spécialités</a><a href="#menus">Menus</a>' + tabs
     sections = []
     for s in DATA["sections"]:
+        photos = [i for i in s["items"] if len(i) > 4 and i[4].get("photo")]
+        figs = "".join(f'<figure>{plate(i[4]["photo"], i[1], size=408)}<figcaption><b>{i[0]}</b>{e(i[1])}</figcaption></figure>' for i in photos)
         sections.append(f"""<section id="{s['id']}" class="carte-section" data-filterable aria-labelledby="h-{s['id']}">
-  <div class="container carte-section__grid">
-    <div class="carte-section__aside">
-      <p class="carte-section__zh" aria-hidden="true">{s['zh']}</p>
-      <h2 id="h-{s['id']}">{e(s['title'])}</h2>
-      <p>{e(s['intro'])}</p>
-      {img(s['photo'], alts.get(s['photo'], s['title']), w=900, h=600)}
+  <div class="wrap">
+    <div class="carte-section__head">
+      <div class="plaque"><h2 id="h-{s['id']}" class="section-title section-title--on-plaque">{e(s['title'])}</h2></div>
+      <p class="en" lang="en">{e(s['en'])}</p>
     </div>
-    <ul class="dishes">
-      {''.join(dish_row(i) for i in s['items'])}
-    </ul>
+    <div class="carte-photos" aria-hidden="true">{figs}</div>
+    <ul class="list">{''.join(row(i) for i in s['items'])}</ul>
   </div>
 </section>""")
 
-    wine_dots = {"Vins blancs": "#e8d79a", "Vins rosés": "#eaa59a", "Vins rouges": "#7a1f2b"}
-    wines = []
-    for w in DATA["wines"]:
-        regions = "".join(
-            f'<h4>{e(r)}</h4><table><thead><tr><th class="sr-only">Vin</th><th>75 cl</th><th>37 cl</th></tr></thead><tbody>'
-            + "".join(f'<tr><td>{e(n)}</td><td class="p">{a} €</td><td class="p">{(b + " €") if b else ""}</td></tr>' for n, a, b in lst)
-            + "</tbody></table>" for r, lst in w["regions"])
-        wines.append(f'<article class="wine-card reveal"><h3><i style="background:{wine_dots[w["title"]]}" aria-hidden="true"></i>{w["title"]}</h3>{regions}</article>')
-
     html = head(
         "La carte des Merveilles de Chine, Villecresnes",
-        f"La carte complète des Merveilles de Chine : {DISHES_COUNT} plats, cuisine à la vapeur, soupes, nêms, viandes et volailles, fruits de mer, spécialités du chef, menus de 24 € à 78 € et carte des vins.",
-        "https://merveilles-de-chine.onrender.com/carte.html",
-    ) + header("carte", solid=True) + f"""
+        f"La carte complète des Merveilles de Chine : {COUNT} plats numérotés, vapeurs, soupes, hors d'œuvres, suggestions thaï, viandes, volailles, fruits de mer, canard laqué pékinois, fondues et menus.",
+        "carte.html",
+    ) + header("carte") + f"""
 <main id="main">
-  <section class="page-hero" aria-labelledby="carte-title">
-    <div class="page-hero__bg">{img('koi-960', '', w=960, h=640, lazy=False)}</div>
-    <div class="container page-hero__inner">
-      <div>
-        <p class="page-hero__meta">{DISHES_COUNT} plats, 7 menus et une carte des vins</p>
-        <h1 id="carte-title" class="display">La carte</h1>
-        <p class="lead">De la vapeur au wok, de Canton à Bangkok. Prix nets, service compris.</p>
-        <div class="hero__actions" style="margin-top:1.75rem">
-          <a class="btn btn--gold" href="#menus">{icon('star')}Voir les menus</a>
-          <a class="btn btn--ghost" href="{TEL}">{icon('phone')}Commander · {PHONE}</a>
-        </div>
-      </div>
-      <p class="page-hero__zh" aria-hidden="true">菜單</p>
+  <section class="carte-hero" aria-labelledby="carte-titre">
+    <div class="wrap">
+      <h1 id="carte-titre">La carte</h1>
+      <p class="lead">{COUNT} plats, quatre grandes spécialités et deux menus. Prix nets, en euros.</p>
+      <p class="how">Pour commander, notez le numéro en rouge et appelez le <a href="{TEL}"><b>{PHONE}</b></a></p>
     </div>
+    {mountains('#fbf4e6', layers=('#efe3cb', '#e8dac0', '#f4e8d0'), birds=False)}
   </section>
 
   <nav class="carte-nav" aria-label="Rubriques de la carte">
-    <div class="container carte-nav__inner">
-      <div class="carte-nav__chips">{chips}</div>
+    <div class="wrap">
+      <div class="tabs">{tabs}</div>
       <div class="search" role="search">
         {icon('search')}
-        <label class="sr-only" for="search">Rechercher un plat</label>
-        <input id="search" type="search" placeholder="Rechercher un plat…" autocomplete="off">
+        <label class="sr-only" for="search">Rechercher un plat ou un numéro</label>
+        <input id="search" type="search" placeholder="Un plat ou un numéro, ex. 43" autocomplete="off">
       </div>
     </div>
   </nav>
 
-  <div class="container">
-    <div class="legend" aria-label="Légende">
-      <span><span class="ic ic--star">{icon('star')}</span>Recommandé</span>
-      <span><span class="ic ic--spicy">{icon('flame')}</span>Épicé</span>
-      <span><span class="ic ic--iron">{icon('pot')}</span>Servi grésillant sur plat en fonte</span>
-      <span id="search-status" role="status" aria-live="polite"></span>
-    </div>
+  <div class="wrap">
+    <p class="legend"><span>{CHILI} Épicé</span><span>Les plats « sur plaque chauffante » arrivent grésillants à table.</span><span id="search-status" role="status" aria-live="polite"></span></p>
   </div>
 
+  <section id="specialites" class="carte-section" data-hide-on-search aria-labelledby="h-specialites">
+    <div class="wrap">
+      <div class="carte-section__head">
+        <div class="plaque"><h2 id="h-specialites" class="section-title section-title--on-plaque">Nos spécialités</h2></div>
+        <p class="en">Réservation conseillée</p>
+      </div>
+      <div class="specials">{''.join(table_card(s) for s in DATA['specials'])}</div>
+    </div>
+  </section>
+
+  <section id="menus" class="carte-section" data-hide-on-search aria-labelledby="h-menus">
+    <div class="wrap">
+      <div class="carte-section__head">
+        <div class="plaque"><h2 id="h-menus" class="section-title section-title--on-plaque">Nos menus</h2></div>
+        <p class="en">Entrée, plat, accompagnement et dessert au choix</p>
+      </div>
+      <div class="menus" style="max-width:980px;margin-inline:auto">{''.join(menu_sheet(m) for m in DATA['menus'])}</div>
+    </div>
+  </section>
+
   {''.join(sections)}
-  <p class="no-result container" hidden>Aucun plat ne correspond à votre recherche. Essayez « canard », « vapeur » ou « basilic ».</p>
+  <p class="empty wrap" hidden>Aucun plat ne correspond. Essayez « canard », « basilic » ou un numéro comme « F23 ».</p>
 
-  <section id="menus" class="section section--sepia" data-hide-on-search aria-labelledby="h-menus">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 id="h-menus" class="h2">Nos menus</h2>
-          <p class="lead">Chaque menu comprend entrée, plat, accompagnement et dessert.</p>
-        </div>
-      </div>
-      <div class="menus">
-        {''.join(menu_card(m) for m in DATA['menus'])}
-      </div>
-    </div>
-  </section>
-
-  <section id="vins" class="section" data-hide-on-search aria-labelledby="h-vins">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 id="h-vins" class="h2">La carte des vins</h2>
-          <p class="lead">Une sélection d'appellations françaises, en bouteille ou en demi-bouteille.</p>
-        </div>
-      </div>
-      <div class="wines">{''.join(wines)}</div>
-    </div>
-  </section>
-
-  <div class="container carte-footnote">
-    <p>Prix en euros, taxes et service compris. Photos d'illustration non contractuelles, sauf mention « photo maison ». Liste des allergènes disponible sur demande auprès de l'équipe. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <div class="wrap footnote">
+    <p>Prix nets en euros, service compris, boissons non comprises. Photos non contractuelles. Merci de nous signaler toute allergie ou restriction alimentaire : la liste des 14 allergènes principaux est disponible au restaurant. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
   </div>
 </main>
 """ + footer()
     (ROOT / "carte.html").write_text(html, encoding="utf-8")
 
 
-def build_credits():
-    rows = "".join(
-        f'<li><strong>{e(c["file"])}</strong> : « {e(c["title"].removeprefix("File:"))} », {e(c["artist"]) or "auteur inconnu"}, '
-        f'licence {e(c["lic"])}, <a href="{e(c["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a>. Image redimensionnée.</li>'
-        for c in CREDITS)
-    html = head("Confidentialité et crédits photos, Les Merveilles de Chine", "Crédits et licences des photographies du site.", "https://merveilles-de-chine.onrender.com/credits.html") \
-        + header("credits", solid=True) + f"""
-<main id="main" class="section" style="padding-top:calc(var(--header-h) + 4rem)">
-  <div class="container" style="max-width:860px">
-    <h1 class="h2">Confidentialité</h1>
-    <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même.</p>
-    <p>Le plan d'accès de la page d'accueil est fourni par Google Maps. Il n'est chargé que si vous cliquez sur « Accepter et afficher le plan ». Google peut alors déposer des cookies et recevoir votre adresse IP, selon sa <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">politique de confidentialité</a>. Votre choix est enregistré dans votre navigateur (stockage local, sans cookie) et vous pouvez le retirer à tout moment :</p>
-    <p><button class="btn btn--ghost-dark" type="button" data-consent-reset>Retirer mon accord pour Google Maps</button></p>
-    <h2 class="h2" style="margin-top:3rem">Crédits photos</h2>
-    <p>Les photos « maison » (homard, soupe de raviolis, trois délices) et la photo des carpes koï proviennent du restaurant. Les autres photos sont des illustrations sous licence libre :</p>
-    <ul style="display:grid;gap:.6rem;padding-left:1.2rem">{rows}</ul>
+def build_privacy():
+    html = head("Confidentialité, Les Merveilles de Chine", "Cookies, données personnelles et Google Maps sur le site des Merveilles de Chine.", "confidentialite.html") + header("privacy") + f"""
+<main id="main" class="section">
+  <div class="wrap" style="max-width:780px">
+    <h1 class="section-title">Confidentialité</h1>
+    <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères et les images sont hébergées sur le site lui-même.</p>
+    <h2 style="font-size:1.4rem;color:var(--bronze);margin-top:2rem">Google Maps</h2>
+    <p>Le plan d'accès de la page d'accueil est fourni par Google Maps. Il n'est chargé que si vous cliquez sur « Accepter et afficher le plan ». Google peut alors déposer des cookies et recevoir votre adresse IP, selon sa <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+    <p>Votre choix est enregistré dans votre navigateur (stockage local, sans cookie). Vous pouvez le retirer à tout moment :</p>
+    <p><button class="btn btn--line" type="button" data-consent-reset>Retirer mon accord pour Google Maps</button></p>
+    <h2 style="font-size:1.4rem;color:var(--bronze);margin-top:2rem">Photos</h2>
+    <p>Les photos de plats sont celles de la carte du restaurant. Photos non contractuelles.</p>
   </div>
 </main>
 """ + footer()
-    (ROOT / "credits.html").write_text(html, encoding="utf-8")
+    (ROOT / "confidentialite.html").write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":
     build_index()
     build_carte()
-    build_credits()
-    print(f"OK: {DISHES_COUNT} plats, {len(DATA['menus'])} menus")
+    build_privacy()
+    print(f"OK: {COUNT} plats, {len(DATA['specials'])} spécialités, {len(DATA['menus'])} menus")

@@ -1,248 +1,209 @@
 {
+  "source": "Carte imprimée du restaurant (version 2025, photos clients publiées en ligne). Prix TTC, à confirmer par le restaurant.",
   "sections": [
     {
-      "id": "vapeur", "title": "Cuisine à la vapeur", "zh": "蒸", "photo": "dimsum",
-      "intro": "Bouchées délicates cuites minute en panier de bambou. La spécialité que nos clients citent le plus.",
+      "id": "vapeurs", "title": "Vapeurs", "en": "Steamed", "photo": "v7",
       "items": [
-        ["Raviolis aux crevettes", "4,50"],
-        ["Boules de cristal aux crevettes et au poulet", "4,50"],
-        ["Panier aux quatre Bonheurs", "4,50"],
-        ["Raviolis au poulet", "4,50"],
-        ["Bouchées pékinoises", "4,50"],
-        ["Bouchées de porc", "4,50"],
-        ["Petits croissants farcis au porc", "4,50"],
-        ["Assortiment à la vapeur", "5,50", {"star": true, "photo": "dimsum"}]
+        ["V1", "Raviolis aux crevettes (4p)", "Shrimp ravioli", "7,00"],
+        ["V2", "Bouchées aux crevettes (4p)", "Shrimp bites", "7,00"],
+        ["V3", "Raviolis au poulet (4p)", "Chicken ravioli", "7,00"],
+        ["V4", "Bouchées pékinoises au porc (4p)", "Peking pork dumplings", "8,00", {"photo": "v4"}],
+        ["V5", "Bouchées au porc (4p)", "Pork bites", "7,00"],
+        ["V6", "Petits croissants farcis au porc (4p)", "Small croissants stuffed with pork", "7,00"],
+        ["V7", "Assortiment à la vapeur (5p)", "Steamed assortment", "8,00", {"photo": "v7"}]
       ]
     },
     {
-      "id": "soupes", "title": "Potages & soupes", "zh": "湯", "photo": "soupe-maison",
-      "intro": "Bouillons parfumés, du velouté d'asperges au crabe à la soupe thaï relevée.",
+      "id": "soupes", "title": "Soupes et potages", "en": "Soups", "photo": "5p",
       "items": [
-        ["Soupe maison (noix de St-Jacques, crevettes et calamars)", "6,50", {"star": true, "photo": "soupe-maison"}],
-        ["Soupe de raviolis chinois aux crevettes", "6,50", {"photo": "soupe-raviolis"}],
-        ["Velouté d'asperges au crabe", "5,50"],
-        ["Potage pékinois", "4,50", {"spicy": true}],
-        ["Soupe thaï aux crevettes", "6,50", {"spicy": true}],
-        ["Soupe au poulet et aux vermicelles transparents", "4,50"]
+        ["1B", "Potage au lait de coco et bœuf", "Coconut milk and beef soup", "10,00"],
+        ["1P", "Potage au lait de coco et poulet", "Coconut milk and chicken soup", "10,00"],
+        ["1C", "Potage au lait de coco et crevettes", "Coconut milk and shrimp soup", "11,50", {"photo": "1c"}],
+        ["2", "Soupe de raviolis aux crevettes", "Shrimp ravioli soup", "9,00"],
+        ["3", "Potage d'asperges au crabe", "Asparagus soup with crab", "8,50"],
+        ["4", "Potage pékinois", "Peking hot and sour soup", "7,50", {"spicy": true, "photo": "4"}],
+        ["5P", "Soupe Tom Yum au poulet", "Tom Yum chicken soup", "10,00", {"photo": "5p"}],
+        ["5C", "Soupe Tom Yum aux crevettes", "Tom Yum shrimp soup", "11,50"],
+        ["5F", "Soupe Tom Yum aux fruits de mer", "Tom Yum seafood soup", "13,00"],
+        ["6", "Soupe de vermicelle au poulet", "Chicken vermicelli soup", "6,50"]
       ]
     },
     {
-      "id": "entrees", "title": "Hors d'œuvre", "zh": "前", "photo": "nems",
-      "intro": "Nêms croustillants, salades fraîches et beignets dorés pour ouvrir le repas.",
+      "id": "entrees", "title": "Hors d'œuvres", "en": "Starters", "photo": "19",
       "items": [
-        ["Salade thaï (noix de St-Jacques, crevettes et calamars)", "7,50", {"spicy": true}],
-        ["Salade avocat, papaye et crevettes", "8,50"],
-        ["Salade chinoise au crabe", "6,00"],
-        ["Salade chinoise au poulet", "4,50"],
-        ["Salade chinoise au jambon", "4,50"],
-        ["Nêms au porc", "4,50", {"photo": "nems"}],
-        ["Nêms au poulet", "5,00"],
-        ["Nêms aux crevettes", "5,50"],
-        ["Beignets de crevettes", "6,50"],
-        ["Samoussas au bœuf", "6,00"],
-        ["Hors d'œuvre chauds (pour 1 pers.)", "8,50"],
-        ["Assortiment de hors d'œuvre chauds (pour 2 pers.)", "17,00", {"star": true}],
-        ["Omelette aux crevettes", "5,50"],
-        ["Raviolis shanghaïens poêlés", "7,50"],
-        ["Raviolis aux crevettes frits", "6,50"],
-        ["Bo Bún au bœuf", "8,00"],
-        ["Beignets de calamars", "7,50"],
-        ["Rouleaux de printemps froids", "4,50"]
+        ["7B", "Salade thaï au bœuf", "Thai beef salad", "12,50", {"spicy": true}],
+        ["7P", "Salade thaï au poulet", "Thai chicken salad", "11,50", {"spicy": true}],
+        ["7C", "Salade thaï aux crevettes à l'ananas frais", "Thai shrimp salad with fresh pineapple", "13,50", {"spicy": true, "photo": "7c"}],
+        ["7D", "Salade thaï aux calamars à l'ananas frais", "Thai squid salad with fresh pineapple", "13,50", {"spicy": true}],
+        ["7F", "Salade thaï aux fruits de mer à l'ananas frais", "Thai seafood salad with fresh pineapple", "15,00", {"spicy": true}],
+        ["8", "Salade avocat, papaye aux crevettes", "Avocado, papaya and shrimp salad", "13,50", {"photo": "8"}],
+        ["9P", "Salade chinoise au poulet", "Chinese chicken salad", "7,50"],
+        ["9C", "Salade chinoise aux crevettes", "Chinese shrimp salad", "8,50"],
+        ["9D", "Salade chinoise au crabe", "Chinese crab salad", "8,50"],
+        ["10", "Beignets de calamars (6p)", "Squid fritters", "10,50"],
+        ["11", "Galettes de poisson thaï (5p)", "Thai fish cakes", "9,50", {"spicy": true, "photo": "11"}],
+        ["12", "Samoussas au bœuf (4p)", "Beef samosas", "8,00"],
+        ["13", "Nems au porc (4p)", "Pork spring rolls", "7,50"],
+        ["13P", "Nems au poulet (4p)", "Chicken spring rolls", "8,00"],
+        ["13C", "Nems aux crevettes (4p)", "Shrimp spring rolls", "8,50"],
+        ["14", "Beignets de crevettes (4p)", "Shrimp fritters", "8,50"],
+        ["14T", "Crevettes tempura (4p)", "Tempura shrimp", "8,50"],
+        ["15", "Raviolis aux crevettes frits (4p)", "Fried shrimp ravioli", "8,50"],
+        ["16L", "Omelette aux légumes", "Vegetable omelette", "7,50"],
+        ["16C", "Omelette aux crevettes", "Shrimp omelette", "8,50"],
+        ["17", "Raviolis shanghaïens au porc poêlés (5p)", "Pan-fried Shanghai pork dumplings", "10,00", {"photo": "17"}],
+        ["17P", "Gyoza poulet poêlés (5p)", "Pan-fried chicken gyoza", "9,50"],
+        ["18", "Rouleau de printemps (1p)", "Spring roll", "6,00"],
+        ["19", "Assortiment de hors d'œuvres chauds (5p)", "Assortment of fritters", "10,50", {"photo": "19"}]
       ]
     },
     {
-      "id": "viandes", "title": "Viandes", "zh": "肉", "photo": "boeuf-fonte",
-      "intro": "Bœuf et agneau sautés au wok ou servis grésillants sur plat en fonte.",
+      "id": "suggestions", "title": "Nos suggestions", "en": "Our suggestions", "photo": "n4b",
       "items": [
-        ["Porc à la sauce caramélisée", "8,00"],
-        ["Travers de porc laqué", "9,50"],
-        ["Bœuf sauté au gingembre et à la ciboulette", "9,50", {"photo": "boeuf-saute"}],
-        ["Bœuf aux champignons noirs", "9,50"],
-        ["Bœuf Luc Lac", "9,50"],
-        ["Bœuf aux oignons", "9,50"],
-        ["Bœuf à la sauce saté sur plat en fonte", "9,50", {"iron": true}],
-        ["Bœuf à la sauce piquante", "9,50", {"spicy": true}],
-        ["Bœuf aux cinq parfums", "9,50"],
-        ["Bœuf sauté aux grains de soja noir", "9,50", {"spicy": true}],
-        ["Bœuf à la citronnelle sur plat en fonte", "11,00", {"spicy": true, "iron": true, "star": true, "photo": "boeuf-fonte"}],
-        ["Agneau sauté au basilic sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
-        ["Agneau au saté sur plat en fonte", "11,00", {"iron": true}]
+        ["N1B", "Bobun au bœuf curry-citronnelle", "Curry and lemongrass beef bobun", "14,50"],
+        ["N1P", "Bobun au poulet curry-citronnelle", "Curry and lemongrass chicken bobun", "14,50"],
+        ["N1C", "Bobun aux crevettes curry-citronnelle", "Curry and lemongrass shrimp bobun", "16,00", {"photo": "n1c"}],
+        ["N2B", "Riz loc lac au bœuf (œuf +1,50 €)", "Beef loc lac rice", "14,50", {"photo": "n2b"}],
+        ["N2P", "Riz loc lac au poulet (œuf +1,50 €)", "Chicken loc lac rice", "14,50"],
+        ["N3B", "Riz thaï au bœuf", "Thai beef rice", "14,00"],
+        ["N3P", "Riz thaï au poulet", "Thai chicken rice", "14,00", {"photo": "n3p"}],
+        ["N3C", "Riz thaï aux crevettes", "Thai shrimp rice", "15,50"],
+        ["N4B", "Pad thaï au bœuf", "Beef pad thai", "14,50", {"photo": "n4b"}],
+        ["N4P", "Pad thaï au poulet", "Chicken pad thai", "14,50"],
+        ["N4C", "Pad thaï aux crevettes", "Shrimp pad thai", "16,00"],
+        ["N5B", "Pâte de riz sautée au bœuf", "Stir-fried rice noodles with beef", "14,50", {"photo": "n5b"}],
+        ["N5P", "Pâte de riz sautée au poulet", "Stir-fried rice noodles with chicken", "14,50"],
+        ["N5C", "Pâte de riz sautée aux crevettes", "Stir-fried rice noodles with shrimp", "16,00"],
+        ["N6", "Soupe de nouilles aux raviolis crevettes", "Noodle soup with shrimp ravioli", "16,00", {"photo": "n6"}]
       ]
     },
     {
-      "id": "volailles", "title": "Volailles", "zh": "禽", "photo": "canard",
-      "intro": "Du poulet au citron au canard laqué cantonais, laqué et rôti dans la tradition.",
+      "id": "viandes", "title": "Viandes", "en": "Meat", "photo": "23",
       "items": [
-        ["Poulet sauté au basilic sur plat en fonte", "8,00", {"spicy": true, "iron": true}],
-        ["Poulet à la citronnelle", "8,00"],
-        ["Brochettes de poulet grillé", "8,00"],
-        ["Poulet au citron", "8,00", {"photo": "poulet-citron"}],
-        ["Poulet croustillant sur plat en fonte", "9,00", {"iron": true}],
-        ["Poulet à l'ananas frais", "8,00"],
-        ["Poulet au curry", "8,00"],
-        ["Poulet sauté aux champignons noirs", "8,00"],
-        ["Canard laqué cantonais", "11,00", {"star": true, "photo": "canard"}],
-        ["Canard à l'orange", "11,00"],
-        ["Canard sauté au basilic sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
-        ["Canard shanghaïen sur plat en fonte", "11,00", {"iron": true}],
-        ["Canard à la citronnelle sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
-        ["Canard sauté aux champignons noirs", "11,00"],
-        ["Canard aux cinq parfums sur plat en fonte", "13,00", {"iron": true}],
-        ["Canard laqué pékinois en 3 services (pour 2 pers.)", "59,90", {"star": true, "photo": "canard-laque"}]
+        ["20", "Porc à la sauce aigre-douce", "Sweet and sour pork", "12,50", {"photo": "20"}],
+        ["21", "Porc au caramel", "Caramel pork", "12,50"],
+        ["22", "Travers de porc à l'orange", "Pork ribs à l'orange", "15,00"],
+        ["23", "Travers de porc façon King Do", "King Do style pork ribs", "16,00", {"photo": "23"}],
+        ["24", "Travers de porc au sel et poivre", "Pork ribs with salt and pepper", "15,00", {"spicy": true}],
+        ["25", "Travers de porc sautés au jaune d'œuf de cane", "Sautéed pork ribs with salted egg yolk", "17,00"],
+        ["26", "Bœuf aux oignons", "Beef with onions", "12,50"],
+        ["27", "Bœuf à la sauce piquante", "Beef in spicy sauce", "12,50", {"spicy": true}],
+        ["28", "Bœuf aux champignons noirs", "Beef with wood ear mushrooms", "12,50"],
+        ["29", "Bœuf au gingembre et à la ciboulette", "Ginger and chives beef", "12,50"],
+        ["30", "Bœuf au basilic sur plaque chauffante", "Basil beef on hot plate", "12,50"],
+        ["31", "Bœuf saté sur plaque chauffante", "Satay beef on hot plate", "12,50"],
+        ["32", "Bœuf à la citronnelle sur plaque chauffante", "Lemongrass beef on hot plate", "12,50", {"spicy": true}],
+        ["33", "Bœuf tigre qui pleure", "Crying tiger beef", "16,00", {"photo": "33"}],
+        ["34", "Filet de bœuf au poivre noir sur plaque chauffante", "Beef fillet with black pepper on hot plate", "15,00"],
+        ["35", "Bœuf loc lac au poivre noir sur plaque chauffante", "Cubed beef with black pepper on hot plate", "17,50"],
+        ["36", "Agneau sauce au choix sur plaque chauffante (gingembre et ciboulette, basilic, saté ou citronnelle)", "Lamb with sauce of your choice on hot plate", "15,00", {"spicy": true}]
       ]
     },
     {
-      "id": "mer", "title": "Spécialités fruits de mer", "zh": "海", "photo": "trois-delices-maison",
-      "intro": "Saint-Jacques, gambas, lotte et turbot, travaillés au wok, au sel et poivre ou au basilic thaï.",
+      "id": "volailles", "title": "Volailles", "en": "Poultry", "photo": "47",
       "items": [
-        ["Turbot sauté du chef", "18,00"],
-        ["Filet de sole grillée", "14,50"],
-        ["Filet de lotte au sel et poivre", "14,50"],
-        ["Filet de lotte à la citronnelle sur plat en fonte", "14,50", {"spicy": true, "iron": true}],
-        ["Filet de lotte à l'aigre-douce", "14,50"],
-        ["Trois délices aux ananas frais", "15,00", {"star": true, "photo": "trois-delices-maison"}],
-        ["Noix de St-Jacques à l'impérial", "15,00", {"spicy": true}],
-        ["Noix de St-Jacques au gingembre et à la ciboulette", "15,00"],
-        ["Noix de St-Jacques sautées à l'ail", "16,00"],
-        ["Noix de St-Jacques à la sauce saté sur plat en fonte", "15,00", {"iron": true}],
-        ["Noix de St-Jacques au sel et poivre sur plat en fonte", "16,00", {"iron": true}],
-        ["Noix de St-Jacques nappées de crevettes", "18,00"],
-        ["Gambas au gingembre et ciboulette sur plat en fonte", "16,00", {"iron": true}],
-        ["Gambas au basilic sur plat en fonte", "16,00", {"spicy": true, "iron": true}],
-        ["Brochettes de gambas grillées", "18,00"],
-        ["Grosses crevettes sautées au sel et au poivre", "14,00", {"photo": "crevettes-sel-poivre"}],
-        ["Crevettes sautées aux grains de soja noir", "14,50"],
-        ["Crevettes sautées aux noix de cajou sur plat en fonte", "10,50", {"iron": true}],
-        ["Crevettes sautées à la sauce piquante sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
-        ["Crevettes sautées au curry", "10,50"],
-        ["Crevettes au basilic sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
-        ["Cuisses de grenouilles au sel et au poivre", "10,50"],
-        ["Cuisses de grenouilles à la sauce piquante sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
-        ["Calamars au sel et poivre", "10,50"],
-        ["Calamars au basilic sur plat en fonte", "10,50", {"iron": true}],
-        ["Fruits de mer sautés à la sauce saté sur plat en fonte", "14,50", {"iron": true}],
-        ["Poêle du chef", "16,00"]
+        ["37", "Brochettes de poulet grillé (3p)", "Grilled chicken skewers", "11,50"],
+        ["38", "Poulet au gingembre et à la ciboulette", "Ginger and chives chicken", "11,50"],
+        ["39", "Poulet au basilic sur plaque chauffante", "Basil chicken on hot plate", "11,50"],
+        ["40", "Poulet à la citronnelle sur plaque chauffante", "Lemongrass chicken on hot plate", "11,50", {"spicy": true}],
+        ["41", "Poulet à la sauce aigre-douce", "Sweet and sour chicken", "11,50"],
+        ["42", "Poulet au curry", "Chicken curry", "11,50", {"photo": "42"}],
+        ["43", "Poulet croustillant sur plaque chauffante", "Crispy chicken on hot plate", "12,50"],
+        ["44", "Poulet aux champignons noirs", "Chicken with wood ear mushrooms", "11,50"],
+        ["45", "Poulet à la sauce piquante", "Chicken in spicy sauce", "11,50", {"spicy": true}],
+        ["46", "Poulet aux noix de cajou", "Cashew chicken", "11,50"],
+        ["47", "Poulet au caramel", "Caramel chicken", "12,50", {"photo": "47"}],
+        ["48", "Poulet façon King Do", "King Do style chicken", "13,50"],
+        ["49", "Canard à l'orange", "Duck à l'orange", "15,00"],
+        ["50", "Canard laqué cantonais", "Cantonese roast duck", "15,00", {"photo": "50"}],
+        ["51", "Canard au basilic sur plaque chauffante", "Basil duck on hot plate", "15,00"],
+        ["52", "Canard à la citronnelle sur plaque chauffante", "Lemongrass duck on hot plate", "15,00", {"spicy": true}],
+        ["53", "Canard aux cinq parfums sur plaque chauffante", "Five-spice duck on hot plate", "15,00"],
+        ["54", "Canard croustillant sur plaque chauffante", "Crispy duck on hot plate", "16,00"]
       ]
     },
     {
-      "id": "chef", "title": "Spécialités du chef", "zh": "廚", "photo": "homard-maison",
-      "intro": "Homard breton, langouste et fondues à partager : les grandes tables de la maison.",
+      "id": "mer", "title": "Fruits de mer", "en": "Seafood", "photo": "f1",
       "items": [
-        ["Fondue royale aux fruits de mer (pour 2 pers.)", "62,00"],
-        ["Fondue variée (pour 2 pers.)", "56,00"],
-        ["Homard breton au sel et poivre ou à la vapeur", "39,00", {"star": true}],
-        ["Homard au sel et poivre ou à la vapeur", "29,00", {"photo": "homard-maison"}],
-        ["Homard au gingembre et à la ciboulette", "29,00"],
-        ["Langouste sautée au sel et poivre", "32,00"],
-        ["Langouste sautée du chef", "32,00"]
+        ["F1", "Crevettes au sel et poivre", "Salt and pepper shrimp", "16,00", {"spicy": true, "photo": "f1"}],
+        ["F2", "Crevettes à la sauce piquante", "Shrimp in spicy sauce", "16,00", {"spicy": true}],
+        ["F3", "Crevettes au curry", "Shrimp curry", "16,00"],
+        ["F4", "Crevettes aux noix de cajou", "Cashew shrimp", "16,00", {"photo": "f4"}],
+        ["F5", "Crevettes au gingembre et à la ciboulette", "Ginger and chives shrimp", "16,00"],
+        ["F6", "Crevettes au basilic sur plaque chauffante", "Basil shrimp on hot plate", "16,00"],
+        ["F7", "Crevettes sautées au jaune d'œuf de cane", "Sautéed shrimp with salted egg yolk", "18,00"],
+        ["F8", "Brochettes de gambas grillées (4p)", "Grilled king prawn skewers", "21,00"],
+        ["F9", "Gambas au sel et poivre", "Salt and pepper king prawns", "21,00", {"spicy": true}],
+        ["F10", "Gambas au gingembre et à la ciboulette", "Ginger and chives king prawns", "21,00"],
+        ["F11", "Gambas au basilic sur plaque chauffante", "Basil king prawns on hot plate", "21,00"],
+        ["F12", "Gambas sautées au jaune d'œuf de cane", "Sautéed king prawns with salted egg yolk", "23,00", {"photo": "f12"}],
+        ["F13", "Noix de Saint-Jacques au sel et poivre", "Salt and pepper scallops", "19,00", {"spicy": true}],
+        ["F14", "Noix de Saint-Jacques à la sauce piquante", "Scallops in spicy sauce", "19,00", {"spicy": true}],
+        ["F15", "Noix de Saint-Jacques au gingembre et à la ciboulette", "Ginger and chives scallops", "19,00"],
+        ["F16", "Noix de Saint-Jacques au basilic sur plaque chauffante", "Basil scallops on hot plate", "19,00"],
+        ["F17", "Noix de Saint-Jacques à l'ail sur plaque chauffante", "Garlic scallops on hot plate", "19,00"],
+        ["F18", "Cuisses de grenouilles au sel et poivre", "Salt and pepper frog legs", "15,00", {"spicy": true}],
+        ["F19", "Cuisses de grenouilles à la sauce piquante", "Frog legs in spicy sauce", "15,00", {"spicy": true, "photo": "f19"}],
+        ["F20", "Cuisses de grenouilles au gingembre et à la ciboulette", "Ginger and chives frog legs", "15,00"],
+        ["F21", "Cuisses de grenouilles au basilic sur plaque chauffante", "Basil frog legs on hot plate", "15,00"],
+        ["F22", "Cuisses de grenouilles sautées au jaune d'œuf de cane", "Sautéed frog legs with salted egg yolk", "17,00"],
+        ["F23", "Calamars au sel et poivre", "Salt and pepper squid", "15,00", {"spicy": true}],
+        ["F24", "Calamars à la sauce piquante", "Squid in spicy sauce", "15,00", {"spicy": true}],
+        ["F25", "Calamars au gingembre et à la ciboulette", "Ginger and chives squid", "15,00"],
+        ["F26", "Calamars au basilic sur plaque chauffante", "Basil squid on hot plate", "15,00"],
+        ["F27", "Filet de sole, sauce au choix (sel et poivre, gingembre et ciboulette, basilic ou aigre-douce)", "Sole fillet, choice of sauce", "18,00", {"spicy": true, "photo": "f27"}],
+        ["F28", "Filet de poisson, sauce au choix (sel et poivre, gingembre et ciboulette, basilic ou aigre-douce)", "Fish fillet, choice of sauce", "14,50", {"spicy": true, "photo": "f28"}],
+        ["F29", "Fruits de mer, sauce au choix (gingembre et ciboulette, basilic, saté ou aigre-douce)", "Mixed seafood, choice of sauce", "19,50"],
+        ["F30", "Poêlon du chef (Saint-Jacques, crevettes, calamars, bœuf et poulet)", "Chef's mixed skillet", "20,00"]
       ]
     },
     {
-      "id": "accompagnements", "title": "Accompagnements", "zh": "飯", "photo": "riz-cantonais",
-      "intro": "Riz, nouilles et légumes sautés pour compléter chaque plat.",
+      "id": "accompagnements", "title": "Accompagnements", "en": "Side dishes", "photo": "55l",
       "items": [
-        ["Nouilles sautées du chef (crevettes, bœuf et poulet)", "8,00", {"star": true, "photo": "nouilles"}],
-        ["Germes de soja sautés", "4,50"],
-        ["Chou chinois", "4,50"],
-        ["Légumes variés sautés", "4,50"],
-        ["Brocolis sautés à la sauce d'huître", "5,00"],
-        ["Nouilles sautées aux légumes", "4,50"],
-        ["Vermicelles sautés aux légumes", "5,00"],
-        ["Riz cantonais", "4,50", {"photo": "riz-cantonais"}],
-        ["Riz sauté au poulet et curry", "5,00"],
-        ["Riz sauté aux crevettes", "5,50"],
-        ["Riz parfumé", "3,00"],
-        ["Riz sauté à la thaïlandaise", "6,00", {"spicy": true}],
-        ["Riz gluant", "3,50"],
-        ["Champignons noirs sautés à la ciboulette", "5,00"]
+        ["55", "Nouilles sautées du chef (crevettes, bœuf et poulet)", "Chef's stir-fried noodles", "11,00"],
+        ["55B", "Nouilles sautées au bœuf", "Stir-fried beef noodles", "9,50"],
+        ["55P", "Nouilles sautées au poulet", "Stir-fried chicken noodles", "9,50"],
+        ["55C", "Nouilles sautées aux crevettes", "Stir-fried shrimp noodles", "9,50"],
+        ["55L", "Nouilles sautées aux légumes", "Stir-fried noodles with vegetables", "8,00", {"photo": "55l"}],
+        ["56", "Vermicelles sautés aux légumes et curry", "Stir-fried vermicelli with vegetables and curry", "8,50"],
+        ["57", "Riz cantonais", "Cantonese rice", "7,50"],
+        ["58", "Riz sauté au poulet et curry", "Fried rice with chicken and curry", "8,00"],
+        ["59", "Riz sauté aux crevettes", "Fried shrimp rice", "8,50"],
+        ["60", "Riz thaï au basilic", "Thai basil fried rice", "9,00", {"photo": "60"}],
+        ["61", "Riz rouge à la sauce tomate", "Red tomato rice", "7,50"],
+        ["62", "Riz nature parfumé", "Plain rice", "3,00"],
+        ["63", "Riz gluant", "Sticky rice", "5,00"],
+        ["64", "Choux chinois sautés", "Stir-fried Chinese cabbage", "8,00"],
+        ["65", "Champignons noirs sautés à la ciboulette", "Wood ear mushrooms with chives", "8,00"],
+        ["66", "Brocolis sautés à l'ail et sauce huître", "Broccoli with garlic and oyster sauce", "8,50"],
+        ["67", "Légumes variés sautés", "Stir-fried mixed vegetables", "9,00", {"photo": "67"}]
       ]
     }
+  ],
+  "specials": [
+    {"code": "S1", "name": "Demi canard laqué pékinois", "en": "Half Peking duck", "price": "75", "per": "pour 2 personnes", "photo": "canard",
+     "text": "En trois services : le canard tranché en lamelles avec crêpes de blé, légumes et sauce barbecue ; le canard sauté à la sauce de votre choix (gingembre et ciboulette, basilic, saté ou citronnelle) avec nouilles aux légumes, riz cantonais ou riz rouge ; puis le bouillon de canard."},
+    {"code": "S2", "name": "Fondue royale aux fruits de mer", "en": "Royal seafood fondue", "price": "89", "per": "pour 2 personnes", "photo": "fondue",
+     "text": "Gambas, noix de Saint-Jacques, crevettes, calamars, filet de poisson, légumes et vermicelles."},
+    {"code": "S3", "name": "Fondue variée", "en": "Mixed fondue", "price": "79", "per": "pour 2 personnes", "photo": "fondue",
+     "text": "Noix de Saint-Jacques, crevettes, calamars, filet de poisson, bœuf, poulet, légumes et vermicelles."},
+    {"code": "S4", "name": "Queue de langouste sautée", "en": "Sautéed lobster tail", "price": "49", "per": "", "photo": "langouste",
+     "text": "Au sel et poivre, ou au gingembre et à la ciboulette."}
   ],
   "menus": [
-    {
-      "name": "Menu Conseillé", "price": "24", "tag": "Le classique",
-      "courses": [
-        ["Entrée au choix", ["Salade de poulet", "Nêm au porc", "Raviolis aux crevettes à la vapeur"]],
-        ["Plat au choix", ["Bœuf sauté aux oignons", "Calamars sautés à la sauce piquante", "Poulet sauté aux champignons noirs"]],
-        ["Accompagnement", ["Riz cantonais ou nouilles sautées nature"]],
-        ["Dessert au choix", ["2 boules de glace au choix", "Nougat chinois", "Litchis ou arbouses au sirop", "Beignets de pomme, ananas ou banane"]]
-      ]
-    },
-    {
-      "name": "Menu du Chef", "price": "28", "tag": "Le préféré",
-      "courses": [
-        ["Entrée au choix", ["Salade chinoise aux crevettes", "Assortiment à la vapeur", "Nêm au porc"]],
-        ["Plat au choix", ["Canard laqué cantonais", "Poulet croustillant à la sauce caramélisée", "Crevettes sautées au curry"]],
-        ["Accompagnement", ["Riz cantonais ou nouilles sautées nature", "Légumes"]],
-        ["Dessert au choix", ["Perles de coco", "Salade de fruits", "2 boules de glace au choix", "Beignets de pomme, ananas ou banane"]]
-      ]
-    },
-    {
-      "name": "Menu Thaï", "price": "24", "tag": "Saveurs de basilic",
-      "courses": [
-        ["Entrée au choix", ["Salade thaï aux crevettes", "Nêm au porc", "Potage pékinois"]],
-        ["Plat au choix", ["Crevettes au basilic", "Bœuf au basilic", "Filet de porc au basilic"]],
-        ["Accompagnement", ["Riz cantonais, nouilles sautées nature, légumes ou riz au curry"]],
-        ["Dessert au choix", ["Perles de coco", "Salade de fruits", "Litchis au sirop", "Nougat chinois"]]
-      ]
-    },
-    {
-      "name": "Menu Thaï Fruits de mer", "price": "29", "tag": "Iodé & parfumé",
-      "courses": [
-        ["Entrée au choix", ["Salade thaï (St-Jacques, crevettes, calamars)", "Soupe thaï aux crevettes", "Nêm aux crevettes"]],
-        ["Plat au choix", ["Gambas au basilic", "Noix de St-Jacques au basilic", "Filet de lotte au basilic"]],
-        ["Accompagnement", ["Riz thaï, riz gluant ou nouilles sautées aux légumes"]],
-        ["Dessert au choix", ["3 boules de glace au choix", "Perles de coco", "Litchis au sirop", "Nougat chinois"]]
-      ]
-    },
-    {
-      "name": "Menu Gastronomique", "price": "43", "tag": "Homard au sel & poivre", "featured": true,
-      "courses": [
-        ["Entrée au choix", ["Assortiment à la vapeur", "Soupe de fruits de mer", "Salade de crevettes", "Beignets de crevettes"]],
-        ["Plat", ["Homard sauté au sel et poivre"]],
-        ["Accompagnement", ["Riz cantonais, nouilles sautées nature ou nouilles sautées aux fruits de mer"]],
-        ["Dessert au choix", ["Beignets de pomme, ananas ou banane flambés", "Salade de fruits", "Glace Mystère ou Mousse coco"]]
-      ]
-    },
-    {
-      "name": "½ Canard laqué pékinois", "price": "59", "per": "pour 2 pers.", "tag": "En 3 services",
-      "courses": [
-        ["1er service", ["La peau, servie avec crêpes de riz fines, ciboulette et sauce caramélisée"]],
-        ["2e service", ["La chair sautée au gingembre"]],
-        ["3e service", ["Le consommé de canard"]],
-        ["Accompagnement", ["Nouilles sautées aux légumes"]]
-      ]
-    },
-    {
-      "name": "Menu Canard laqué pékinois", "price": "78", "per": "pour 2 pers.", "tag": "Le grand festin",
-      "courses": [
-        ["Entrées", ["Nêms aux crevettes et assortiment à la vapeur"]],
-        ["Plat", ["½ canard laqué à la pékinoise en 3 services : la peau en crêpes de riz, la chair sautée au gingembre, le consommé"]],
-        ["Accompagnement", ["Nouilles sautées aux légumes"]],
-        ["Dessert", ["Au choix à la carte"]]
-      ]
-    }
-  ],
-  "wines": [
-    {"title": "Vins blancs", "regions": [
-      ["Val de Loire", [["Muscadet S.&M. sur lie L'Aubinière", "17,50", "11,50"], ["Sancerre, Cave du Château de Crézancy", "35,00", "19,00"]]],
-      ["Alsace", [["Riesling Domaine Hobel", "21,00", "14,00"]]],
-      ["Bordeaux", [["Graves Château des Gravières", "22,00", ""]]],
-      ["Bourgogne", [["Chablis 1er Cru « Montmains »", "45,00", ""], ["Meursault 1er Cru Les Charmes Dessus", "85,00", ""]]]
-    ]},
-    {"title": "Vins rosés", "regions": [
-      ["Provence", [["Coteaux d'Aix, Château de Beaulieu", "20,00", "13,00"], ["Château Roubine, Cuvée St-Hubert cru classé", "24,00", "16,00"], ["Bandol, Domaine de Val d'Arenc", "31,00", "18,00"]]],
-      ["Val de Loire", [["Sancerre, Cave du Château de Crézancy", "33,00", "19,00"]]],
-      ["Alsace", [["Pinot noir d'Alsace Réserve", "23,50", "14,50"]]],
-      ["Vallée du Rhône", [["Tavel, Domaine de la Génestière", "28,00", "16,00"]]]
-    ]},
-    {"title": "Vins rouges", "regions": [
-      ["Val de Loire", [["Touraine Gamay, Domaine de la Renne", "15,50", "11,50"], ["Chinon, Le Moulin à Tan", "21,00", "15,00"], ["Saumur-Champigny, Lieu-dit le Clos de Pérou", "23,00", "16,00"], ["St-Nicolas-de-Bourgueil, Les Quarterons", "23,00", "16,00"], ["Sancerre, Cave du Château de Crézancy", "34,00", "20,00"]]],
-      ["Vallée du Rhône", [["Côtes-du-Rhône, Domaine de la Saurine", "16,50", "11,50"], ["Vacqueyras", "25,00", "15,50"], ["Châteauneuf-du-Pape, Domaine du Père Caboche", "42,00", ""]]],
-      ["Beaujolais", [["Beaujolais, Château de Pizay", "19,00", "12,50"], ["Brouilly, Château St-Lager", "24,50", "15,00"], ["Moulin-à-Vent, Louis Tête", "25,00", "16,00"]]],
-      ["Bourgogne", [["Bourgogne A. Dupuis", "18,50", "12,50"], ["Mercurey 1er Cru, Clos du Château de Montaigu", "41,50", ""], ["Nuits-St-Georges 1er Cru Les Vaucrains 2002", "89,50", ""]]],
-      ["Bordeaux", [["Bordeaux Supérieur, Château Lestrille", "16,50", "11,50"], ["Lussac-St-Émilion, Château la Fleur Terrien", "23,50", "15,50"], ["Haut-Médoc, Château Haut-Bana", "23,50", "15,50"], ["St-Émilion Grand Cru, Château Vieux Guinot", "42,00", "24,00"], ["Margaux de Brane", "42,00", ""]]],
-      ["Alsace", [["Pinot d'Alsace Réserve", "25,50", ""]]]
-    ]}
+    {"code": "M30", "name": "Menu conseillé", "price": "30", "photo": "hargow",
+     "courses": [
+       ["Entrée au choix", ["V1 Raviolis aux crevettes à la vapeur", "9P Salade chinoise au poulet", "13 Nems au porc"]],
+       ["Plat au choix", ["21 Porc au caramel", "26 Bœuf aux oignons", "43 Poulet croustillant sur plaque chauffante"]],
+       ["Accompagnement au choix", ["55L Nouilles sautées aux légumes", "57 Riz cantonais", "61 Riz rouge à la sauce tomate"]],
+       ["Dessert au choix", ["Litchis au sirop", "Perles de coco ou chocolat", "Mystère vanille"]]
+     ]},
+    {"code": "M33", "name": "Menu du chef", "price": "33", "photo": "shumai",
+     "courses": [
+       ["Entrée au choix", ["V7 Assortiment à la vapeur", "9C Salade chinoise aux crevettes", "13C Nems aux crevettes"]],
+       ["Plat au choix", ["50 Canard laqué cantonais", "F19 Cuisses de grenouilles à la sauce piquante", "F23 Calamars au sel et poivre"]],
+       ["Accompagnement au choix", ["55L Nouilles sautées aux légumes", "57 Riz cantonais", "61 Riz rouge à la sauce tomate"]],
+       ["Dessert au choix", ["Litchis au sirop", "Perles de coco ou chocolat", "Mystère vanille"]]
+     ]}
   ]
 }

@@ -1,45 +1,33 @@
-/* Les Merveilles de Chine — interactions */
+/* Les Merveilles de Chine : interactions du site */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* Header : passe en fond plein au défilement */
-  const header = $('.site-header');
-  const mobileBar = $('.mobile-bar');
-  const onScroll = () => {
-    const y = window.scrollY;
-    if (header && !header.classList.contains('site-header--solid')) header.classList.toggle('is-solid', y > 40);
-    if (mobileBar) mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.5);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   /* Menu mobile */
-  const toggle = $('.menu-toggle');
+  const burger = $('.burger');
   const nav = $('#nav');
-  if (toggle && nav) {
+  if (burger && nav) {
     const setOpen = (open) => {
       nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-      header.classList.toggle('is-solid', open || window.scrollY > 40);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     };
-    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    burger.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
     $$('a', nav).forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   }
 
-  /* Apparition au défilement */
+  /* Apparition douce */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -6% 0px' });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-in'));
 
-  /* Horaires : ouvert / fermé (heure de Paris) */
-  const SLOTS = [[705, 870], [1110, 1350]]; // 11h45–14h30, 18h30–22h30
+  /* Ouvert ou fermé, à l'heure de Paris */
+  const SLOTS = [[705, 870], [1110, 1350]]; // 11h45 à 14h30, 18h30 à 22h30
   const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const fmt = (m) => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
   const paris = () => {
@@ -51,12 +39,12 @@
     const { day, min } = paris();
     const openDay = (d) => d !== 1;
     if (openDay(day)) {
-      for (const [a, b] of SLOTS) if (min >= a && min < b) return { open: true, text: `Ouvert · jusqu'à ${fmt(b)}` };
-      for (const [a] of SLOTS) if (min < a) return { open: false, text: `Fermé · ouvre à ${fmt(a)}` };
+      for (const [a, b] of SLOTS) if (min >= a && min < b) return { open: true, text: `Ouvert en ce moment, jusqu'à ${fmt(b)}` };
+      for (const [a] of SLOTS) if (min < a) return { open: false, text: `Fermé pour l'instant, ouverture à ${fmt(a)}` };
     }
     for (let i = 1; i <= 7; i++) {
       const d = (day + i) % 7;
-      if (openDay(d)) return { open: false, text: `Fermé · ouvre ${i === 1 ? 'demain' : DAYS[d]} à ${fmt(SLOTS[0][0])}` };
+      if (openDay(d)) return { open: false, text: `Fermé, réouverture ${i === 1 ? 'demain' : DAYS[d]} à ${fmt(SLOTS[0][0])}` };
     }
   };
   try {
@@ -67,22 +55,22 @@
     });
     const today = paris().day;
     $$('.hours tr[data-day]').forEach((tr) => { if (tr.dataset.day.split(',').includes(String(today))) tr.classList.add('is-today'); });
-  } catch (_) { /* navigateurs sans Intl : on garde l'affichage statique */ }
+  } catch (_) { /* affichage statique conservé */ }
 
-  /* Google Maps : rien n'est chargé avant l'accord explicite du visiteur */
-  const CONSENT_KEY = 'mdc-consent-google-maps';
+  /* Google Maps : rien n'est chargé avant l'accord du visiteur */
+  const KEY = 'mdc-consent-google-maps';
   const store = {
-    get() { try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; } },
-    set(v) { try { v ? localStorage.setItem(CONSENT_KEY, v) : localStorage.removeItem(CONSENT_KEY); } catch (_) {} },
+    get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } },
+    set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (_) {} },
   };
   const loadMap = (box) => {
-    if (box.querySelector('iframe')) return;
+    if ($('iframe', box)) return;
     const f = document.createElement('iframe');
-    f.title = "Plan d'accès, Les Merveilles de Chine à Villecresnes";
+    f.title = "Plan d'accès des Merveilles de Chine à Villecresnes";
     f.loading = 'lazy';
     f.referrerPolicy = 'no-referrer-when-downgrade';
     f.src = box.dataset.src;
-    box.querySelector('.map__consent')?.setAttribute('hidden', '');
+    $('.map__consent', box)?.setAttribute('hidden', '');
     box.appendChild(f);
   };
   $$('[data-map]').forEach((box) => {
@@ -91,43 +79,42 @@
   });
   $$('[data-consent-reset]').forEach((b) => b.addEventListener('click', () => {
     store.set(null);
-    alert("Votre accord pour Google Maps a été retiré. Le plan ne sera plus chargé.");
+    alert('Votre accord pour Google Maps a été retiré. Le plan ne sera plus chargé.');
     location.reload();
   }));
 
-  /* Année du pied de page */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Page Carte ---------- */
-  const chips = $$('.carte-nav__chips a');
-  if (chips.length) {
-    const sections = chips.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-    const setActive = (id) => {
-      chips.forEach((a) => {
-        const on = a.getAttribute('href') === `#${id}`;
-        a.classList.toggle('is-active', on);
-        if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-        else a.removeAttribute('aria-current');
-      });
-    };
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    sections.forEach((s) => spy.observe(s));
+  /* Carte : onglet actif selon la rubrique visible */
+  const tabs = $$('.tabs a');
+  if (tabs.length) {
+    const setActive = (id) => tabs.forEach((a) => {
+      const on = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('is-active', on);
+      if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      else a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-30% 0px -65% 0px' });
+    tabs.map((a) => $(a.getAttribute('href'))).filter(Boolean).forEach((s) => spy.observe(s));
   }
 
+  /* Carte : recherche par nom ou par numéro */
   const search = $('#search');
   if (search) {
-    const rows = $$('.dish-row');
+    const rows = $$('.row');
     const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    rows.forEach((r) => { r.dataset.q = norm(r.textContent); });
-    const empty = $('.no-result');
+    rows.forEach((r) => { r.dataset.q = ` ${norm(r.textContent)}`; });
+    const empty = $('.empty');
     const live = $('#search-status');
     search.addEventListener('input', () => {
       const q = norm(search.value.trim());
       let shown = 0;
-      rows.forEach((r) => { const ok = !q || r.dataset.q.includes(q); r.hidden = !ok; if (ok) shown++; });
-      $$('.carte-section[data-filterable]').forEach((s) => { s.hidden = q && !$$('.dish-row:not([hidden])', s).length; });
+      rows.forEach((r) => {
+        const code = norm(r.dataset.code || '');
+        const ok = !q || code === q || r.dataset.q.includes(q);
+        r.hidden = !ok; if (ok) shown++;
+      });
+      $$('.carte-section[data-filterable]').forEach((s) => { s.hidden = !!q && !$$('.row:not([hidden])', s).length; });
       $$('[data-hide-on-search]').forEach((s) => { s.hidden = !!q; });
       if (empty) empty.hidden = !(q && shown === 0);
       if (live) live.textContent = q ? `${shown} plat${shown > 1 ? 's' : ''} trouvé${shown > 1 ? 's' : ''}` : '';
