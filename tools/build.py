@@ -67,9 +67,9 @@ def head(title, desc, canonical):
 <meta property="og:image" content="assets/img/koi-1920.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="preload" href="assets/fonts/playfair-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/karla-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">
 {json.dumps({
@@ -93,7 +93,7 @@ def header(active, solid=False):
     carte_cur = ' aria-current="page"' if active == "carte" else ""
     return f"""<header class="site-header{' site-header--solid' if solid else ''}">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="Les Merveilles de Chine — accueil">
+    <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil">
       <span class="seal brush" aria-hidden="true">龍</span>
       <span class="brand__name">Les Merveilles de Chine<small>Villecresnes</small></span>
     </a>
@@ -114,7 +114,7 @@ HOURS = f"""<table class="hours">
   <caption class="sr-only">Horaires d'ouverture</caption>
   <tbody>
     <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
-    <tr data-day="2,3,4,5,6,0"><th scope="row">Mardi – Dimanche</th><td>11h45 – 14h30 · 18h30 – 22h30</td></tr>
+    <tr data-day="2,3,4,5,6,0"><th scope="row">Du mardi au dimanche</th><td>11h45 à 14h30, puis 18h30 à 22h30</td></tr>
   </tbody>
 </table>"""
 
@@ -138,16 +138,16 @@ def footer():
       <div>
         <h4>Horaires</h4>
         <ul>
-          <li>Mardi – Dimanche</li>
-          <li>11h45 – 14h30</li>
-          <li>18h30 – 22h30</li>
+          <li>Du mardi au dimanche</li>
+          <li>Midi : 11h45 à 14h30</li>
+          <li>Soir : 18h30 à 22h30</li>
           <li>Fermé le lundi</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Les Merveilles de Chine — Tous droits réservés</span>
-      <span><a href="carte.html">La carte</a> · <a href="credits.html">Crédits photos</a></span>
+      <span>© <span data-year>2026</span> Les Merveilles de Chine. Tous droits réservés.</span>
+      <span><a href="carte.html">La carte</a> · <a href="credits.html">Confidentialité et crédits</a> · <button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
     </div>
   </div>
 </footer>
@@ -196,7 +196,7 @@ def build_index():
     teaser_menus = [m for m in DATA["menus"] if m["name"] in ("Menu Conseillé", "Menu du Chef", "Menu Thaï Fruits de mer", "Menu Gastronomique")]
 
     html = head(
-        "Les Merveilles de Chine — Restaurant chinois & thaï à Villecresnes",
+        "Les Merveilles de Chine, restaurant chinois et thaï à Villecresnes",
         "Restaurant chinois et thaïlandais à Villecresnes : bouchées vapeur, plats sur fonte, fruits de mer et canard laqué pékinois. Ouvert du mardi au dimanche. Réservation au 01 45 69 51 61.",
         "https://merveilles-de-chine.onrender.com/",
     ) + header("home") + f"""
@@ -207,18 +207,12 @@ def build_index():
     </div>
     <div class="container hero__inner">
       <div class="hero__copy">
-        <p class="status" data-status role="status"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Mardi – Dimanche · midi &amp; soir</span></p>
-        <p class="eyebrow">Restaurant chinois &amp; thaï · Villecresnes</p>
-        <h1 id="hero-title" class="display">Les saveurs de la Chine, <em>servies comme une merveille.</em></h1>
-        <p class="hero__lead">Bouchées vapeur cuites minute, plats grésillants sur fonte, Saint-Jacques au wok et canard laqué pékinois en trois services — dans une salle calme, à deux pas du centre de Villecresnes.</p>
+        <p class="status" data-status role="status"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche, midi et soir</span></p>
+        <h1 id="hero-title" class="display">Cuisine chinoise et thaïlandaise à Villecresnes</h1>
+        <p class="hero__lead">Bouchées vapeur cuites minute, plats grésillants sur fonte, Saint-Jacques au wok et canard laqué pékinois en trois services. Une salle calme et climatisée, pour le déjeuner comme pour le dîner.</p>
         <div class="hero__actions">
           <a class="btn btn--gold btn--lg" href="carte.html">{icon('book')}Découvrir la carte</a>
           <a class="btn btn--ghost btn--lg" href="{TEL}">{icon('phone')}Réserver · {PHONE}</a>
-        </div>
-        <div class="hero__facts">
-          <div><strong>{DISHES_COUNT // 10 * 10}+ plats</strong>à la carte</div>
-          <div><strong>7 menus</strong>de 24 € à 78 €</div>
-          <div><strong>Sur place</strong>à emporter &amp; livraison</div>
         </div>
       </div>
       <p class="hero__vertical brush" aria-hidden="true">中華美味</p>
@@ -233,13 +227,12 @@ def build_index():
         <span class="seal seal-big brush" aria-hidden="true">龍</span>
       </div>
       <div class="reveal reveal-d1">
-        <p class="eyebrow">La maison</p>
-        <h2 id="maison-title" class="h2">Une cuisine de tradition, <em>généreuse et parfumée</em></h2>
+        <h2 id="maison-title" class="h2">Une cuisine de tradition, généreuse et parfumée</h2>
         <p class="lead">Aux Merveilles de Chine, la carte voyage de Canton à Pékin et jusqu'en Thaïlande : vapeur délicate, wok ardent, basilic et citronnelle. Une adresse familiale où l'on vient pour la fraîcheur des plats et la gentillesse du service.</p>
         <ul class="pillars">
-          <li><span class="ico">{icon('steam')}</span><div><h3>La vapeur, notre fierté</h3><p>Raviolis aux crevettes, boules de cristal, bouchées pékinoises : nos clients les citent en premier.</p></div></li>
-          <li><span class="ico">{icon('pot')}</span><div><h3>Le grésillement de la fonte</h3><p>Bœuf, canard, gambas ou Saint-Jacques arrivent à table encore crépitants sur leur plat en fonte.</p></div></li>
-          <li><span class="ico">{icon('flame')}</span><div><h3>Une touche de Thaïlande</h3><p>Basilic thaï, citronnelle, soupe et salade relevées : deux menus thaï dédiés.</p></div></li>
+          <li><div><h3>La vapeur, notre fierté</h3><p>Raviolis aux crevettes, boules de cristal, bouchées pékinoises : nos clients les citent en premier.</p></div></li>
+          <li><div><h3>Le grésillement de la fonte</h3><p>Bœuf, canard, gambas ou Saint-Jacques arrivent à table encore crépitants sur leur plat en fonte.</p></div></li>
+          <li><div><h3>Une touche de Thaïlande</h3><p>Basilic thaï, citronnelle, soupe et salade relevées : deux menus thaï dédiés.</p></div></li>
         </ul>
       </div>
     </div>
@@ -249,11 +242,10 @@ def build_index():
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Nos signatures</p>
-          <h2 id="sig-title" class="h2">Les plats qu'on <em>vient chercher</em></h2>
+          <h2 id="sig-title" class="h2">Les plats qu'on vient chercher</h2>
           <p class="lead">Une sélection de la carte, des bouchées vapeur aux grandes pièces à partager.</p>
         </div>
-        <a class="btn btn--ghost-dark" href="carte.html">Voir toute la carte {icon('arrow')}</a>
+        <a class="btn btn--ghost-dark" href="carte.html">Voir toute la carte</a>
       </div>
       <div class="bento">
         {''.join(cards)}
@@ -268,8 +260,7 @@ def build_index():
         {img('canard', 'Canard laqué pékinois découpé, peau dorée et brillante', 'ritual__img', 900, 676)}
       </div>
       <div class="reveal reveal-d1">
-        <p class="eyebrow">Le rituel de la maison</p>
-        <h2 id="canard-title" class="h2">Le canard laqué pékinois, <em>en trois services</em></h2>
+        <h2 id="canard-title" class="h2">Le canard laqué pékinois en trois services</h2>
         <p class="lead">Un plat de fête, préparé pour deux, qui se déguste en trois temps.</p>
         <ol class="steps">
           <li><div><h3>La peau croustillante</h3><p>Roulée dans de fines crêpes de riz avec ciboulette et sauce caramélisée.</p></div></li>
@@ -289,8 +280,7 @@ def build_index():
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Menus</p>
-          <h2 id="menus-title" class="h2">Des formules complètes, <em>de 24 € à 78 €</em></h2>
+          <h2 id="menus-title" class="h2">Sept menus, de 24 à 78 €</h2>
           <p class="lead">Entrée, plat, accompagnement et dessert. Menu conseillé, menu du chef, menus thaï, gastronomique au homard ou festin de canard laqué.</p>
         </div>
         <a class="btn" href="carte.html#menus">{icon('book')}Détail des menus</a>
@@ -305,15 +295,14 @@ def build_index():
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Ce que nos clients soulignent</p>
-          <h2 id="praise-title" class="h2">Plus de 300 avis, <em>les mêmes mots qui reviennent</em></h2>
+          <h2 id="praise-title" class="h2">Ce que nos clients disent le plus souvent</h2>
         </div>
       </div>
       <div class="praise">
-        <div class="praise__item reveal">{icon('leaf')}<h3>Des plats frais</h3><p>Une cuisine savoureuse et de qualité, avec une mention spéciale pour la vapeur.</p></div>
-        <div class="praise__item reveal reveal-d1">{icon('smile')}<h3>Un service souriant</h3><p>Une équipe aimable et attentionnée, du premier accueil au dessert.</p></div>
-        <div class="praise__item reveal reveal-d2">{icon('moon')}<h3>Une salle calme</h3><p>Un cadre reposant pour un déjeuner rapide comme pour un dîner qui prend son temps.</p></div>
-        <div class="praise__item reveal reveal-d3">{icon('users')}<h3>Idéal en famille</h3><p>Beaucoup de choix, des plats à partager et un bon rapport qualité-prix.</p></div>
+        <div class="praise__item reveal"><h3>Des plats frais</h3><p>Une cuisine savoureuse et de qualité, avec une mention spéciale pour la vapeur.</p></div>
+        <div class="praise__item reveal reveal-d1"><h3>Un service souriant</h3><p>Une équipe aimable et attentionnée, du premier accueil au dessert.</p></div>
+        <div class="praise__item reveal reveal-d2"><h3>Une salle calme</h3><p>Un cadre reposant pour un déjeuner rapide comme pour un dîner qui prend son temps.</p></div>
+        <div class="praise__item reveal reveal-d3"><h3>Idéal en famille</h3><p>Beaucoup de choix, des plats à partager et un bon rapport qualité-prix.</p></div>
       </div>
     </div>
   </section>
@@ -322,8 +311,7 @@ def build_index():
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Infos pratiques</p>
-          <h2 id="infos-title" class="h2">Venir aux <em>Merveilles de Chine</em></h2>
+          <h2 id="infos-title" class="h2">Infos pratiques</h2>
         </div>
       </div>
       <div class="infos">
@@ -335,7 +323,7 @@ def build_index():
           <div class="info-block">
             <h3>{icon('pin')}Adresse</h3>
             <address>{ADDRESS}<br>{CITY}</address>
-            <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">Itinéraire {icon('arrow')}</a>
+            <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">Itinéraire</a>
           </div>
           <div class="info-block">
             <h3>{icon('phone')}Réservation</h3>
@@ -350,9 +338,16 @@ def build_index():
             <p class="small-note" style="margin-top:.85rem">Livraison à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny (minimum 30 €).</p>
           </div>
         </div>
-        <div class="map reveal reveal-d1">
-          <iframe title="Plan d'accès — Les Merveilles de Chine, Villecresnes" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Les+Merveilles+de+Chine,+2+Avenue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny,+94440+Villecresnes&output=embed"></iframe>
+        <div class="map reveal reveal-d1" data-map data-src="https://www.google.com/maps?q=Les+Merveilles+de+Chine,+2+Avenue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny,+94440+Villecresnes&amp;output=embed">
+          <div class="map__consent">
+            <p class="map__title">Plan d'accès</p>
+            <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
+            <p class="map__links"><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
+            <div class="map__actions">
+              <button class="btn" type="button" data-map-accept>Accepter et afficher le plan</button>
+              <a class="btn btn--ghost-dark" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -411,12 +406,12 @@ def build_carte():
     for w in DATA["wines"]:
         regions = "".join(
             f'<h4>{e(r)}</h4><table><thead><tr><th class="sr-only">Vin</th><th>75 cl</th><th>37 cl</th></tr></thead><tbody>'
-            + "".join(f'<tr><td>{e(n)}</td><td class="p">{a} €</td><td class="p">{(b + " €") if b else "—"}</td></tr>' for n, a, b in lst)
+            + "".join(f'<tr><td>{e(n)}</td><td class="p">{a} €</td><td class="p">{(b + " €") if b else ""}</td></tr>' for n, a, b in lst)
             + "</tbody></table>" for r, lst in w["regions"])
         wines.append(f'<article class="wine-card reveal"><h3><i style="background:{wine_dots[w["title"]]}" aria-hidden="true"></i>{w["title"]}</h3>{regions}</article>')
 
     html = head(
-        "La carte — Les Merveilles de Chine, Villecresnes",
+        "La carte des Merveilles de Chine, Villecresnes",
         f"La carte complète des Merveilles de Chine : {DISHES_COUNT} plats, cuisine à la vapeur, soupes, nêms, viandes et volailles, fruits de mer, spécialités du chef, menus de 24 € à 78 € et carte des vins.",
         "https://merveilles-de-chine.onrender.com/carte.html",
     ) + header("carte", solid=True) + f"""
@@ -425,7 +420,7 @@ def build_carte():
     <div class="page-hero__bg">{img('koi-960', '', w=960, h=640, lazy=False)}</div>
     <div class="container page-hero__inner">
       <div>
-        <p class="eyebrow">La carte · {DISHES_COUNT} plats · 7 menus</p>
+        <p class="page-hero__meta">{DISHES_COUNT} plats, 7 menus et une carte des vins</p>
         <h1 id="carte-title" class="display">La carte</h1>
         <p class="lead">De la vapeur au wok, de Canton à Bangkok. Prix nets, service compris.</p>
         <div class="hero__actions" style="margin-top:1.75rem">
@@ -464,8 +459,7 @@ def build_carte():
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Menus</p>
-          <h2 id="h-menus" class="h2">Nos formules, <em>de 24 € à 78 €</em></h2>
+          <h2 id="h-menus" class="h2">Nos menus</h2>
           <p class="lead">Chaque menu comprend entrée, plat, accompagnement et dessert.</p>
         </div>
       </div>
@@ -479,8 +473,7 @@ def build_carte():
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Cave</p>
-          <h2 id="h-vins" class="h2">La carte <em>des vins</em></h2>
+          <h2 id="h-vins" class="h2">La carte des vins</h2>
           <p class="lead">Une sélection d'appellations françaises, en bouteille ou en demi-bouteille.</p>
         </div>
       </div>
@@ -498,15 +491,18 @@ def build_carte():
 
 def build_credits():
     rows = "".join(
-        f'<li><strong>{e(c["file"])}</strong> — « {e(c["title"].removeprefix("File:"))} », {e(c["artist"]) or "auteur inconnu"}, '
+        f'<li><strong>{e(c["file"])}</strong> : « {e(c["title"].removeprefix("File:"))} », {e(c["artist"]) or "auteur inconnu"}, '
         f'licence {e(c["lic"])}, <a href="{e(c["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a>. Image redimensionnée.</li>'
         for c in CREDITS)
-    html = head("Crédits photos — Les Merveilles de Chine", "Crédits et licences des photographies du site.", "https://merveilles-de-chine.onrender.com/credits.html") \
+    html = head("Confidentialité et crédits photos, Les Merveilles de Chine", "Crédits et licences des photographies du site.", "https://merveilles-de-chine.onrender.com/credits.html") \
         + header("credits", solid=True) + f"""
 <main id="main" class="section" style="padding-top:calc(var(--header-h) + 4rem)">
   <div class="container" style="max-width:860px">
-    <p class="eyebrow">Mentions</p>
-    <h1 class="h2">Crédits photos</h1>
+    <h1 class="h2">Confidentialité</h1>
+    <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même.</p>
+    <p>Le plan d'accès de la page d'accueil est fourni par Google Maps. Il n'est chargé que si vous cliquez sur « Accepter et afficher le plan ». Google peut alors déposer des cookies et recevoir votre adresse IP, selon sa <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">politique de confidentialité</a>. Votre choix est enregistré dans votre navigateur (stockage local, sans cookie) et vous pouvez le retirer à tout moment :</p>
+    <p><button class="btn btn--ghost-dark" type="button" data-consent-reset>Retirer mon accord pour Google Maps</button></p>
+    <h2 class="h2" style="margin-top:3rem">Crédits photos</h2>
     <p>Les photos « maison » (homard, soupe de raviolis, trois délices) et la photo des carpes koï proviennent du restaurant. Les autres photos sont des illustrations sous licence libre :</p>
     <ul style="display:grid;gap:.6rem;padding-left:1.2rem">{rows}</ul>
   </div>
@@ -519,4 +515,4 @@ if __name__ == "__main__":
     build_index()
     build_carte()
     build_credits()
-    print(f"OK — {DISHES_COUNT} plats, {len(DATA['menus'])} menus")
+    print(f"OK: {DISHES_COUNT} plats, {len(DATA['menus'])} menus")

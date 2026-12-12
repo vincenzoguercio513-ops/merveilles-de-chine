@@ -69,6 +69,32 @@
     $$('.hours tr[data-day]').forEach((tr) => { if (tr.dataset.day.split(',').includes(String(today))) tr.classList.add('is-today'); });
   } catch (_) { /* navigateurs sans Intl : on garde l'affichage statique */ }
 
+  /* Google Maps : rien n'est chargé avant l'accord explicite du visiteur */
+  const CONSENT_KEY = 'mdc-consent-google-maps';
+  const store = {
+    get() { try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; } },
+    set(v) { try { v ? localStorage.setItem(CONSENT_KEY, v) : localStorage.removeItem(CONSENT_KEY); } catch (_) {} },
+  };
+  const loadMap = (box) => {
+    if (box.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.title = "Plan d'accès, Les Merveilles de Chine à Villecresnes";
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.src = box.dataset.src;
+    box.querySelector('.map__consent')?.setAttribute('hidden', '');
+    box.appendChild(f);
+  };
+  $$('[data-map]').forEach((box) => {
+    if (store.get() === 'granted') loadMap(box);
+    $('[data-map-accept]', box)?.addEventListener('click', () => { store.set('granted'); loadMap(box); });
+  });
+  $$('[data-consent-reset]').forEach((b) => b.addEventListener('click', () => {
+    store.set(null);
+    alert("Votre accord pour Google Maps a été retiré. Le plan ne sera plus chargé.");
+    location.reload();
+  }));
+
   /* Année du pied de page */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

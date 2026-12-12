@@ -2,7 +2,7 @@
   "sections": [
     {
       "id": "vapeur", "title": "Cuisine à la vapeur", "zh": "蒸", "photo": "dimsum",
-      "intro": "Bouchées délicates cuites minute en panier de bambou — la spécialité que nos clients citent le plus.",
+      "intro": "Bouchées délicates cuites minute en panier de bambou. La spécialité que nos clients citent le plus.",
       "items": [
         ["Raviolis aux crevettes", "4,50"],
         ["Boules de cristal aux crevettes et au poulet", "4,50"],
@@ -93,7 +93,7 @@
     },
     {
       "id": "mer", "title": "Spécialités fruits de mer", "zh": "海", "photo": "trois-delices-maison",
-      "intro": "Saint-Jacques, gambas, lotte et turbot — la mer travaillée au wok, au sel et poivre ou au basilic thaï.",
+      "intro": "Saint-Jacques, gambas, lotte et turbot, travaillés au wok, au sel et poivre ou au basilic thaï.",
       "items": [
         ["Turbot sauté du chef", "18,00"],
         ["Filet de sole grillée", "14,50"],
