@@ -1,0 +1,248 @@
+{
+  "sections": [
+    {
+      "id": "vapeur", "title": "Cuisine à la vapeur", "zh": "蒸", "photo": "dimsum",
+      "intro": "Bouchées délicates cuites minute en panier de bambou — la spécialité que nos clients citent le plus.",
+      "items": [
+        ["Raviolis aux crevettes", "4,50"],
+        ["Boules de cristal aux crevettes et au poulet", "4,50"],
+        ["Panier aux quatre Bonheurs", "4,50"],
+        ["Raviolis au poulet", "4,50"],
+        ["Bouchées pékinoises", "4,50"],
+        ["Bouchées de porc", "4,50"],
+        ["Petits croissants farcis au porc", "4,50"],
+        ["Assortiment à la vapeur", "5,50", {"star": true, "photo": "dimsum"}]
+      ]
+    },
+    {
+      "id": "soupes", "title": "Potages & soupes", "zh": "湯", "photo": "soupe-maison",
+      "intro": "Bouillons parfumés, du velouté d'asperges au crabe à la soupe thaï relevée.",
+      "items": [
+        ["Soupe maison (noix de St-Jacques, crevettes et calamars)", "6,50", {"star": true, "photo": "soupe-maison"}],
+        ["Soupe de raviolis chinois aux crevettes", "6,50", {"photo": "soupe-raviolis"}],
+        ["Velouté d'asperges au crabe", "5,50"],
+        ["Potage pékinois", "4,50", {"spicy": true}],
+        ["Soupe thaï aux crevettes", "6,50", {"spicy": true}],
+        ["Soupe au poulet et aux vermicelles transparents", "4,50"]
+      ]
+    },
+    {
+      "id": "entrees", "title": "Hors d'œuvre", "zh": "前", "photo": "nems",
+      "intro": "Nêms croustillants, salades fraîches et beignets dorés pour ouvrir le repas.",
+      "items": [
+        ["Salade thaï (noix de St-Jacques, crevettes et calamars)", "7,50", {"spicy": true}],
+        ["Salade avocat, papaye et crevettes", "8,50"],
+        ["Salade chinoise au crabe", "6,00"],
+        ["Salade chinoise au poulet", "4,50"],
+        ["Salade chinoise au jambon", "4,50"],
+        ["Nêms au porc", "4,50", {"photo": "nems"}],
+        ["Nêms au poulet", "5,00"],
+        ["Nêms aux crevettes", "5,50"],
+        ["Beignets de crevettes", "6,50"],
+        ["Samoussas au bœuf", "6,00"],
+        ["Hors d'œuvre chauds (pour 1 pers.)", "8,50"],
+        ["Assortiment de hors d'œuvre chauds (pour 2 pers.)", "17,00", {"star": true}],
+        ["Omelette aux crevettes", "5,50"],
+        ["Raviolis shanghaïens poêlés", "7,50"],
+        ["Raviolis aux crevettes frits", "6,50"],
+        ["Bo Bún au bœuf", "8,00"],
+        ["Beignets de calamars", "7,50"],
+        ["Rouleaux de printemps froids", "4,50"]
+      ]
+    },
+    {
+      "id": "viandes", "title": "Viandes", "zh": "肉", "photo": "boeuf-fonte",
+      "intro": "Bœuf et agneau sautés au wok ou servis grésillants sur plat en fonte.",
+      "items": [
+        ["Porc à la sauce caramélisée", "8,00"],
+        ["Travers de porc laqué", "9,50"],
+        ["Bœuf sauté au gingembre et à la ciboulette", "9,50", {"photo": "boeuf-saute"}],
+        ["Bœuf aux champignons noirs", "9,50"],
+        ["Bœuf Luc Lac", "9,50"],
+        ["Bœuf aux oignons", "9,50"],
+        ["Bœuf à la sauce saté sur plat en fonte", "9,50", {"iron": true}],
+        ["Bœuf à la sauce piquante", "9,50", {"spicy": true}],
+        ["Bœuf aux cinq parfums", "9,50"],
+        ["Bœuf sauté aux grains de soja noir", "9,50", {"spicy": true}],
+        ["Bœuf à la citronnelle sur plat en fonte", "11,00", {"spicy": true, "iron": true, "star": true, "photo": "boeuf-fonte"}],
+        ["Agneau sauté au basilic sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
+        ["Agneau au saté sur plat en fonte", "11,00", {"iron": true}]
+      ]
+    },
+    {
+      "id": "volailles", "title": "Volailles", "zh": "禽", "photo": "canard",
+      "intro": "Du poulet au citron au canard laqué cantonais, laqué et rôti dans la tradition.",
+      "items": [
+        ["Poulet sauté au basilic sur plat en fonte", "8,00", {"spicy": true, "iron": true}],
+        ["Poulet à la citronnelle", "8,00"],
+        ["Brochettes de poulet grillé", "8,00"],
+        ["Poulet au citron", "8,00", {"photo": "poulet-citron"}],
+        ["Poulet croustillant sur plat en fonte", "9,00", {"iron": true}],
+        ["Poulet à l'ananas frais", "8,00"],
+        ["Poulet au curry", "8,00"],
+        ["Poulet sauté aux champignons noirs", "8,00"],
+        ["Canard laqué cantonais", "11,00", {"star": true, "photo": "canard"}],
+        ["Canard à l'orange", "11,00"],
+        ["Canard sauté au basilic sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
+        ["Canard shanghaïen sur plat en fonte", "11,00", {"iron": true}],
+        ["Canard à la citronnelle sur plat en fonte", "11,00", {"spicy": true, "iron": true}],
+        ["Canard sauté aux champignons noirs", "11,00"],
+        ["Canard aux cinq parfums sur plat en fonte", "13,00", {"iron": true}],
+        ["Canard laqué pékinois en 3 services (pour 2 pers.)", "59,90", {"star": true, "photo": "canard-laque"}]
+      ]
+    },
+    {
+      "id": "mer", "title": "Spécialités fruits de mer", "zh": "海", "photo": "trois-delices-maison",
+      "intro": "Saint-Jacques, gambas, lotte et turbot — la mer travaillée au wok, au sel et poivre ou au basilic thaï.",
+      "items": [
+        ["Turbot sauté du chef", "18,00"],
+        ["Filet de sole grillée", "14,50"],
+        ["Filet de lotte au sel et poivre", "14,50"],
+        ["Filet de lotte à la citronnelle sur plat en fonte", "14,50", {"spicy": true, "iron": true}],
+        ["Filet de lotte à l'aigre-douce", "14,50"],
+        ["Trois délices aux ananas frais", "15,00", {"star": true, "photo": "trois-delices-maison"}],
+        ["Noix de St-Jacques à l'impérial", "15,00", {"spicy": true}],
+        ["Noix de St-Jacques au gingembre et à la ciboulette", "15,00"],
+        ["Noix de St-Jacques sautées à l'ail", "16,00"],
+        ["Noix de St-Jacques à la sauce saté sur plat en fonte", "15,00", {"iron": true}],
+        ["Noix de St-Jacques au sel et poivre sur plat en fonte", "16,00", {"iron": true}],
+        ["Noix de St-Jacques nappées de crevettes", "18,00"],
+        ["Gambas au gingembre et ciboulette sur plat en fonte", "16,00", {"iron": true}],
+        ["Gambas au basilic sur plat en fonte", "16,00", {"spicy": true, "iron": true}],
+        ["Brochettes de gambas grillées", "18,00"],
+        ["Grosses crevettes sautées au sel et au poivre", "14,00", {"photo": "crevettes-sel-poivre"}],
+        ["Crevettes sautées aux grains de soja noir", "14,50"],
+        ["Crevettes sautées aux noix de cajou sur plat en fonte", "10,50", {"iron": true}],
+        ["Crevettes sautées à la sauce piquante sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
+        ["Crevettes sautées au curry", "10,50"],
+        ["Crevettes au basilic sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
+        ["Cuisses de grenouilles au sel et au poivre", "10,50"],
+        ["Cuisses de grenouilles à la sauce piquante sur plat en fonte", "10,50", {"spicy": true, "iron": true}],
+        ["Calamars au sel et poivre", "10,50"],
+        ["Calamars au basilic sur plat en fonte", "10,50", {"iron": true}],
+        ["Fruits de mer sautés à la sauce saté sur plat en fonte", "14,50", {"iron": true}],
+        ["Poêle du chef", "16,00"]
+      ]
+    },
+    {
+      "id": "chef", "title": "Spécialités du chef", "zh": "廚", "photo": "homard-maison",
+      "intro": "Homard breton, langouste et fondues à partager : les grandes tables de la maison.",
+      "items": [
+        ["Fondue royale aux fruits de mer (pour 2 pers.)", "62,00"],
+        ["Fondue variée (pour 2 pers.)", "56,00"],
+        ["Homard breton au sel et poivre ou à la vapeur", "39,00", {"star": true}],
+        ["Homard au sel et poivre ou à la vapeur", "29,00", {"photo": "homard-maison"}],
+        ["Homard au gingembre et à la ciboulette", "29,00"],
+        ["Langouste sautée au sel et poivre", "32,00"],
+        ["Langouste sautée du chef", "32,00"]
+      ]
+    },
+    {
+      "id": "accompagnements", "title": "Accompagnements", "zh": "飯", "photo": "riz-cantonais",
+      "intro": "Riz, nouilles et légumes sautés pour compléter chaque plat.",
+      "items": [
+        ["Nouilles sautées du chef (crevettes, bœuf et poulet)", "8,00", {"star": true, "photo": "nouilles"}],
+        ["Germes de soja sautés", "4,50"],
+        ["Chou chinois", "4,50"],
+        ["Légumes variés sautés", "4,50"],
+        ["Brocolis sautés à la sauce d'huître", "5,00"],
+        ["Nouilles sautées aux légumes", "4,50"],
+        ["Vermicelles sautés aux légumes", "5,00"],
+        ["Riz cantonais", "4,50", {"photo": "riz-cantonais"}],
+        ["Riz sauté au poulet et curry", "5,00"],
+        ["Riz sauté aux crevettes", "5,50"],
+        ["Riz parfumé", "3,00"],
+        ["Riz sauté à la thaïlandaise", "6,00", {"spicy": true}],
+        ["Riz gluant", "3,50"],
+        ["Champignons noirs sautés à la ciboulette", "5,00"]
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "Menu Conseillé", "price": "24", "tag": "Le classique",
+      "courses": [
+        ["Entrée au choix", ["Salade de poulet", "Nêm au porc", "Raviolis aux crevettes à la vapeur"]],
+        ["Plat au choix", ["Bœuf sauté aux oignons", "Calamars sautés à la sauce piquante", "Poulet sauté aux champignons noirs"]],
+        ["Accompagnement", ["Riz cantonais ou nouilles sautées nature"]],
+        ["Dessert au choix", ["2 boules de glace au choix", "Nougat chinois", "Litchis ou arbouses au sirop", "Beignets de pomme, ananas ou banane"]]
+      ]
+    },
+    {
+      "name": "Menu du Chef", "price": "28", "tag": "Le préféré",
+      "courses": [
+        ["Entrée au choix", ["Salade chinoise aux crevettes", "Assortiment à la vapeur", "Nêm au porc"]],
+        ["Plat au choix", ["Canard laqué cantonais", "Poulet croustillant à la sauce caramélisée", "Crevettes sautées au curry"]],
+        ["Accompagnement", ["Riz cantonais ou nouilles sautées nature", "Légumes"]],
+        ["Dessert au choix", ["Perles de coco", "Salade de fruits", "2 boules de glace au choix", "Beignets de pomme, ananas ou banane"]]
+      ]
+    },
+    {
+      "name": "Menu Thaï", "price": "24", "tag": "Saveurs de basilic",
+      "courses": [
+        ["Entrée au choix", ["Salade thaï aux crevettes", "Nêm au porc", "Potage pékinois"]],
+        ["Plat au choix", ["Crevettes au basilic", "Bœuf au basilic", "Filet de porc au basilic"]],
+        ["Accompagnement", ["Riz cantonais, nouilles sautées nature, légumes ou riz au curry"]],
+        ["Dessert au choix", ["Perles de coco", "Salade de fruits", "Litchis au sirop", "Nougat chinois"]]
+      ]
+    },
+    {
+      "name": "Menu Thaï Fruits de mer", "price": "29", "tag": "Iodé & parfumé",
+      "courses": [
+        ["Entrée au choix", ["Salade thaï (St-Jacques, crevettes, calamars)", "Soupe thaï aux crevettes", "Nêm aux crevettes"]],
+        ["Plat au choix", ["Gambas au basilic", "Noix de St-Jacques au basilic", "Filet de lotte au basilic"]],
+        ["Accompagnement", ["Riz thaï, riz gluant ou nouilles sautées aux légumes"]],
+        ["Dessert au choix", ["3 boules de glace au choix", "Perles de coco", "Litchis au sirop", "Nougat chinois"]]
+      ]
+    },
+    {
+      "name": "Menu Gastronomique", "price": "43", "tag": "Homard au sel & poivre", "featured": true,
+      "courses": [
+        ["Entrée au choix", ["Assortiment à la vapeur", "Soupe de fruits de mer", "Salade de crevettes", "Beignets de crevettes"]],
+        ["Plat", ["Homard sauté au sel et poivre"]],
+        ["Accompagnement", ["Riz cantonais, nouilles sautées nature ou nouilles sautées aux fruits de mer"]],
+        ["Dessert au choix", ["Beignets de pomme, ananas ou banane flambés", "Salade de fruits", "Glace Mystère ou Mousse coco"]]
+      ]
+    },
+    {
+      "name": "½ Canard laqué pékinois", "price": "59", "per": "pour 2 pers.", "tag": "En 3 services",
+      "courses": [
+        ["1er service", ["La peau, servie avec crêpes de riz fines, ciboulette et sauce caramélisée"]],
+        ["2e service", ["La chair sautée au gingembre"]],
+        ["3e service", ["Le consommé de canard"]],
+        ["Accompagnement", ["Nouilles sautées aux légumes"]]
+      ]
+    },
+    {
+      "name": "Menu Canard laqué pékinois", "price": "78", "per": "pour 2 pers.", "tag": "Le grand festin",
+      "courses": [
+        ["Entrées", ["Nêms aux crevettes et assortiment à la vapeur"]],
+        ["Plat", ["½ canard laqué à la pékinoise en 3 services : la peau en crêpes de riz, la chair sautée au gingembre, le consommé"]],
+        ["Accompagnement", ["Nouilles sautées aux légumes"]],
+        ["Dessert", ["Au choix à la carte"]]
+      ]
+    }
+  ],
+  "wines": [
+    {"title": "Vins blancs", "regions": [
+      ["Val de Loire", [["Muscadet S.&M. sur lie L'Aubinière", "17,50", "11,50"], ["Sancerre, Cave du Château de Crézancy", "35,00", "19,00"]]],
+      ["Alsace", [["Riesling Domaine Hobel", "21,00", "14,00"]]],
+      ["Bordeaux", [["Graves Château des Gravières", "22,00", ""]]],
+      ["Bourgogne", [["Chablis 1er Cru « Montmains »", "45,00", ""], ["Meursault 1er Cru Les Charmes Dessus", "85,00", ""]]]
+    ]},
+    {"title": "Vins rosés", "regions": [
+      ["Provence", [["Coteaux d'Aix, Château de Beaulieu", "20,00", "13,00"], ["Château Roubine, Cuvée St-Hubert cru classé", "24,00", "16,00"], ["Bandol, Domaine de Val d'Arenc", "31,00", "18,00"]]],
+      ["Val de Loire", [["Sancerre, Cave du Château de Crézancy", "33,00", "19,00"]]],
+      ["Alsace", [["Pinot noir d'Alsace Réserve", "23,50", "14,50"]]],
+      ["Vallée du Rhône", [["Tavel, Domaine de la Génestière", "28,00", "16,00"]]]
+    ]},
+    {"title": "Vins rouges", "regions": [
+      ["Val de Loire", [["Touraine Gamay, Domaine de la Renne", "15,50", "11,50"], ["Chinon, Le Moulin à Tan", "21,00", "15,00"], ["Saumur-Champigny, Lieu-dit le Clos de Pérou", "23,00", "16,00"], ["St-Nicolas-de-Bourgueil, Les Quarterons", "23,00", "16,00"], ["Sancerre, Cave du Château de Crézancy", "34,00", "20,00"]]],
+      ["Vallée du Rhône", [["Côtes-du-Rhône, Domaine de la Saurine", "16,50", "11,50"], ["Vacqueyras", "25,00", "15,50"], ["Châteauneuf-du-Pape, Domaine du Père Caboche", "42,00", ""]]],
+      ["Beaujolais", [["Beaujolais, Château de Pizay", "19,00", "12,50"], ["Brouilly, Château St-Lager", "24,50", "15,00"], ["Moulin-à-Vent, Louis Tête", "25,00", "16,00"]]],
+      ["Bourgogne", [["Bourgogne A. Dupuis", "18,50", "12,50"], ["Mercurey 1er Cru, Clos du Château de Montaigu", "41,50", ""], ["Nuits-St-Georges 1er Cru Les Vaucrains 2002", "89,50", ""]]],
+      ["Bordeaux", [["Bordeaux Supérieur, Château Lestrille", "16,50", "11,50"], ["Lussac-St-Émilion, Château la Fleur Terrien", "23,50", "15,50"], ["Haut-Médoc, Château Haut-Bana", "23,50", "15,50"], ["St-Émilion Grand Cru, Château Vieux Guinot", "42,00", "24,00"], ["Margaux de Brane", "42,00", ""]]],
+      ["Alsace", [["Pinot d'Alsace Réserve", "25,50", ""]]]
+    ]}
+  ]
+}
