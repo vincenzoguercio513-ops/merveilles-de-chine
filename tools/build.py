@@ -75,16 +75,56 @@ def mountains(front, layers=("#ece0c8", "#e2d3b6", "#d8c7a6"), pag="#c4b08c", bi
 </svg>"""
 
 
-def head(title, desc, path):
-    ld = {
-        "@context": "https://schema.org", "@type": "Restaurant", "name": "Les Merveilles de Chine",
-        "servesCuisine": ["Chinoise", "Thaïlandaise"], "priceRange": "€€", "telephone": "+33145695161",
-        "url": SITE + "/", "menu": SITE + "/carte.html", "acceptsReservations": "True",
+SAME_AS = [
+    MAPS,
+    "https://www.eat-list.fr/villecresnes-94440/restaurant-chinois-10/les-merveilles-de-chine-22619",
+    "https://restoranking.fr/r/les-merveilles-de-chine_163975",
+    "https://wanderlog.com/place/details/3629261/les-merveilles-de-chine",
+]
+
+
+def price_num(p):
+    return p.replace(",", ".")
+
+
+def menu_schema():
+    """Carte complète en Menu / MenuSection / MenuItem, pour Google et les moteurs IA."""
+    secs = [{"@type": "MenuSection", "name": "Spécialités",
+             "hasMenuItem": [{"@type": "MenuItem", "name": f'{x["code"]} {x["name"]}', "description": x["text"],
+                              "offers": {"@type": "Offer", "price": x["price"] + ".00", "priceCurrency": "EUR"}} for x in DATA["specials"]]},
+            {"@type": "MenuSection", "name": "Menus",
+             "hasMenuItem": [{"@type": "MenuItem", "name": f'{m["code"]} {m["name"]}',
+                              "description": "Entrée, plat, accompagnement et dessert au choix",
+                              "offers": {"@type": "Offer", "price": m["price"] + ".00", "priceCurrency": "EUR"}} for m in DATA["menus"]]}]
+    for sec in DATA["sections"]:
+        secs.append({"@type": "MenuSection", "name": sec["title"], "hasMenuItem": [
+            {"@type": "MenuItem", "name": f"{i[0]} {i[1]}",
+             "offers": {"@type": "Offer", "price": price_num(i[3]), "priceCurrency": "EUR"}} for i in sec["items"]]})
+    return {"@type": "Menu", "name": "La carte des Merveilles de Chine", "url": SITE + "/carte.html", "inLanguage": "fr", "hasMenuSection": secs}
+
+
+def restaurant_schema(full_menu=False):
+    return {
+        "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE + "/#restaurant", "name": "Les Merveilles de Chine",
+        "description": "Restaurant chinois et thaï à Villecresnes : bouchées vapeur, plats sur plaque chauffante, fruits de mer, canard laqué pékinois en trois services et fondues. Sur place, à emporter et en livraison.",
+        "image": [SITE + "/assets/img/koi-1920.webp", SITE + "/assets/img/plats/canard.webp"],
+        "logo": SITE + "/assets/img/favicon.svg",
+        "servesCuisine": ["Chinoise", "Thaïlandaise"], "priceRange": "€€", "currenciesAccepted": "EUR",
+        "paymentAccepted": "Carte bancaire, espèces, tickets restaurant", "telephone": "+33145695161",
+        "url": SITE + "/", "acceptsReservations": True, "sameAs": SAME_AS,
+        "hasMenu": menu_schema() if full_menu else SITE + "/carte.html",
+        "areaServed": ["Villecresnes", "Mandres-les-Roses", "Marolles-en-Brie", "Santeny"],
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("Terrasse", "Climatisation", "Vente à emporter", "Livraison")],
         "address": {"@type": "PostalAddress", "streetAddress": ADDRESS, "postalCode": "94440", "addressLocality": "Villecresnes", "addressCountry": "FR"},
         "geo": {"@type": "GeoCoordinates", "latitude": 48.7278844, "longitude": 2.5366183},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": o, "closes": c}
                                       for o, c in (("11:45", "14:30"), ("18:30", "22:30"))],
     }
+
+
+def head(title, desc, path, schema=None, image="assets/img/koi-1920.webp", robots="index, follow"):
+    schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in schemas)
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -93,19 +133,22 @@ def head(title, desc, path):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#1f5a48">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{SITE}/{path}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/assets/img/plats/canard.webp">
+<meta property="og:url" content="{SITE}/{path}">
+<meta property="og:site_name" content="Les Merveilles de Chine">
+<meta property="og:image" content="{SITE}/{image}">
 <meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lilitaone-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
+{ld}</head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 """
@@ -251,13 +294,14 @@ def build_index():
     others = DATA["specials"][1:]
 
     html = head(
-        "Les Merveilles de Chine, restaurant chinois et thaï à Villecresnes",
-        "Restaurant chinois et thaï à Villecresnes : vapeurs, plats sur plaque chauffante, fruits de mer, canard laqué pékinois et fondues. Sur place, à emporter et en livraison. 01 45 69 51 61.",
+        "Restaurant chinois à Villecresnes | Les Merveilles de Chine",
+        "Restaurant chinois et thaï à Villecresnes : vapeurs, plaques chauffantes, canard laqué pékinois. Sur place, à emporter ou en livraison. 01 45 69 51 61.",
         "",
+        schema=restaurant_schema(),
     ) + header("home") + f"""
 <main id="main">
   <section class="hero hero--koi" aria-labelledby="titre">
-    <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" fetchpriority="high">
+    <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="Carpes koï orange, blanches et dorées dans le bassin du restaurant Les Merveilles de Chine" width="1920" height="1280" fetchpriority="high">
     <div class="wrap">
       <div class="hero__text">
         <p class="hero__kicker">Restaurant chinois et thaï à Villecresnes</p>
@@ -365,6 +409,17 @@ def build_index():
     </div>
   </section>
 
+  <section id="questions" class="section section--tint" aria-labelledby="faq-titre">
+    <div class="wrap faq">
+      <div class="section-head center reveal">
+        <h2 id="faq-titre" class="section-title">Vos questions</h2>
+      </div>
+      <div class="faq__list">
+        {''.join(f'<div class="faq__item reveal"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in FAQ)}
+      </div>
+    </div>
+  </section>
+
   <section id="infos" class="section" aria-labelledby="infos-titre">
     <div class="wrap">
       <div class="section-head center reveal">
@@ -384,7 +439,7 @@ def build_index():
           <div class="info-card reveal">
             <h3>{icon('pin')}Adresse</h3>
             <p style="margin-bottom:.9rem">{ADDRESS}<br>{CITY}</p>
-            <ul class="chips"><li>Parking</li><li>Terrasse</li><li>Accès PMR</li><li>À emporter</li><li>Livraison</li></ul>
+            <ul class="chips"><li>Terrasse</li><li>Accès PMR</li><li>À emporter</li><li>Livraison</li></ul>
           </div>
         </div>
         <div class="map reveal" data-map data-src="{MAP_EMBED}">
@@ -404,6 +459,80 @@ def build_index():
 </main>
 """ + footer()
     (ROOT / "index.html").write_text(html, encoding="utf-8")
+
+
+FAQ = [
+    ("Le restaurant est-il ouvert le lundi ?",
+     "Non, Les Merveilles de Chine sont fermées le lundi. Le restaurant est ouvert du mardi au dimanche, le midi de 11h45 à 14h30 et le soir de 18h30 à 22h30."),
+    ("Comment commander à emporter ?",
+     f"Choisissez vos plats sur la carte, notez leurs numéros et appelez le {PHONE} pendant les heures d'ouverture. Vous retirez ensuite la commande au restaurant, {ADDRESS} à Villecresnes."),
+    ("Livrez-vous à domicile ?",
+     "Oui, à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny, à partir de 30 € de commande."),
+    ("Faut-il réserver pour le canard laqué pékinois ?",
+     "La réservation est conseillée. Le demi canard laqué pékinois est servi en trois services pour deux personnes, au prix de 75 €. Les fondues (79 € et 89 € pour deux) se réservent aussi à l'avance."),
+    ("Quels sont les prix ?",
+     "Les plats de la carte vont de 3 € (riz nature) à 23 € (gambas sautées au jaune d'œuf de cane). Deux menus complets coûtent 30 € (menu conseillé) et 33 € (menu du chef), boissons non comprises."),
+    ("Quels moyens de paiement acceptez-vous ?",
+     "La carte bancaire, les espèces et les tickets restaurant."),
+]
+
+
+def faq_schema():
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+
+def build_404():
+    html = head("Page introuvable | Les Merveilles de Chine", "Cette page n'existe pas. Retrouvez la carte et les infos du restaurant.", "404.html", robots="noindex") + header("404") + f"""
+<main id="main" class="section center">
+  <div class="wrap" style="max-width:640px">
+    <h1 class="section-title">Page introuvable</h1>
+    <p class="lead">Cette page n'existe pas ou a changé d'adresse.</p>
+    <div class="hero__actions" style="justify-content:center">
+      <a class="btn btn--lg" href="carte.html">{icon('book')}Voir la carte</a>
+      <a class="btn btn--line btn--lg" href="index.html">Accueil</a>
+    </div>
+  </div>
+</main>
+""" + footer()
+    (ROOT / "404.html").write_text(html.replace('href="index.html"', 'href="/"').replace('href="carte.html', 'href="/carte.html').replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/'), encoding="utf-8")
+
+
+def build_seo_files():
+    import datetime
+    today = datetime.date.today().isoformat()
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    urls = [("", "1.0"), ("carte.html", "0.9")]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
+        + "</urlset>\n", encoding="utf-8")
+    lines = [
+        "# Les Merveilles de Chine",
+        "",
+        "> Restaurant chinois et thaï à Villecresnes (94440, Val-de-Marne). Sur place, à emporter et en livraison.",
+        "",
+        f"- Adresse : {ADDRESS}, {CITY}",
+        f"- Téléphone (réservation et commande) : {PHONE}",
+        "- Horaires : du mardi au dimanche, de 11h45 à 14h30 et de 18h30 à 22h30. Fermé le lundi.",
+        "- Livraison : Villecresnes, Mandres-les-Roses, Marolles-en-Brie, Santeny, dès 30 € de commande.",
+        "- Paiement : carte bancaire, espèces, tickets restaurant.",
+        "",
+        "## Pages",
+        "",
+        f"- [Accueil]({SITE}/) : présentation, commande à emporter, plats phares, canard laqué, menus, questions fréquentes, infos pratiques",
+        f"- [La carte]({SITE}/carte.html) : {COUNT} plats numérotés avec leurs prix, spécialités et menus",
+        "",
+        "## Spécialités",
+        "",
+    ] + [f'- {x["code"]} {x["name"]} : {x["price"]} € {x["per"]}'.rstrip() for x in DATA["specials"]] + [
+        "",
+        "## Menus",
+        "",
+    ] + [f'- {m["code"]} {m["name"]} : {m["price"]} €' for m in DATA["menus"]] + [""]
+    for sec in DATA["sections"]:
+        lines += [f"## {sec['title']}", ""] + [f"- {i[0]} {i[1]} : {i[3]} €" for i in sec["items"]] + [""]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
 
 # ------------------------------------------------------------------ carte
@@ -434,14 +563,16 @@ def build_carte():
 </section>""")
 
     html = head(
-        "La carte des Merveilles de Chine, Villecresnes",
-        f"La carte complète des Merveilles de Chine : {COUNT} plats numérotés, vapeurs, soupes, hors d'œuvres, suggestions thaï, viandes, volailles, fruits de mer, canard laqué pékinois, fondues et menus.",
+        "Carte et prix | Les Merveilles de Chine, Villecresnes",
+        f"La carte des Merveilles de Chine à Villecresnes : {COUNT} plats avec leurs prix, canard laqué, fondues, pad thaï, plaques chauffantes et menus à 30 et 33 €.",
         "carte.html",
+        schema=restaurant_schema(full_menu=True),
+        image="assets/img/plats/canard.webp",
     ) + header("carte") + f"""
 <main id="main">
   <section class="carte-hero" aria-labelledby="carte-titre">
     <div class="wrap">
-      <h1 id="carte-titre">La carte</h1>
+      <h1 id="carte-titre">La carte <span class="carte-hero__sub">du restaurant chinois Les Merveilles de Chine</span></h1>
       <p class="lead">{COUNT} plats, quatre grandes spécialités et deux menus. Prix nets, en euros.</p>
       <p class="how">Pour commander, notez le numéro en rouge et appelez le <a href="{TEL}"><b>{PHONE}</b></a></p>
     </div>
@@ -495,7 +626,7 @@ def build_carte():
 
 
 def build_privacy():
-    html = head("Confidentialité, Les Merveilles de Chine", "Cookies, données personnelles et Google Maps sur le site des Merveilles de Chine.", "confidentialite.html") + header("privacy") + f"""
+    html = head("Confidentialité | Les Merveilles de Chine", "Cookies, données personnelles et Google Maps sur le site des Merveilles de Chine.", "confidentialite.html", robots="noindex, follow") + header("privacy") + f"""
 <main id="main" class="section">
   <div class="wrap" style="max-width:780px">
     <h1 class="section-title">Confidentialité</h1>
@@ -516,4 +647,6 @@ if __name__ == "__main__":
     build_index()
     build_carte()
     build_privacy()
+    build_404()
+    build_seo_files()
     print(f"OK: {COUNT} plats, {len(DATA['specials'])} spécialités, {len(DATA['menus'])} menus")

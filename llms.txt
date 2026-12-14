@@ -1,0 +1,188 @@
+# Les Merveilles de Chine
+
+> Restaurant chinois et thaï à Villecresnes (94440, Val-de-Marne). Sur place, à emporter et en livraison.
+
+- Adresse : 2 avenue du Maréchal de Lattre de Tassigny, 94440 Villecresnes
+- Téléphone (réservation et commande) : 01 45 69 51 61
+- Horaires : du mardi au dimanche, de 11h45 à 14h30 et de 18h30 à 22h30. Fermé le lundi.
+- Livraison : Villecresnes, Mandres-les-Roses, Marolles-en-Brie, Santeny, dès 30 € de commande.
+- Paiement : carte bancaire, espèces, tickets restaurant.
+
+## Pages
+
+- [Accueil](https://merveilles-de-chine.onrender.com/) : présentation, commande à emporter, plats phares, canard laqué, menus, questions fréquentes, infos pratiques
+- [La carte](https://merveilles-de-chine.onrender.com/carte.html) : 138 plats numérotés avec leurs prix, spécialités et menus
+
+## Spécialités
+
+- S1 Demi canard laqué pékinois : 75 € pour 2 personnes
+- S2 Fondue royale aux fruits de mer : 89 € pour 2 personnes
+- S3 Fondue variée : 79 € pour 2 personnes
+- S4 Queue de langouste sautée : 49 €
+
+## Menus
+
+- M30 Menu conseillé : 30 €
+- M33 Menu du chef : 33 €
+
+## Vapeurs
+
+- V1 Raviolis aux crevettes (4p) : 7,00 €
+- V2 Bouchées aux crevettes (4p) : 7,00 €
+- V3 Raviolis au poulet (4p) : 7,00 €
+- V4 Bouchées pékinoises au porc (4p) : 8,00 €
+- V5 Bouchées au porc (4p) : 7,00 €
+- V6 Petits croissants farcis au porc (4p) : 7,00 €
+- V7 Assortiment à la vapeur (5p) : 8,00 €
+
+## Soupes et potages
+
+- 1B Potage au lait de coco et bœuf : 10,00 €
+- 1P Potage au lait de coco et poulet : 10,00 €
+- 1C Potage au lait de coco et crevettes : 11,50 €
+- 2 Soupe de raviolis aux crevettes : 9,00 €
+- 3 Potage d'asperges au crabe : 8,50 €
+- 4 Potage pékinois : 7,50 €
+- 5P Soupe Tom Yum au poulet : 10,00 €
+- 5C Soupe Tom Yum aux crevettes : 11,50 €
+- 5F Soupe Tom Yum aux fruits de mer : 13,00 €
+- 6 Soupe de vermicelle au poulet : 6,50 €
+
+## Hors d'œuvres
+
+- 7B Salade thaï au bœuf : 12,50 €
+- 7P Salade thaï au poulet : 11,50 €
+- 7C Salade thaï aux crevettes à l'ananas frais : 13,50 €
+- 7D Salade thaï aux calamars à l'ananas frais : 13,50 €
+- 7F Salade thaï aux fruits de mer à l'ananas frais : 15,00 €
+- 8 Salade avocat, papaye aux crevettes : 13,50 €
+- 9P Salade chinoise au poulet : 7,50 €
+- 9C Salade chinoise aux crevettes : 8,50 €
+- 9D Salade chinoise au crabe : 8,50 €
+- 10 Beignets de calamars (6p) : 10,50 €
+- 11 Galettes de poisson thaï (5p) : 9,50 €
+- 12 Samoussas au bœuf (4p) : 8,00 €
+- 13 Nems au porc (4p) : 7,50 €
+- 13P Nems au poulet (4p) : 8,00 €
+- 13C Nems aux crevettes (4p) : 8,50 €
+- 14 Beignets de crevettes (4p) : 8,50 €
+- 14T Crevettes tempura (4p) : 8,50 €
+- 15 Raviolis aux crevettes frits (4p) : 8,50 €
+- 16L Omelette aux légumes : 7,50 €
+- 16C Omelette aux crevettes : 8,50 €
+- 17 Raviolis shanghaïens au porc poêlés (5p) : 10,00 €
+- 17P Gyoza poulet poêlés (5p) : 9,50 €
+- 18 Rouleau de printemps (1p) : 6,00 €
+- 19 Assortiment de hors d'œuvres chauds (5p) : 10,50 €
+
+## Nos suggestions
+
+- N1B Bobun au bœuf curry-citronnelle : 14,50 €
+- N1P Bobun au poulet curry-citronnelle : 14,50 €
+- N1C Bobun aux crevettes curry-citronnelle : 16,00 €
+- N2B Riz loc lac au bœuf (œuf +1,50 €) : 14,50 €
+- N2P Riz loc lac au poulet (œuf +1,50 €) : 14,50 €
+- N3B Riz thaï au bœuf : 14,00 €
+- N3P Riz thaï au poulet : 14,00 €
+- N3C Riz thaï aux crevettes : 15,50 €
+- N4B Pad thaï au bœuf : 14,50 €
+- N4P Pad thaï au poulet : 14,50 €
+- N4C Pad thaï aux crevettes : 16,00 €
+- N5B Pâte de riz sautée au bœuf : 14,50 €
+- N5P Pâte de riz sautée au poulet : 14,50 €
+- N5C Pâte de riz sautée aux crevettes : 16,00 €
+- N6 Soupe de nouilles aux raviolis crevettes : 16,00 €
+
+## Viandes
+
+- 20 Porc à la sauce aigre-douce : 12,50 €
+- 21 Porc au caramel : 12,50 €
+- 22 Travers de porc à l'orange : 15,00 €
+- 23 Travers de porc façon King Do : 16,00 €
+- 24 Travers de porc au sel et poivre : 15,00 €
+- 25 Travers de porc sautés au jaune d'œuf de cane : 17,00 €
+- 26 Bœuf aux oignons : 12,50 €
+- 27 Bœuf à la sauce piquante : 12,50 €
+- 28 Bœuf aux champignons noirs : 12,50 €
+- 29 Bœuf au gingembre et à la ciboulette : 12,50 €
+- 30 Bœuf au basilic sur plaque chauffante : 12,50 €
+- 31 Bœuf saté sur plaque chauffante : 12,50 €
+- 32 Bœuf à la citronnelle sur plaque chauffante : 12,50 €
+- 33 Bœuf tigre qui pleure : 16,00 €
+- 34 Filet de bœuf au poivre noir sur plaque chauffante : 15,00 €
+- 35 Bœuf loc lac au poivre noir sur plaque chauffante : 17,50 €
+- 36 Agneau sauce au choix sur plaque chauffante (gingembre et ciboulette, basilic, saté ou citronnelle) : 15,00 €
+
+## Volailles
+
+- 37 Brochettes de poulet grillé (3p) : 11,50 €
+- 38 Poulet au gingembre et à la ciboulette : 11,50 €
+- 39 Poulet au basilic sur plaque chauffante : 11,50 €
+- 40 Poulet à la citronnelle sur plaque chauffante : 11,50 €
+- 41 Poulet à la sauce aigre-douce : 11,50 €
+- 42 Poulet au curry : 11,50 €
+- 43 Poulet croustillant sur plaque chauffante : 12,50 €
+- 44 Poulet aux champignons noirs : 11,50 €
+- 45 Poulet à la sauce piquante : 11,50 €
+- 46 Poulet aux noix de cajou : 11,50 €
+- 47 Poulet au caramel : 12,50 €
+- 48 Poulet façon King Do : 13,50 €
+- 49 Canard à l'orange : 15,00 €
+- 50 Canard laqué cantonais : 15,00 €
+- 51 Canard au basilic sur plaque chauffante : 15,00 €
+- 52 Canard à la citronnelle sur plaque chauffante : 15,00 €
+- 53 Canard aux cinq parfums sur plaque chauffante : 15,00 €
+- 54 Canard croustillant sur plaque chauffante : 16,00 €
+
+## Fruits de mer
+
+- F1 Crevettes au sel et poivre : 16,00 €
+- F2 Crevettes à la sauce piquante : 16,00 €
+- F3 Crevettes au curry : 16,00 €
+- F4 Crevettes aux noix de cajou : 16,00 €
+- F5 Crevettes au gingembre et à la ciboulette : 16,00 €
+- F6 Crevettes au basilic sur plaque chauffante : 16,00 €
+- F7 Crevettes sautées au jaune d'œuf de cane : 18,00 €
+- F8 Brochettes de gambas grillées (4p) : 21,00 €
+- F9 Gambas au sel et poivre : 21,00 €
+- F10 Gambas au gingembre et à la ciboulette : 21,00 €
+- F11 Gambas au basilic sur plaque chauffante : 21,00 €
+- F12 Gambas sautées au jaune d'œuf de cane : 23,00 €
+- F13 Noix de Saint-Jacques au sel et poivre : 19,00 €
+- F14 Noix de Saint-Jacques à la sauce piquante : 19,00 €
+- F15 Noix de Saint-Jacques au gingembre et à la ciboulette : 19,00 €
+- F16 Noix de Saint-Jacques au basilic sur plaque chauffante : 19,00 €
+- F17 Noix de Saint-Jacques à l'ail sur plaque chauffante : 19,00 €
+- F18 Cuisses de grenouilles au sel et poivre : 15,00 €
+- F19 Cuisses de grenouilles à la sauce piquante : 15,00 €
+- F20 Cuisses de grenouilles au gingembre et à la ciboulette : 15,00 €
+- F21 Cuisses de grenouilles au basilic sur plaque chauffante : 15,00 €
+- F22 Cuisses de grenouilles sautées au jaune d'œuf de cane : 17,00 €
+- F23 Calamars au sel et poivre : 15,00 €
+- F24 Calamars à la sauce piquante : 15,00 €
+- F25 Calamars au gingembre et à la ciboulette : 15,00 €
+- F26 Calamars au basilic sur plaque chauffante : 15,00 €
+- F27 Filet de sole, sauce au choix (sel et poivre, gingembre et ciboulette, basilic ou aigre-douce) : 18,00 €
+- F28 Filet de poisson, sauce au choix (sel et poivre, gingembre et ciboulette, basilic ou aigre-douce) : 14,50 €
+- F29 Fruits de mer, sauce au choix (gingembre et ciboulette, basilic, saté ou aigre-douce) : 19,50 €
+- F30 Poêlon du chef (Saint-Jacques, crevettes, calamars, bœuf et poulet) : 20,00 €
+
+## Accompagnements
+
+- 55 Nouilles sautées du chef (crevettes, bœuf et poulet) : 11,00 €
+- 55B Nouilles sautées au bœuf : 9,50 €
+- 55P Nouilles sautées au poulet : 9,50 €
+- 55C Nouilles sautées aux crevettes : 9,50 €
+- 55L Nouilles sautées aux légumes : 8,00 €
+- 56 Vermicelles sautés aux légumes et curry : 8,50 €
+- 57 Riz cantonais : 7,50 €
+- 58 Riz sauté au poulet et curry : 8,00 €
+- 59 Riz sauté aux crevettes : 8,50 €
+- 60 Riz thaï au basilic : 9,00 €
+- 61 Riz rouge à la sauce tomate : 7,50 €
+- 62 Riz nature parfumé : 3,00 €
+- 63 Riz gluant : 5,00 €
+- 64 Choux chinois sautés : 8,00 €
+- 65 Champignons noirs sautés à la ciboulette : 8,00 €
+- 66 Brocolis sautés à l'ail et sauce huître : 8,50 €
+- 67 Légumes variés sautés : 9,00 €
