@@ -17,6 +17,14 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   }
 
+  /* En-tête : transparent sur l'image, vert jade dès qu'on défile */
+  const head = $('.header');
+  if (head) {
+    const solid = () => head.classList.toggle('is-solid', scrollY > 40 || (nav && nav.classList.contains('is-open')));
+    solid(); addEventListener('scroll', solid, { passive: true });
+    burger && burger.addEventListener('click', solid);
+  }
+
   /* Apparition douce */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

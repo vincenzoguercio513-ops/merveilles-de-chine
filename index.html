@@ -23,249 +23,161 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://merveilles-de-chine.onrender.com/#restaurant", "name": "Les Merveilles de Chine", "description": "Restaurant chinois et thaï à Villecresnes : bouchées vapeur, plats sur plaque chauffante, fruits de mer, canard laqué pékinois en trois services et fondues. Sur place, à emporter et en livraison.", "image": ["https://merveilles-de-chine.onrender.com/assets/img/koi-1920.webp", "https://merveilles-de-chine.onrender.com/assets/img/plats/canard.webp"], "logo": "https://merveilles-de-chine.onrender.com/assets/img/favicon.svg", "servesCuisine": ["Chinoise", "Thaïlandaise"], "priceRange": "€€", "currenciesAccepted": "EUR", "paymentAccepted": "Carte bancaire, espèces, tickets restaurant", "telephone": "+33145695161", "url": "https://merveilles-de-chine.onrender.com/", "acceptsReservations": true, "sameAs": ["https://maps.app.goo.gl/XT6tvj67gV193KpM7", "https://www.eat-list.fr/villecresnes-94440/restaurant-chinois-10/les-merveilles-de-chine-22619", "https://restoranking.fr/r/les-merveilles-de-chine_163975", "https://wanderlog.com/place/details/3629261/les-merveilles-de-chine"], "hasMenu": "https://merveilles-de-chine.onrender.com/carte.html", "areaServed": ["Villecresnes", "Mandres-les-Roses", "Marolles-en-Brie", "Santeny"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Terrasse", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Climatisation", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Vente à emporter", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Livraison", "value": true}], "address": {"@type": "PostalAddress", "streetAddress": "2 avenue du Maréchal de Lattre de Tassigny", "postalCode": "94440", "addressLocality": "Villecresnes", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.7278844, "longitude": 2.5366183}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:45", "closes": "14:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "18:30", "closes": "22:30"}]}</script>
 </head>
-<body>
+<body class="page-home">
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="topbar">
-  <div class="wrap">
-    <p class="status" data-status style="margin:0"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche, midi et soir</span></p>
-    <p style="margin:0">Réservation et commande : <a href="tel:+33145695161">01 45 69 51 61</a></p>
-  </div>
-</div>
 <header class="header">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Les Merveilles de Chine, retour à l'accueil">
-      <span class="seal" aria-hidden="true">龍</span>
-      <span><span class="logo__name">Les Merveilles de Chine</span><span class="logo__sub">Restaurant chinois et thaï à Villecresnes</span></span>
-    </a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg></button>
-    <nav id="nav" class="nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="carte.html">La carte</a>
-      <a href="carte.html#menus">Menus</a>
-      <a href="#commander">À emporter</a>
-      <a href="#infos">Infos</a>
-      <a class="btn" href="tel:+33145695161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler</a>
-    </nav>
-  </div>
+  <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil"><span class="seal" aria-hidden="true">龍</span><span>Les Merveilles de Chine</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
+  <nav id="nav" class="nav" aria-label="Navigation principale">
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a href="carte.html">La carte</a>
+    <a href="carte.html#menus">Menus</a>
+    <a href="#commander">À emporter</a>
+    <a href="#infos">Infos</a>
+    <a class="nav__call" href="tel:+33145695161">Appeler, 01 45 69 51 61</a>
+  </nav>
+  <a class="pill pill--light header__call" href="tel:+33145695161">Réserver</a>
 </header>
 
 <main id="main">
-  <section class="hero hero--koi" aria-labelledby="titre">
+  <section class="hero" aria-labelledby="titre">
     <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="Carpes koï orange, blanches et dorées dans le bassin du restaurant Les Merveilles de Chine" width="1920" height="1280" fetchpriority="high">
+    <h1 id="titre" class="hero__title"><span class="hero__small">Les</span> <span class="wordmark">merveilles</span> <span class="hero__small hero__small--end">de Chine</span></h1>
+    <div class="hero__foot">
+      <p>Cuisine chinoise et thaïe,<br>à Villecresnes.</p>
+      <p>Sur place, à emporter<br>et en livraison.</p>
+      <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche</span></p>
+      <div class="hero__cta">
+        <a class="pill pill--light" href="carte.html">Voir la carte</a>
+        <a class="pill pill--ghost" href="tel:+33145695161">01 45 69 51 61</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="intro-titre">
     <div class="wrap">
-      <div class="hero__text">
-        <p class="hero__kicker">Restaurant chinois et thaï à Villecresnes</p>
-        <h1 id="titre">Les Merveilles <span class="tilt">de Chine</span></h1>
-        <p class="lead">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. À déguster dans notre pavillon, à emporter ou en livraison.</p>
-        <div class="hero__actions">
-          <a class="btn btn--lg" href="carte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Voir la carte</a>
-          <a class="btn btn--light btn--lg" href="tel:+33145695161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>01 45 69 51 61</a>
-        </div>
-        <ul class="hero__facts">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h18"/><path d="M5 11V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 11v10"/><path d="M19 11v10"/><path d="M8 15h8"/></svg>Sur place et terrasse</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>À emporter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Livraison</li>
-        </ul>
-      </div>
-      <p class="burst burst--hero"><span>Canard laqué<strong>75 €</strong>pour 2</span></p>
-    </div>
-    <svg class="mountains" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-
-<path d="M0 150C90 120 150 70 230 96s120 54 200 30 140-80 230-60 130 70 220 52 150-90 250-70 120 60 210 44 80-20 100-24V240H0z" fill="rgba(244,232,208,.35)"/>
-<g transform="translate(1168 150) scale(1.05)" fill="rgba(244,232,208,.5)"><rect x="-1" y="-74" width="2" height="10"/><path d="M-12 -56 Q0 -66 12 -56 L8 -58 H-8 Z"/><rect x="-6" y="-58" width="12" height="7"/><path d="M-16 -43 Q0 -53 16 -43 L12 -45 H-12 Z"/><rect x="-10" y="-45" width="20" height="7"/><path d="M-20 -30 Q0 -40 20 -30 L16 -32 H-16 Z"/><rect x="-14" y="-32" width="28" height="7"/><path d="M-24 -17 Q0 -27 24 -17 L20 -19 H-20 Z"/><rect x="-18" y="-19" width="36" height="7"/><path d="M-28 -4 Q0 -14 28 -4 L24 -6 H-24 Z"/><rect x="-22" y="-6" width="44" height="7"/></g>
-<path d="M0 178c120-30 210-62 330-34s150 40 250 22 170-66 300-40 160 54 280 40 190-40 280-24V240H0z" fill="rgba(244,232,208,.6)"/>
-<path d="M0 206c160-24 300-40 470-16s250 22 380 6 240-38 380-20 150 18 210 14V240H0z" fill="rgba(244,232,208,.85)"/>
-<path d="M0 226c220-14 460-22 720-10s520 12 720 0V240H0z" fill="#f4e8d0"/>
-</svg>
-  </section>
-
-
-  <div class="ribbons" aria-hidden="true">
-    <div class="ribbon ribbon--b"><div class="ribbon__track"><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i><span>Villecresnes</span><i></i><span>Sur place</span><i></i><span>À emporter</span><i></i><span>Livraison</span><i></i><span>Terrasse</span><i></i><span>Du mardi au dimanche</span><i></i></div></div>
-    <div class="ribbon ribbon--a"><div class="ribbon__track"><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i><span>Vapeurs</span><i></i><span>Canard laqué</span><i></i><span>Plaques chauffantes</span><i></i><span>Pad thaï</span><i></i><span>Tom yum</span><i></i><span>Fondues</span><i></i><span>Gambas</span><i></i><span>Nems</span><i></i><span>Bobun</span><i></i></div></div>
-  </div>
-  <section id="commander" class="section" aria-labelledby="commander-titre">
-    <div class="wrap panel-red">
-      <div class="section-head center reveal">
-        <h2 id="commander-titre" class="section-title">Commander à emporter</h2>
-        <p class="lead">Chaque plat de la carte a son numéro. Notez-le, appelez, c'est prêt.</p>
-      </div>
-      <ol class="steps">
-        <li class="step reveal"><h3>Choisissez</h3><p>Parcourez <a href="carte.html">la carte</a> et notez les numéros des plats qui vous font envie.</p><span class="code-sample" aria-hidden="true"><span>V7</span><span>43</span><span>F23</span></span></li>
-        <li class="step reveal"><h3>Appelez</h3><p>Passez commande au <a href="tel:+33145695161">01 45 69 51 61</a> pendant nos heures d'ouverture, midi et soir.</p></li>
-        <li class="step reveal"><h3>Régalez-vous</h3><p>Retirez votre commande au restaurant, ou faites-vous livrer à Villecresnes, Mandres-les-Roses, Marolles-en-Brie ou Santeny (dès 30 €).</p></li>
-      </ol>
+      <div class="split  reveal"><p class="split__label"><span id="intro-titre">Le restaurant.</span></p><div class="split__body"><p class="big">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. Une cuisine chinoise et thaïe, servie dans un pavillon au toit vert, au bord d'un bassin de carpes koï.</p>
+        <p><a class="textlink" href="carte.html">Découvrir la carte, 138 plats</a></p></div></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="plats-titre">
+  <section class="section dark section--flush" aria-labelledby="plats-titre">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <h2 id="plats-titre" class="section-title">Les plats qu'on commande le plus</h2>
-        <span class="burst burst--spin" aria-hidden="true"><span>Miam</span></span>
-        <p class="lead">Un aperçu de la carte, du panier vapeur au bœuf tigre qui pleure.</p>
-      </div>
-      <div class="dishes-grid">
-        <a class="dish reveal" href="carte.html#V7">
-  <div class="dish__img"><img src="assets/img/plats/v7.webp" alt="Assortiment à la vapeur (5p)" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">V7</span></div>
-  <h3>Assortiment à la vapeur (5p)</h3>
-  <span class="dish__price">8,00 €</span>
-</a><a class="dish reveal" href="carte.html#17">
-  <div class="dish__img"><img src="assets/img/plats/17.webp" alt="Raviolis shanghaïens au porc poêlés (5p)" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">17</span></div>
-  <h3>Raviolis shanghaïens au porc poêlés (5p)</h3>
-  <span class="dish__price">10,00 €</span>
-</a><a class="dish reveal" href="carte.html#1C">
-  <div class="dish__img"><img src="assets/img/plats/1c.webp" alt="Potage au lait de coco et crevettes" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">1C</span></div>
-  <h3>Potage au lait de coco et crevettes</h3>
-  <span class="dish__price">11,50 €</span>
-</a><a class="dish reveal" href="carte.html#N4B">
-  <div class="dish__img"><img src="assets/img/plats/n4b.webp" alt="Pad thaï au bœuf" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">N4B</span></div>
-  <h3>Pad thaï au bœuf</h3>
-  <span class="dish__price">14,50 €</span>
-</a><a class="dish reveal" href="carte.html#50">
-  <div class="dish__img"><img src="assets/img/plats/50.webp" alt="Canard laqué cantonais" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">50</span></div>
-  <h3>Canard laqué cantonais</h3>
-  <span class="dish__price">15,00 €</span>
-</a><a class="dish reveal" href="carte.html#23">
-  <div class="dish__img"><img src="assets/img/plats/23.webp" alt="Travers de porc façon King Do" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">23</span></div>
-  <h3>Travers de porc façon King Do</h3>
-  <span class="dish__price">16,00 €</span>
-</a><a class="dish reveal" href="carte.html#33">
-  <div class="dish__img"><img src="assets/img/plats/33.webp" alt="Bœuf tigre qui pleure" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">33</span></div>
-  <h3>Bœuf tigre qui pleure</h3>
-  <span class="dish__price">16,00 €</span>
-</a><a class="dish reveal" href="carte.html#F1">
-  <div class="dish__img"><img src="assets/img/plats/f1.webp" alt="Crevettes au sel et poivre" width="408" height="408" loading="lazy" decoding="async"><span class="plaque plaque--sm">F1</span></div>
-  <h3>Crevettes au sel et poivre</h3>
-  <span class="dish__price">16,00 €</span>
-</a>
-      </div>
-      <div class="more"><a class="btn btn--bronze btn--lg" href="carte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Toute la carte, 138 plats</a></div>
+      <div class="rowhead"><h2 id="plats-titre">Les plats qu'on commande le plus</h2><a class="textlink" href="carte.html">Toute la carte</a></div>
+      <div class="tiles"><a class="tile reveal" href="carte.html#V7">
+  <div class="tile__media"><img src="assets/img/plats/v7.webp" alt="Assortiment à la vapeur (5p)" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>V7</b> Assortiment à la vapeur (5p)</span><span>8,00 €</span></p>
+</a><a class="tile reveal" href="carte.html#17">
+  <div class="tile__media"><img src="assets/img/plats/17.webp" alt="Raviolis shanghaïens au porc poêlés (5p)" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>17</b> Raviolis shanghaïens au porc poêlés (5p)</span><span>10,00 €</span></p>
+</a><a class="tile reveal" href="carte.html#1C">
+  <div class="tile__media"><img src="assets/img/plats/1c.webp" alt="Potage au lait de coco et crevettes" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>1C</b> Potage au lait de coco et crevettes</span><span>11,50 €</span></p>
+</a><a class="tile reveal" href="carte.html#N4B">
+  <div class="tile__media"><img src="assets/img/plats/n4b.webp" alt="Pad thaï au bœuf" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>N4B</b> Pad thaï au bœuf</span><span>14,50 €</span></p>
+</a><a class="tile reveal" href="carte.html#50">
+  <div class="tile__media"><img src="assets/img/plats/50.webp" alt="Canard laqué cantonais" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>50</b> Canard laqué cantonais</span><span>15,00 €</span></p>
+</a><a class="tile reveal" href="carte.html#23">
+  <div class="tile__media"><img src="assets/img/plats/23.webp" alt="Travers de porc façon King Do" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>23</b> Travers de porc façon King Do</span><span>16,00 €</span></p>
+</a><a class="tile reveal" href="carte.html#33">
+  <div class="tile__media"><img src="assets/img/plats/33.webp" alt="Bœuf tigre qui pleure" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>33</b> Bœuf tigre qui pleure</span><span>16,00 €</span></p>
+</a><a class="tile reveal" href="carte.html#F1">
+  <div class="tile__media"><img src="assets/img/plats/f1.webp" alt="Crevettes au sel et poivre" width="408" height="408" loading="lazy" decoding="async"></div>
+  <p class="tile__meta"><span><b>F1</b> Crevettes au sel et poivre</span><span>16,00 €</span></p>
+</a></div>
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="canard-titre">
-    <div class="echo" aria-hidden="true"><span>Canard laqué</span><span>Canard laqué</span><span>Canard laqué</span></div>
+  <nav class="strip light" aria-label="Rubriques de la carte">
+    <div class="wrap strip__inner"><a href="carte.html#vapeurs">Vapeurs</a><a href="carte.html#soupes">Soupes et potages</a><a href="carte.html#entrees">Hors d&#x27;œuvres</a><a href="carte.html#suggestions">Nos suggestions</a><a href="carte.html#viandes">Viandes</a><a href="carte.html#volailles">Volailles</a><a href="carte.html#mer">Fruits de mer</a><a href="carte.html#accompagnements">Accompagnements</a></div>
+  </nav>
+
+  <section id="commander" class="section light" aria-labelledby="commander-titre">
     <div class="wrap">
-      <div class="duck">
-        <div class="duck__img reveal"><img src="assets/img/plats/canard.webp" alt="Canard laqué pékinois entier, peau brillante et dorée" width="779" height="419" loading="lazy" decoding="async"></div>
-        <div class="reveal">
-          <p class="plaque plaque--sm" style="margin:0 0 1rem">S1</p>
-          <h2 id="canard-titre">Le canard laqué pékinois, en trois services</h2>
-          <p>Servi à l'origine à la cour impériale des Ming, le canard est tranché en fines lamelles pour allier chair tendre et peau croustillante.</p>
-          <div class="price-line"><strong>75,00 €</strong><span>le demi canard, pour 2 personnes</span></div>
-          <ol class="services">
-            <li><b>1</b><span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</span></li>
-            <li><b>2</b><span>Le canard sauté à la sauce de votre choix (gingembre et ciboulette, basilic, saté ou citronnelle), avec nouilles aux légumes, riz cantonais ou riz rouge.</span></li>
-            <li><b>3</b><span>Le bouillon de canard.</span></li>
-          </ol>
-          <a class="btn btn--lg" href="tel:+33145695161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Réserver le canard</a>
-          <p class="note" style="margin-top:.8rem">Réservation conseillée.</p>
-        </div>
-      </div>
-      <div class="tables">
-        <article class="table-card reveal">
-  <img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async">
-  <div class="table-card__body">
-    <p class="plaque plaque--sm" style="align-self:flex-start;margin:0 0 .4rem">S2</p>
-    <h3>Fondue royale aux fruits de mer</h3>
-    <p>Gambas, noix de Saint-Jacques, crevettes, calamars, filet de poisson, légumes et vermicelles.</p>
-    <div class="table-card__price"><strong>89,00 €</strong><span>pour 2 personnes</span></div>
-  </div>
-</article><article class="table-card reveal">
-  <img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async">
-  <div class="table-card__body">
-    <p class="plaque plaque--sm" style="align-self:flex-start;margin:0 0 .4rem">S3</p>
-    <h3>Fondue variée</h3>
-    <p>Noix de Saint-Jacques, crevettes, calamars, filet de poisson, bœuf, poulet, légumes et vermicelles.</p>
-    <div class="table-card__price"><strong>79,00 €</strong><span>pour 2 personnes</span></div>
-  </div>
-</article><article class="table-card reveal">
-  <img src="assets/img/plats/langouste.webp" alt="Deux queues de langouste" width="799" height="389" loading="lazy" decoding="async">
-  <div class="table-card__body">
-    <p class="plaque plaque--sm" style="align-self:flex-start;margin:0 0 .4rem">S4</p>
-    <h3>Queue de langouste sautée</h3>
-    <p>Au sel et poivre, ou au gingembre et à la ciboulette.</p>
-    <div class="table-card__price"><strong>49,00 €</strong><span>réservation conseillée</span></div>
-  </div>
-</article>
-      </div>
+      <div class="rowhead"><h2 id="commander-titre">Commander à emporter</h2><a class="textlink" href="tel:+33145695161">01 45 69 51 61</a></div>
+      <div class="split  reveal"><p class="split__label">Choisissez.</p><div class="split__body"><p>Parcourez <a href="carte.html">la carte</a> : chaque plat a son numéro en rouge. Notez ceux qui vous font envie.</p></div></div>
+      <div class="split  reveal"><p class="split__label">Appelez.</p><div class="split__body"><p>Passez commande au <a href="tel:+33145695161">01 45 69 51 61</a>, le midi ou le soir, du mardi au dimanche.</p></div></div>
+      <div class="split  reveal"><p class="split__label">Retirez ou faites-vous livrer.</p><div class="split__body"><p>Récupérez votre commande au restaurant, ou faites-vous livrer à Villecresnes, Mandres-les-Roses, Marolles-en-Brie ou Santeny, dès 30 € de commande.</p></div></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="menus-titre">
+  <section class="section dark" aria-labelledby="canard-titre">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <h2 id="menus-titre" class="section-title">Nos menus</h2>
-        <p class="lead">Une entrée, un plat, un accompagnement et un dessert, au choix.</p>
-      </div>
-      <div class="menus">
-        <article class="menu-sheet reveal">
-  <div class="menu-sheet__photo"><img src="assets/img/plats/hargow.webp" alt="Raviolis aux crevettes en panier vapeur" width="784" height="245" loading="lazy" decoding="async"><svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18C60 0 120 30 200 16S330 2 400 20V34H0z" fill="currentColor"/></svg></div>
-  <div class="menu-sheet__head"><p class="plaque" style="margin:0"><span>M30</span><span>Menu conseillé</span><span>30,00 €</span></p></div>
-  <div class="menu-sheet__body"><h4>Entrée au choix</h4><ul><li><b>V1</b>Raviolis aux crevettes à la vapeur</li><li><b>9P</b>Salade chinoise au poulet</li><li><b>13</b>Nems au porc</li></ul><h4>Plat au choix</h4><ul><li><b>21</b>Porc au caramel</li><li><b>26</b>Bœuf aux oignons</li><li><b>43</b>Poulet croustillant sur plaque chauffante</li></ul><h4>Accompagnement au choix</h4><ul><li><b>55L</b>Nouilles sautées aux légumes</li><li><b>57</b>Riz cantonais</li><li><b>61</b>Riz rouge à la sauce tomate</li></ul><h4>Dessert au choix</h4><ul><li>Litchis au sirop</li><li>Perles de coco ou chocolat</li><li>Mystère vanille</li></ul></div>
-</article><article class="menu-sheet reveal">
-  <div class="menu-sheet__photo"><img src="assets/img/plats/shumai.webp" alt="Bouchées aux crevettes à la vapeur" width="759" height="285" loading="lazy" decoding="async"><svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18C60 0 120 30 200 16S330 2 400 20V34H0z" fill="currentColor"/></svg></div>
-  <div class="menu-sheet__head"><p class="plaque" style="margin:0"><span>M33</span><span>Menu du chef</span><span>33,00 €</span></p></div>
-  <div class="menu-sheet__body"><h4>Entrée au choix</h4><ul><li><b>V7</b>Assortiment à la vapeur</li><li><b>9C</b>Salade chinoise aux crevettes</li><li><b>13C</b>Nems aux crevettes</li></ul><h4>Plat au choix</h4><ul><li><b>50</b>Canard laqué cantonais</li><li><b>F19</b>Cuisses de grenouilles à la sauce piquante</li><li><b>F23</b>Calamars au sel et poivre</li></ul><h4>Accompagnement au choix</h4><ul><li><b>55L</b>Nouilles sautées aux légumes</li><li><b>57</b>Riz cantonais</li><li><b>61</b>Riz rouge à la sauce tomate</li></ul><h4>Dessert au choix</h4><ul><li>Litchis au sirop</li><li>Perles de coco ou chocolat</li><li>Mystère vanille</li></ul></div>
-</article>
-      </div>
+      <div class="rowhead"><h2 id="canard-titre">Le canard laqué pékinois, en trois services</h2><p class="rowhead__aside">75,00 € pour 2</p></div>
+      <div class="feature reveal"><img src="assets/img/plats/canard.webp" alt="Canard laqué pékinois entier, peau brillante et dorée" width="779" height="419" loading="lazy" decoding="async"></div>
+      <div class="split  reveal"><p class="split__label">S1. Réservation conseillée.</p><div class="split__body"><p class="big">Servi à l'origine à la cour impériale des Ming, le canard est tranché en fines lamelles pour allier chair tendre et peau croustillante.</p>
+        <ol class="services">
+          <li><span>Premier service</span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</li>
+          <li><span>Deuxième service</span>Le canard sauté à la sauce de votre choix (gingembre et ciboulette, basilic, saté ou citronnelle), avec nouilles aux légumes, riz cantonais ou riz rouge.</li>
+          <li><span>Troisième service</span>Le bouillon de canard.</li>
+        </ol>
+        <p><a class="pill pill--light" href="tel:+33145695161">Réserver le canard</a></p></div></div>
+      <div class="shots"><article class="shot reveal">
+  <div class="shot__media"><img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async"></div>
+  <div class="shot__caption"><h3>Fondue royale aux fruits de mer</h3><p>89,00 € <span>pour 2 personnes</span></p></div>
+  <p class="shot__text">Gambas, noix de Saint-Jacques, crevettes, calamars, filet de poisson, légumes et vermicelles.</p>
+</article><article class="shot reveal">
+  <div class="shot__media"><img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async"></div>
+  <div class="shot__caption"><h3>Fondue variée</h3><p>79,00 € <span>pour 2 personnes</span></p></div>
+  <p class="shot__text">Noix de Saint-Jacques, crevettes, calamars, filet de poisson, bœuf, poulet, légumes et vermicelles.</p>
+</article><article class="shot reveal">
+  <div class="shot__media"><img src="assets/img/plats/langouste.webp" alt="Deux queues de langouste" width="799" height="389" loading="lazy" decoding="async"></div>
+  <div class="shot__caption"><h3>Queue de langouste sautée</h3><p>49,00 € <span>réservation conseillée</span></p></div>
+  <p class="shot__text">Au sel et poivre, ou au gingembre et à la ciboulette.</p>
+</article></div>
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="maison-titre">
-    <div class="wrap maison">
-      <div class="moon reveal"><img src="assets/img/koi-960.webp" alt="Carpes koï orange, blanches et dorées dans l'eau verte du bassin" width="960" height="640" loading="lazy" decoding="async"></div>
-      <div class="reveal">
-        <h2 id="maison-titre" class="section-title">Un pavillon, un bassin de koï</h2>
-        <p class="lead">On nous reconnaît de loin, avenue du Maréchal de Lattre de Tassigny : un pavillon coiffé d'un toit de pagode vert, un auvent rouge et une terrasse bordée de balustres blancs, gardée par deux lions.</p>
-        <p>À l'intérieur, les carpes koï nagent dans leur bassin, les tables sont dressées de nappes blanches et la salle reste calme, pour un déjeuner rapide comme pour un dîner en famille.</p>
-        <ul class="facts">
-          <li><b>Terrasse</b><span>aux beaux jours</span></li>
-          <li><b>Salle climatisée</b><span>accessible aux personnes à mobilité réduite</span></li>
-          <li><b>Paiement</b><span>CB, espèces, tickets restaurant</span></li>
-          <li><b>Livraison</b><span>dès 30 € dans quatre communes</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="questions" class="section section--tint" aria-labelledby="faq-titre">
-    <div class="wrap faq">
-      <div class="section-head center reveal">
-        <h2 id="faq-titre" class="section-title">Vos questions</h2>
-      </div>
-      <div class="faq__list">
-        <div class="faq__item reveal"><h3>Le restaurant est-il ouvert le lundi ?</h3><p>Non, Les Merveilles de Chine sont fermées le lundi. Le restaurant est ouvert du mardi au dimanche, le midi de 11h45 à 14h30 et le soir de 18h30 à 22h30.</p></div><div class="faq__item reveal"><h3>Comment commander à emporter ?</h3><p>Choisissez vos plats sur la carte, notez leurs numéros et appelez le 01 45 69 51 61 pendant les heures d&#x27;ouverture. Vous retirez ensuite la commande au restaurant, 2 avenue du Maréchal de Lattre de Tassigny à Villecresnes.</p></div><div class="faq__item reveal"><h3>Livrez-vous à domicile ?</h3><p>Oui, à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny, à partir de 30 € de commande.</p></div><div class="faq__item reveal"><h3>Faut-il réserver pour le canard laqué pékinois ?</h3><p>La réservation est conseillée. Le demi canard laqué pékinois est servi en trois services pour deux personnes, au prix de 75 €. Les fondues (79 € et 89 € pour deux) se réservent aussi à l&#x27;avance.</p></div><div class="faq__item reveal"><h3>Quels sont les prix ?</h3><p>Les plats de la carte vont de 3 € (riz nature) à 23 € (gambas sautées au jaune d&#x27;œuf de cane). Deux menus complets coûtent 30 € (menu conseillé) et 33 € (menu du chef), boissons non comprises.</p></div><div class="faq__item reveal"><h3>Quels moyens de paiement acceptez-vous ?</h3><p>La carte bancaire, les espèces et les tickets restaurant.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="infos" class="section" aria-labelledby="infos-titre">
+  <section class="section light" aria-labelledby="menus-titre">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <h2 id="infos-titre" class="section-title">Infos pratiques</h2>
-      </div>
+      <div class="rowhead"><h2 id="menus-titre">Nos menus</h2><p class="rowhead__aside">Entrée, plat, accompagnement et dessert au choix</p></div>
+      <div class="menus"><article class="menu reveal">
+  <header class="menu__head"><h3>M30 Menu conseillé</h3><p>30,00 €</p></header>
+  <div class="menu__course"><h4>Entrée au choix</h4><ul><li><b>V1</b> Raviolis aux crevettes à la vapeur</li><li><b>9P</b> Salade chinoise au poulet</li><li><b>13</b> Nems au porc</li></ul></div><div class="menu__course"><h4>Plat au choix</h4><ul><li><b>21</b> Porc au caramel</li><li><b>26</b> Bœuf aux oignons</li><li><b>43</b> Poulet croustillant sur plaque chauffante</li></ul></div><div class="menu__course"><h4>Accompagnement au choix</h4><ul><li><b>55L</b> Nouilles sautées aux légumes</li><li><b>57</b> Riz cantonais</li><li><b>61</b> Riz rouge à la sauce tomate</li></ul></div><div class="menu__course"><h4>Dessert au choix</h4><ul><li>Litchis au sirop</li><li>Perles de coco ou chocolat</li><li>Mystère vanille</li></ul></div>
+</article><article class="menu reveal">
+  <header class="menu__head"><h3>M33 Menu du chef</h3><p>33,00 €</p></header>
+  <div class="menu__course"><h4>Entrée au choix</h4><ul><li><b>V7</b> Assortiment à la vapeur</li><li><b>9C</b> Salade chinoise aux crevettes</li><li><b>13C</b> Nems aux crevettes</li></ul></div><div class="menu__course"><h4>Plat au choix</h4><ul><li><b>50</b> Canard laqué cantonais</li><li><b>F19</b> Cuisses de grenouilles à la sauce piquante</li><li><b>F23</b> Calamars au sel et poivre</li></ul></div><div class="menu__course"><h4>Accompagnement au choix</h4><ul><li><b>55L</b> Nouilles sautées aux légumes</li><li><b>57</b> Riz cantonais</li><li><b>61</b> Riz rouge à la sauce tomate</li></ul></div><div class="menu__course"><h4>Dessert au choix</h4><ul><li>Litchis au sirop</li><li>Perles de coco ou chocolat</li><li>Mystère vanille</li></ul></div>
+</article></div>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="maison-titre">
+    <div class="wrap">
+      <div class="rowhead"><h2 id="maison-titre">Un pavillon, un bassin de koï</h2></div>
+      <div class="split  reveal"><p class="split__label">La maison.</p><div class="split__body"><p class="big">On nous reconnaît de loin, avenue du Maréchal de Lattre de Tassigny : un pavillon coiffé d'un toit de pagode vert, un auvent rouge et une terrasse bordée de balustres blancs, gardée par deux lions.</p>
+        <p>À l'intérieur, les carpes koï nagent dans leur bassin, les tables sont dressées de nappes blanches et la salle reste calme, pour un déjeuner rapide comme pour un dîner en famille.</p></div></div>
+      <dl class="facts reveal">
+        <div><dt>Terrasse</dt><dd>aux beaux jours</dd></div>
+        <div><dt>Salle climatisée</dt><dd>accessible aux personnes à mobilité réduite</dd></div>
+        <div><dt>Paiement</dt><dd>CB, espèces, tickets restaurant</dd></div>
+        <div><dt>Livraison</dt><dd>dès 30 € dans quatre communes</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="questions" class="section light" aria-labelledby="faq-titre">
+    <div class="wrap">
+      <div class="rowhead"><h2 id="faq-titre">Vos questions</h2></div>
+      <div class="split split--faq reveal"><p class="split__label">Le restaurant est-il ouvert le lundi ?</p><div class="split__body"><p>Non, Les Merveilles de Chine sont fermées le lundi. Le restaurant est ouvert du mardi au dimanche, le midi de 11h45 à 14h30 et le soir de 18h30 à 22h30.</p></div></div><div class="split split--faq reveal"><p class="split__label">Comment commander à emporter ?</p><div class="split__body"><p>Choisissez vos plats sur la carte, notez leurs numéros et appelez le 01 45 69 51 61 pendant les heures d&#x27;ouverture. Vous retirez ensuite la commande au restaurant, 2 avenue du Maréchal de Lattre de Tassigny à Villecresnes.</p></div></div><div class="split split--faq reveal"><p class="split__label">Livrez-vous à domicile ?</p><div class="split__body"><p>Oui, à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny, à partir de 30 € de commande.</p></div></div><div class="split split--faq reveal"><p class="split__label">Faut-il réserver pour le canard laqué pékinois ?</p><div class="split__body"><p>La réservation est conseillée. Le demi canard laqué pékinois est servi en trois services pour deux personnes, au prix de 75 €. Les fondues (79 € et 89 € pour deux) se réservent aussi à l&#x27;avance.</p></div></div><div class="split split--faq reveal"><p class="split__label">Quels sont les prix ?</p><div class="split__body"><p>Les plats de la carte vont de 3 € (riz nature) à 23 € (gambas sautées au jaune d&#x27;œuf de cane). Deux menus complets coûtent 30 € (menu conseillé) et 33 € (menu du chef), boissons non comprises.</p></div></div><div class="split split--faq reveal"><p class="split__label">Quels moyens de paiement acceptez-vous ?</p><div class="split__body"><p>La carte bancaire, les espèces et les tickets restaurant.</p></div></div>
+    </div>
+  </section>
+
+  <section id="infos" class="section dark" aria-labelledby="infos-titre">
+    <div class="wrap">
+      <div class="rowhead"><h2 id="infos-titre">Infos pratiques</h2><a class="textlink" href="https://maps.app.goo.gl/XT6tvj67gV193KpM7" target="_blank" rel="noopener">Itinéraire</a></div>
       <div class="infos">
-        <div>
-          <div class="info-card reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Horaires</h3>
-            <table class="hours">
+        <div class="infos__text">
+          <div class="split  reveal"><p class="split__label">Horaires.</p><div class="split__body"><table class="hours">
   <caption class="sr-only">Horaires d'ouverture</caption>
   <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
-  <tr data-day="2,3,4,5,6,0"><th scope="row">Du mardi au dimanche</th><td>11h45 à 14h30<br>18h30 à 22h30</td></tr>
-</table>
-          </div>
-          <div class="info-card reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Réservation et commande</h3>
-            <a class="phone-big" href="tel:+33145695161">01 45 69 51 61</a>
-            <p class="small" style="margin:.5rem 0 0">Par téléphone, aux heures d'ouverture.</p>
-          </div>
-          <div class="info-card reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Adresse</h3>
-            <p style="margin-bottom:.9rem">2 avenue du Maréchal de Lattre de Tassigny<br>94440 Villecresnes</p>
-            <ul class="chips"><li>Terrasse</li><li>Accès PMR</li><li>À emporter</li><li>Livraison</li></ul>
-          </div>
+  <tr data-day="2,3,4,5,6,0"><th scope="row">Mardi au dimanche</th><td>11h45 à 14h30<br>18h30 à 22h30</td></tr>
+</table></div></div>
+          <div class="split  reveal"><p class="split__label">Réserver, commander.</p><div class="split__body"><p><a class="phone" href="tel:+33145695161">01 45 69 51 61</a></p><p class="muted">Par téléphone, aux heures d'ouverture.</p></div></div>
+          <div class="split  reveal"><p class="split__label">Adresse.</p><div class="split__body"><p>2 avenue du Maréchal de Lattre de Tassigny<br>94440 Villecresnes</p><p class="muted">Terrasse, accès PMR, à emporter, livraison.</p></div></div>
         </div>
         <div class="map reveal" data-map data-src="https://www.google.com/maps?q=Les+Merveilles+de+Chine,+2+Avenue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny,+94440+Villecresnes&amp;output=embed">
           <div class="map__consent">
@@ -273,8 +185,8 @@
             <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
             <p><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
             <div class="map__actions">
-              <button class="btn" type="button" data-map-accept>Accepter et afficher le plan</button>
-              <a class="btn btn--line" href="https://maps.app.goo.gl/XT6tvj67gV193KpM7" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              <button class="pill pill--light" type="button" data-map-accept>Accepter et afficher le plan</button>
+              <a class="pill pill--ghost" href="https://maps.app.goo.gl/XT6tvj67gV193KpM7" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
             </div>
           </div>
         </div>
@@ -283,48 +195,40 @@
   </section>
 </main>
 <footer class="footer">
-  <svg class="mountains" style="background:var(--paper)" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-
-<path d="M0 150C90 120 150 70 230 96s120 54 200 30 140-80 230-60 130 70 220 52 150-90 250-70 120 60 210 44 80-20 100-24V240H0z" fill="#e7dac0"/>
-<g transform="translate(1168 150) scale(1.05)" fill="#c9b38c"><rect x="-1" y="-74" width="2" height="10"/><path d="M-12 -56 Q0 -66 12 -56 L8 -58 H-8 Z"/><rect x="-6" y="-58" width="12" height="7"/><path d="M-16 -43 Q0 -53 16 -43 L12 -45 H-12 Z"/><rect x="-10" y="-45" width="20" height="7"/><path d="M-20 -30 Q0 -40 20 -30 L16 -32 H-16 Z"/><rect x="-14" y="-32" width="28" height="7"/><path d="M-24 -17 Q0 -27 24 -17 L20 -19 H-20 Z"/><rect x="-18" y="-19" width="36" height="7"/><path d="M-28 -4 Q0 -14 28 -4 L24 -6 H-24 Z"/><rect x="-22" y="-6" width="44" height="7"/></g>
-<path d="M0 178c120-30 210-62 330-34s150 40 250 22 170-66 300-40 160 54 280 40 190-40 280-24V240H0z" fill="#3a7562"/>
-<path d="M0 206c160-24 300-40 470-16s250 22 380 6 240-38 380-20 150 18 210 14V240H0z" fill="#2a6653"/>
-<path d="M0 226c220-14 460-22 720-10s520 12 720 0V240H0z" fill="#1f5a48"/>
-</svg>
   <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html"><span class="seal" aria-hidden="true">龍</span><span><span class="logo__name">Les Merveilles de Chine</span><span class="logo__sub">Restaurant chinois et thaï à Villecresnes</span></span></a>
-        <p>Sur place, à emporter et en livraison. Réservation conseillée pour le canard laqué et les fondues.</p>
-      </div>
-      <div>
-        <h2>Nous trouver</h2>
+    <div class="footer__top">
+      <p class="footer__line">Merci, et à très vite<br>au pavillon.</p>
+      <div class="footer__cols">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte.html">La carte</a></li>
+          <li><a href="carte.html#menus">Menus</a></li>
+          <li><a href="index.html#infos">Infos</a></li>
+        </ul>
         <ul>
           <li>2 avenue du Maréchal de Lattre de Tassigny</li>
           <li>94440 Villecresnes</li>
-          <li><a href="https://maps.app.goo.gl/XT6tvj67gV193KpM7" target="_blank" rel="noopener">Itinéraire</a></li>
           <li><a href="tel:+33145695161">01 45 69 51 61</a></li>
+          <li><a href="https://maps.app.goo.gl/XT6tvj67gV193KpM7" target="_blank" rel="noopener">Itinéraire</a></li>
         </ul>
-      </div>
-      <div>
-        <h2>Horaires</h2>
         <ul>
           <li>Du mardi au dimanche</li>
-          <li>Midi : 11h45 à 14h30</li>
-          <li>Soir : 18h30 à 22h30</li>
+          <li>11h45 à 14h30</li>
+          <li>18h30 à 22h30</li>
           <li>Fermé le lundi</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
+    <div class="footer__legal">
       <span>© <span data-year>2026</span> Les Merveilles de Chine</span>
-      <span><a href="carte.html">La carte</a> · <a href="confidentialite.html">Confidentialité</a> · <button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
+      <span><a href="confidentialite.html">Confidentialité</a><button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
     </div>
   </div>
+  <p class="wordmark wordmark--foot" aria-hidden="true">merveilles</p>
 </footer>
 <div class="mobile-bar">
-  <a class="btn btn--bronze" href="carte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>La carte</a>
-  <a class="btn" href="tel:+33145695161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler</a>
+  <a class="pill pill--light" href="carte.html">La carte</a>
+  <a class="pill pill--red" href="tel:+33145695161">Appeler</a>
 </div>
 <script src="assets/js/main.js" defer></script>
 </body>
