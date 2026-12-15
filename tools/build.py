@@ -151,7 +151,7 @@ def header(active):
   <nav id="nav" class="nav" aria-label="Navigation principale">
     {link('Accueil', 'index.html', 'home')}
     {link('La carte', 'carte.html', 'carte')}
-    <a href="carte.html#menus">Menus</a>
+    <a href="{home}#menus">Menus</a>
     <a href="{home}#commander">À emporter</a>
     <a href="{home}#infos">Infos</a>
     <a class="nav__call" href="{TEL}">Appeler, {PHONE}</a>
@@ -220,12 +220,12 @@ def special_card(s, big=False):
 
 def menu_block(m):
     courses = "".join(
-        f'<div class="menu__course"><h4>{e(k)}</h4><ul>' + "".join(
+        f'<div class="menu__course"><h4>{e(k.replace(" au choix", ""))}</h4><ul>' + "".join(
             (f'<li><b>{e(x.split(" ", 1)[0])}</b> {e(x.split(" ", 1)[1])}</li>' if x.split(" ", 1)[0] in ITEMS else f"<li>{e(x)}</li>")
             for x in v) + "</ul></div>"
         for k, v in m["courses"])
     return f"""<article class="menu reveal">
-  <header class="menu__head"><h3>{m['code']} {e(m['name'])}</h3><p>{m['price']},00 €</p></header>
+  <header class="menu__head"><p class="menu__price">{m['price']} €</p><h3>{e(m['name'])}</h3><p class="menu__code">{m['code']}</p></header>
   {courses}
 </article>"""
 
@@ -258,7 +258,7 @@ def build_index():
 <main id="main">
   <section class="hero" aria-labelledby="titre">
     <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="Carpes koï orange, blanches et dorées dans le bassin du restaurant Les Merveilles de Chine" width="1920" height="1280" fetchpriority="high">
-    <h1 id="titre" class="hero__title"><span class="hero__small">Les</span> <span class="wordmark">merveilles</span> <span class="hero__small hero__small--end">de Chine</span></h1>
+    <h1 id="titre" class="hero__title"><span class="hero__small">Les</span> <span class="wordmark wordmark--glass">merveilles</span> <span class="hero__small hero__small--end">de Chine</span></h1>
     <div class="hero__foot">
       <p>Cuisine chinoise et thaïe,<br>à Villecresnes.</p>
       <p>Sur place, à emporter<br>et en livraison.</p>
@@ -270,10 +270,14 @@ def build_index():
     </div>
   </section>
 
-  <section class="section dark" aria-labelledby="intro-titre">
+  <section class="section dark intro" aria-labelledby="intro-titre">
     <div class="wrap">
-      {split('<span id="intro-titre">Le restaurant.</span>', f'''<p class="big">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer au wok et canard laqué pékinois en trois services. Une cuisine chinoise et thaïe, servie dans un pavillon au toit vert, au bord d'un bassin de carpes koï.</p>
-        <p><a class="textlink" href="carte.html">Découvrir la carte, {COUNT} plats</a></p>''')}
+      <h2 id="intro-titre" class="intro__label reveal">Le restaurant</h2>
+      <p class="intro__text reveal">Des bouchées qui sortent du panier vapeur, des plaques qui arrivent en grésillant, des crevettes sautées au wok. Cuisine chinoise et thaïe, du mardi au dimanche, à Villecresnes.</p>
+      <div class="intro__foot reveal">
+        <a class="pill pill--light" href="carte.html">Voir les {COUNT} plats</a>
+        <a class="pill pill--ghost" href="#infos">Horaires et adresse</a>
+      </div>
     </div>
   </section>
 
@@ -288,76 +292,118 @@ def build_index():
     <div class="wrap strip__inner">{strip}</div>
   </nav>
 
-  <section id="commander" class="section light" aria-labelledby="commander-titre">
+  <section class="section light" aria-labelledby="canard-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="commander-titre">Commander à emporter</h2><a class="textlink" href="{TEL}">{PHONE}</a></div>
-      {split('Choisissez.', '<p>Parcourez <a href="carte.html">la carte</a> : chaque plat a son numéro en rouge. Notez ceux qui vous font envie.</p>')}
-      {split('Appelez.', f'<p>Passez commande au <a href="{TEL}">{PHONE}</a>, le midi ou le soir, du mardi au dimanche.</p>')}
-      {split('Retirez ou faites-vous livrer.', '<p>Récupérez votre commande au restaurant, ou faites-vous livrer à Villecresnes, Mandres-les-Roses, Marolles-en-Brie ou Santeny, dès 30 € de commande.</p>')}
+      <div class="duck">
+        <div class="duck__media reveal">{wide('canard')}<p class="duck__price">75 €<span>pour 2</span></p></div>
+        <div class="duck__text reveal">
+          <h2 id="canard-titre">Le canard laqué pékinois</h2>
+          <p class="duck__lead">Un demi canard à partager à deux, en trois services. Pensez à le commander en réservant votre table.</p>
+          <ol class="steps">
+            <li><b>Les crêpes.</b> Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</li>
+            <li><b>Le sauté.</b> Le reste du canard, sauté au gingembre et ciboulette, au basilic, au saté ou à la citronnelle, avec nouilles, riz cantonais ou riz rouge.</li>
+            <li><b>Le bouillon.</b> Un bol de bouillon de canard pour finir.</li>
+          </ol>
+          <p><a class="pill pill--red" href="{TEL}">Réserver le canard</a></p>
+        </div>
+      </div>
+      <div class="plates">
+        <article class="plateau reveal">
+          <img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async">
+          <div>
+            <h3>Les fondues, pour deux</h3>
+            <p>À partager, avec légumes et vermicelles.</p>
+            <ul class="plateau__list">
+              <li><span>S2 Royale aux fruits de mer</span><b>89 €</b></li>
+              <li><span>S3 Variée, mer et viandes</span><b>79 €</b></li>
+            </ul>
+          </div>
+        </article>
+        <article class="plateau reveal">
+          <img src="assets/img/plats/langouste.webp" alt="Deux queues de langouste" width="799" height="389" loading="lazy" decoding="async">
+          <div>
+            <h3>La queue de langouste</h3>
+            <p>Sautée au sel et poivre, ou au gingembre et à la ciboulette.</p>
+            <ul class="plateau__list">
+              <li><span>S4 Queue de langouste sautée</span><b>49 €</b></li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section dark" aria-labelledby="canard-titre">
+  <section class="section dark pavilion" aria-labelledby="maison-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="canard-titre">Le canard laqué pékinois, en trois services</h2><p class="rowhead__aside">75,00 € pour 2</p></div>
-      <div class="feature reveal">{wide('canard')}</div>
-      {split('S1. Réservation conseillée.', f'''<p class="big">Servi à l'origine à la cour impériale des Ming, le canard est tranché en fines lamelles pour allier chair tendre et peau croustillante.</p>
-        <ol class="services">
-          <li><span>Premier service</span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</li>
-          <li><span>Deuxième service</span>Le canard sauté à la sauce de votre choix (gingembre et ciboulette, basilic, saté ou citronnelle), avec nouilles aux légumes, riz cantonais ou riz rouge.</li>
-          <li><span>Troisième service</span>Le bouillon de canard.</li>
-        </ol>
-        <p><a class="pill pill--light" href="{TEL}">Réserver le canard</a></p>''')}
-      <div class="shots">{''.join(special_card(s) for s in DATA['specials'][1:])}</div>
+      <div class="pavilion__head reveal">
+        <h2 id="maison-titre">Sous le toit vert</h2>
+        <p>Le pavillon se repère de loin sur l'avenue, avec son toit de pagode, son auvent rouge et ses deux lions à l'entrée. Dedans, le bassin aux carpes koï.</p>
+      </div>
+      <ul class="cards">
+        <li class="card reveal"><h3>Terrasse</h3><p>Pour manger dehors aux beaux jours.</p></li>
+        <li class="card reveal"><h3>Salle climatisée</h3><p>Accessible aux personnes à mobilité réduite.</p></li>
+        <li class="card reveal"><h3>Paiement</h3><p>Carte bancaire, espèces et tickets restaurant.</p></li>
+        <li class="card reveal"><h3>Livraison</h3><p>Dès 30 € à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section light" aria-labelledby="menus-titre">
+  <section id="menus" class="section light" aria-labelledby="menus-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="menus-titre">Nos menus</h2><p class="rowhead__aside">Entrée, plat, accompagnement et dessert au choix</p></div>
+      <div class="rowhead"><h2 id="menus-titre">Deux menus complets</h2><p class="rowhead__aside">Une entrée, un plat, un accompagnement et un dessert, à choisir dans chaque liste</p></div>
       <div class="menus">{''.join(menu_block(m) for m in DATA['menus'])}</div>
     </div>
   </section>
 
-  <section class="section dark" aria-labelledby="maison-titre">
-    <div class="wrap">
-      <div class="rowhead"><h2 id="maison-titre">Un pavillon, un bassin de koï</h2></div>
-      {split('La maison.', f'''<p class="big">On nous reconnaît de loin, avenue du Maréchal de Lattre de Tassigny : un pavillon coiffé d'un toit de pagode vert, un auvent rouge et une terrasse bordée de balustres blancs, gardée par deux lions.</p>
-        <p>À l'intérieur, les carpes koï nagent dans leur bassin, les tables sont dressées de nappes blanches et la salle reste calme, pour un déjeuner rapide comme pour un dîner en famille.</p>''')}
-      <dl class="facts reveal">
-        <div><dt>Terrasse</dt><dd>aux beaux jours</dd></div>
-        <div><dt>Salle climatisée</dt><dd>accessible aux personnes à mobilité réduite</dd></div>
-        <div><dt>Paiement</dt><dd>CB, espèces, tickets restaurant</dd></div>
-        <div><dt>Livraison</dt><dd>dès 30 € dans quatre communes</dd></div>
-      </dl>
+  <section id="commander" class="order" aria-labelledby="commander-titre">
+    <div class="wrap order__inner">
+      <div class="order__head reveal">
+        <h2 id="commander-titre">Envie de manger chez vous ?</h2>
+        <a class="order__phone" href="{TEL}">{PHONE}</a>
+        <p>Un appel suffit, le midi comme le soir, du mardi au dimanche.</p>
+      </div>
+      <div class="order__ways">
+        <div class="reveal"><h3>À emporter</h3><p>Donnez les numéros des plats lus sur <a href="carte.html">la carte</a>, puis passez prendre votre commande au restaurant.</p></div>
+        <div class="reveal"><h3>En livraison</h3><p>À Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny, dès 30 € de commande.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="questions" class="section light" aria-labelledby="faq-titre">
-    <div class="wrap">
-      <div class="rowhead"><h2 id="faq-titre">Vos questions</h2></div>
-      {''.join(split(e(q), f'<p>{e(a)}</p>', 'split--faq') for q, a in FAQ)}
+    <div class="wrap faq">
+      <h2 id="faq-titre" class="faq__title">Vos questions</h2>
+      <div class="faq__list">{''.join(f'<details class="qa"><summary>{e(q)}<span class="qa__icon" aria-hidden="true"></span></summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
     </div>
   </section>
 
   <section id="infos" class="section dark" aria-labelledby="infos-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="infos-titre">Infos pratiques</h2><a class="textlink" href="{MAPS}" target="_blank" rel="noopener">Itinéraire</a></div>
-      <div class="infos">
-        <div class="infos__text">
-          {split('Horaires.', HOURS)}
-          {split('Réserver, commander.', f'<p><a class="phone" href="{TEL}">{PHONE}</a></p><p class="muted">Par téléphone, aux heures d\'ouverture.</p>')}
-          {split('Adresse.', f'<p>{ADDRESS}<br>{CITY}</p><p class="muted">Terrasse, accès PMR, à emporter, livraison.</p>')}
+      <div class="rowhead"><h2 id="infos-titre">Infos pratiques</h2></div>
+      <div class="info-cards">
+        <div class="info-card">
+          <h3>Horaires</h3>
+          {HOURS}
         </div>
-        <div class="map reveal" data-map data-src="{MAP_EMBED}">
-          <div class="map__consent">
-            <h3>Plan d'accès</h3>
-            <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
-            <p><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
-            <div class="map__actions">
-              <button class="pill pill--light" type="button" data-map-accept>Accepter et afficher le plan</button>
-              <a class="pill pill--ghost" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
-            </div>
+        <div class="info-card">
+          <h3>Réserver, commander</h3>
+          <p><a class="info-card__big" href="{TEL}">{PHONE}</a></p>
+          <p>Par téléphone, aux heures d'ouverture.</p>
+        </div>
+        <div class="info-card">
+          <h3>Adresse</h3>
+          <p class="info-card__big">2 avenue du Maréchal<br>de Lattre de Tassigny</p>
+          <p>{CITY}</p>
+          <p><a class="textlink" href="{MAPS}" target="_blank" rel="noopener">Itinéraire</a></p>
+        </div>
+      </div>
+      <div class="map" data-map data-src="{MAP_EMBED}">
+        <div class="map__consent">
+          <h3>Plan d'accès</h3>
+          <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
+          <p><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
+          <div class="map__actions">
+            <button class="pill pill--light" type="button" data-map-accept>Accepter et afficher le plan</button>
+            <a class="pill pill--ghost" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
           </div>
         </div>
       </div>
