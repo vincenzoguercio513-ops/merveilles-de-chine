@@ -200,17 +200,16 @@ p:last-child { margin-bottom: 0; }
 .intro__foot { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: clamp(2rem, 4vw, 3rem); }
 
 /* ---------- Accueil : canard et spécialités ---------- */
-.duck { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.duck__media { position: relative; }
-.duck__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px; }
-.duck__price { position: absolute; right: -.75rem; bottom: -1rem; display: grid; place-items: center; align-content: center; width: 112px; height: 112px; margin: 0; border-radius: 50%; background: var(--red); color: #fff4e4; font: 400 2rem/1 var(--f-title); transform: rotate(-8deg); box-shadow: 0 10px 24px rgba(90, 30, 15, .3); }
-.duck__price span { font: 700 .85rem/1 var(--f-body); margin-top: .25rem; }
-.duck__text h2 { font: 400 clamp(2.2rem, 4.6vw, 3.9rem)/1 var(--f-title); text-transform: uppercase; color: var(--brick); margin-bottom: 1rem; }
-.duck__lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; color: var(--ink); }
-.steps { list-style: none; margin: 1.5rem 0 2rem; padding: 0; counter-reset: s; }
-.steps li { padding: .9rem 0; border-top: 1px solid var(--line-light); }
-.steps li:last-child { border-bottom: 1px solid var(--line-light); }
-.steps b { color: var(--bronze); }
+.duck { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.duck__head { position: relative; padding-top: .5rem; }
+.duck__price { display: grid; place-items: center; align-content: center; width: 118px; height: 118px; margin: 0 0 1.5rem; border-radius: 50%; background: var(--red); color: #fff4e4; font: 400 2.1rem/1 var(--f-title); transform: rotate(-8deg); box-shadow: inset 0 0 0 3px rgba(255, 244, 228, .35), 0 10px 24px rgba(90, 30, 15, .25); }
+.duck__price span { font: 700 .85rem/1 var(--f-body); margin-top: .3rem; }
+.duck__head h2 { font: 400 clamp(2.4rem, 5.2vw, 4.6rem)/.95 var(--f-title); text-transform: uppercase; color: var(--brick); margin-bottom: 1.25rem; }
+.duck__lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; color: var(--ink); margin-bottom: 1.75rem; max-width: 34ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.75rem, 1.5vw, 1rem); }
+.steps li { display: grid; gap: .4rem; padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem); background: var(--paper-2); border-radius: 16px; border-left: 6px solid var(--red); }
+.steps b { font: 400 clamp(1.4rem, 2.2vw, 1.8rem)/1 var(--f-title); text-transform: uppercase; color: var(--bronze); }
+.steps span { font-size: 1.05rem; color: var(--ink); }
 .plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
 .plateau { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 1.5rem; align-items: center; padding: 1.5rem; background: var(--paper-2); border-radius: 16px; }
 .plateau img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; box-shadow: 0 10px 20px rgba(90, 56, 18, .25); }
@@ -219,7 +218,7 @@ p:last-child { margin-bottom: 0; }
 .plateau__list { list-style: none; margin: 0; padding: 0; }
 .plateau__list li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-top: 1px solid var(--line-light); font-weight: 700; }
 .plateau__list b { color: var(--red); white-space: nowrap; }
-@media (max-width: 900px) { .duck, .plates { grid-template-columns: 1fr; } .duck__price { right: .5rem; } }
+@media (max-width: 900px) { .duck, .plates { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .plateau { grid-template-columns: 1fr; } .plateau img { width: 110px; height: 110px; } }
 
 /* ---------- Accueil : le pavillon ---------- */

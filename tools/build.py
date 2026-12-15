@@ -284,17 +284,17 @@ def build_index():
   <section class="section light" aria-labelledby="canard-titre">
     <div class="wrap">
       <div class="duck">
-        <div class="duck__media reveal">{wide('canard')}<p class="duck__price">75 €<span>pour 2</span></p></div>
-        <div class="duck__text reveal">
+        <div class="duck__head reveal">
+          <p class="duck__price">75 €<span>pour 2</span></p>
           <h2 id="canard-titre">Le canard laqué pékinois</h2>
-          <p class="duck__lead">Un demi canard à partager à deux, en trois services. Pensez à le commander en réservant votre table.</p>
-          <ol class="steps">
-            <li><b>Les crêpes.</b> Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</li>
-            <li><b>Le sauté.</b> Le reste du canard, sauté au gingembre et ciboulette, au basilic, au saté ou à la citronnelle, avec nouilles, riz cantonais ou riz rouge.</li>
-            <li><b>Le bouillon.</b> Un bol de bouillon de canard pour finir.</li>
-          </ol>
+          <p class="duck__lead">Notre spécialité : un demi canard à partager à deux, servi en trois services. Pensez à le commander en réservant votre table.</p>
           <p><a class="pill pill--red" href="{TEL}">Réserver le canard</a></p>
         </div>
+        <ol class="steps reveal">
+          <li><b>Les crêpes</b><span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</span></li>
+          <li><b>Le sauté</b><span>Le reste du canard, sauté au gingembre et ciboulette, au basilic, au saté ou à la citronnelle, avec nouilles, riz cantonais ou riz rouge.</span></li>
+          <li><b>Le bouillon</b><span>Un bol de bouillon de canard pour finir.</span></li>
+        </ol>
       </div>
       <div class="plates">
         <article class="plateau reveal">
