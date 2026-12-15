@@ -281,7 +281,7 @@ p:last-child { margin-bottom: 0; }
 .info-card .hours td { font-weight: 700; }
 .info-card :focus-visible { outline-color: var(--red); }
 #infos .map { min-height: 420px; }
-@media (max-width: 900px) { .info-cards { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .info-cards { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- La maison ---------- */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; margin: 0; border-top: 1px solid var(--line-dark); }
@@ -401,3 +401,4 @@ p:last-child { margin-bottom: 0; }
 .shots--two .shot__media img { aspect-ratio: 16 / 9; }
 @media (max-width: 520px) { .tile__meta { flex-direction: column; gap: .15rem; font-size: .92rem; } }
 .info-card .hours th, .info-card .hours td { white-space: nowrap; padding-right: .9rem; }
+@media (max-width: 420px) { .info-card .hours th { white-space: normal; } .info-card .hours { font-size: 1rem; } }
