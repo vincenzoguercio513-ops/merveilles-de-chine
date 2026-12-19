@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte et prix | Les Merveilles de Chine, Villecresnes</title>
 <meta name="description" content="La carte des Merveilles de Chine à Villecresnes : 138 plats avec leurs prix, canard laqué, fondues, pad thaï, plaques chauffantes et menus à 30 et 33 €.">
-<meta name="theme-color" content="#1f5a48">
+<meta name="theme-color" content="#111110">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://merveilles-de-chine.onrender.com/carte.html">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lilitaone-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/youngserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -26,7 +26,7 @@
 <body class="page-carte">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="header">
-  <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil"><span class="seal" aria-hidden="true">龍</span><span>Les Merveilles de Chine</span></a>
+  <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil"><span class="seal" aria-hidden="true">龍</span><span>Les Merveilles<br>de Chine</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
   <nav id="nav" class="nav" aria-label="Navigation principale">
     <a href="index.html">Accueil</a>
@@ -36,21 +36,21 @@
     <a href="index.html#infos">Infos</a>
     <a class="nav__call" href="tel:+33145695161">Appeler, 01 45 69 51 61</a>
   </nav>
-  <a class="pill pill--light header__call" href="tel:+33145695161">Réserver</a>
+  <a class="header__call" href="tel:+33145695161">Réserver<span>01 45 69 51 61</span></a>
 </header>
 
 <main id="main">
-  <section class="carte-hero dark" aria-labelledby="carte-titre">
-    <h1 id="carte-titre" class="carte-hero__title"><span class="wordmark">la carte</span> <span class="hero__small hero__small--end">du restaurant chinois Les Merveilles de Chine</span></h1>
-    <div class="wrap carte-hero__foot">
-      <p>138 plats, quatre spécialités<br>et deux menus. Prix nets.</p>
-      <p>Pour commander, notez le numéro en rouge<br>et appelez le <a href="tel:+33145695161">01 45 69 51 61</a>.</p>
+  <section class="carte-hero" aria-labelledby="carte-titre">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true" lang="zh">菜单</span>
+      <h1 id="carte-titre">La carte</h1>
+      <p class="carte-hero__lead">138 plats, quatre spécialités et deux menus. Prix nets. Pour commander, notez le numéro en rouge et appelez le <a href="tel:+33145695161">01 45 69 51 61</a>.</p>
     </div>
   </section>
 
   <nav class="carte-nav" aria-label="Rubriques de la carte">
     <div class="wrap carte-nav__inner">
-      <div class="tabs"><a href="#specialites">Spécialités</a><a href="#menus">Menus</a><a href="#vapeurs">Vapeurs</a><a href="#soupes">Soupes et potages</a><a href="#entrees">Hors d&#x27;œuvres</a><a href="#suggestions">Nos suggestions</a><a href="#viandes">Viandes</a><a href="#volailles">Volailles</a><a href="#mer">Fruits de mer</a><a href="#accompagnements">Accompagnements</a></div>
+      <div class="tabs"><a href="#specialites">Spécialités<span>4</span></a><a href="#menus">Menus<span>2</span></a><a href="#vapeurs">Vapeurs<span>7</span></a><a href="#soupes">Soupes et potages<span>10</span></a><a href="#entrees">Hors d&#x27;œuvres<span>24</span></a><a href="#suggestions">Nos suggestions<span>15</span></a><a href="#viandes">Viandes<span>17</span></a><a href="#volailles">Volailles<span>18</span></a><a href="#mer">Fruits de mer<span>30</span></a><a href="#accompagnements">Accompagnements<span>17</span></a></div>
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <label class="sr-only" for="search">Rechercher un plat ou un numéro</label>
@@ -59,7 +59,7 @@
     </div>
   </nav>
 
-  <div class="carte-body light">
+  <div class="carte-body">
     <div class="wrap">
       <p class="legend"><span><svg class="chili" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.6 3.2c.5-.6 1.4-.4 1.6.3.2.6.7 1.1 1.3 1.3 1.6.6 2.6 2.4 2.1 4.2-1.6 6.3-7.6 11.4-14.7 11.9-1.6.1-2.6-1.7-1.6-3 1-1.2 2.6-1.6 4-2.4 2.6-1.4 4.2-4 4.6-6.9.1-.9.7-1.6 1.6-1.9.4-.1.8-.4 1-.8.3-.9.1-1.8.1-2.7z"/></svg> Épicé</span><span>« Sur plaque chauffante » : servi grésillant à table.</span><span id="search-status" role="status" aria-live="polite"></span></p>
     </div>
@@ -186,11 +186,11 @@
       <span><a href="confidentialite.html">Confidentialité</a><button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
     </div>
   </div>
-  <p class="wordmark wordmark--foot" aria-hidden="true">merveilles</p>
+  <p class="footer__mark" aria-hidden="true" lang="zh">龍</p>
 </footer>
 <div class="mobile-bar">
-  <a class="pill pill--light" href="carte.html">La carte</a>
-  <a class="pill pill--red" href="tel:+33145695161">Appeler</a>
+  <a class="btn btn--line" href="carte.html">La carte</a>
+  <a class="btn btn--red" href="tel:+33145695161">Appeler</a>
 </div>
 <script src="assets/js/main.js" defer></script>
 </body>

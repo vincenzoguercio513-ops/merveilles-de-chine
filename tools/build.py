@@ -118,7 +118,7 @@ def head(title, desc, path, schema=None, image="assets/img/koi-1920.webp", robot
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#1f5a48">
+<meta name="theme-color" content="#111110">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{SITE}/{path}">
 <meta property="og:type" content="website">
@@ -130,7 +130,7 @@ def head(title, desc, path, schema=None, image="assets/img/koi-1920.webp", robot
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lilitaone-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/youngserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -146,7 +146,7 @@ def header(active):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     return f"""<header class="header">
-  <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil">{SEAL}<span>Les Merveilles de Chine</span></a>
+  <a class="brand" href="index.html" aria-label="Les Merveilles de Chine, accueil">{SEAL}<span>Les Merveilles<br>de Chine</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{BURGER}</button>
   <nav id="nav" class="nav" aria-label="Navigation principale">
     {link('Accueil', 'index.html', 'home')}
@@ -156,7 +156,7 @@ def header(active):
     <a href="{home}#infos">Infos</a>
     <a class="nav__call" href="{TEL}">Appeler, {PHONE}</a>
   </nav>
-  <a class="pill pill--light header__call" href="{TEL}">Réserver</a>
+  <a class="header__call" href="{TEL}">Réserver<span>{PHONE}</span></a>
 </header>
 """
 
@@ -192,16 +192,22 @@ def footer():
       <span><a href="confidentialite.html">Confidentialité</a><button class="link-btn" type="button" data-consent-reset>Gérer les cookies</button></span>
     </div>
   </div>
-  <p class="wordmark wordmark--foot" aria-hidden="true">merveilles</p>
+  <p class="footer__mark" aria-hidden="true" lang="zh">龍</p>
 </footer>
 <div class="mobile-bar">
-  <a class="pill pill--light" href="carte.html">La carte</a>
-  <a class="pill pill--red" href="{TEL}">Appeler</a>
+  <a class="btn btn--line" href="carte.html">La carte</a>
+  <a class="btn btn--red" href="{TEL}">Appeler</a>
 </div>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
 """
+
+
+def sechead(kanji, hid, title, sub=""):
+    """Titre de section centré, avec idéogrammes en filigrane."""
+    p = f'<p>{e(sub)}</p>' if sub else ""
+    return f'<div class="sechead reveal"><span class="ghost" aria-hidden="true" lang="zh">{kanji}</span><h2 id="{hid}">{e(title)}</h2>{p}</div>'
 
 
 def split(label, body, cls=""):
@@ -240,6 +246,7 @@ HOURS = """<table class="hours">
 # ------------------------------------------------------------------ accueil
 def build_index():
     featured = ["V7", "17", "1C", "N4B", "50", "23", "33", "F1"]
+    short = {"V7": "Vapeurs", "17": "Raviolis", "1C": "Potage coco", "N4B": "Pad thaï", "50": "Canard", "23": "Travers", "33": "Bœuf tigre", "F1": "Crevettes"}
     tiles = []
     for code in featured:
         c, name, en, price, *o = ITEMS[code]
@@ -247,7 +254,7 @@ def build_index():
   <div class="tile__media">{plate(o[0]['photo'], name)}</div>
   <p class="tile__meta"><span><b>{c}</b> {e(name)}</span><span>{price} €</span></p>
 </a>""")
-    strip = "".join(f'<a href="carte.html#{s["id"]}">{e(s["title"])}</a>' for s in DATA["sections"])
+    strip = "".join(f'<a href="carte.html#{s["id"]}">{e(s["title"])}<span>{len(s["items"])}</span></a>' for s in DATA["sections"])
     s1 = DATA["specials"][0]
 
     html = head(
@@ -257,38 +264,48 @@ def build_index():
     ) + header("home") + f"""
 <main id="main">
   <section class="hero" aria-labelledby="titre">
-    <img class="hero__bg" src="assets/img/koi-1920.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="100vw" alt="Carpes koï orange, blanches et dorées dans le bassin du restaurant Les Merveilles de Chine" width="1920" height="1280" fetchpriority="high">
-    <h1 id="titre" class="hero__title"><span class="hero__small">Les</span> <span class="wordmark wordmark--glass">merveilles</span> <span class="hero__small hero__small--end">de Chine</span></h1>
-    <div class="hero__foot">
-      <p>Cuisine chinoise et thaïe,<br>à Villecresnes.</p>
-      <p>Sur place, à emporter<br>et en livraison.</p>
+    <div class="hero__text">
+      <h1 id="titre" class="hero__title">Les Merveilles de Chine</h1>
+      <p class="hero__lead">Bouchées vapeur, plats servis grésillants sur plaque chauffante, fruits de mer et canard laqué pékinois. Cuisine chinoise et thaïe à Villecresnes, sur place, à emporter ou en livraison.</p>
       <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span class="status__text">Ouvert du mardi au dimanche</span></p>
       <div class="hero__cta">
-        <a class="pill pill--light" href="carte.html">Voir la carte</a>
-        <a class="pill pill--ghost" href="{TEL}">{PHONE}</a>
+        <a class="btn btn--red" href="{TEL}">Réserver une table</a>
+        <a class="btn btn--line" href="carte.html">Voir la carte</a>
+      </div>
+    </div>
+    <div class="cols">
+      <a class="col col--koi" href="#maison-titre"><img src="assets/img/koi-960.webp" srcset="assets/img/koi-960.webp 960w, assets/img/koi-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 40vw" alt="Carpes koï orange, blanches et dorées dans le bassin du restaurant" width="960" height="640" fetchpriority="high"><span class="col__label">Le bassin<br>aux koï</span><span class="btn btn--red btn--sm col__btn">Découvrir</span></a>
+      <a class="col" href="carte.html#viandes">{plate('23', 'Travers de porc façon King Do', lazy=False)}<span class="col__label">Viandes</span><span class="btn btn--red btn--sm col__btn">La carte</span></a>
+      <a class="col" href="carte.html#suggestions">{plate('n4b', 'Pad thaï au bœuf', lazy=False)}<span class="col__label">Suggestions</span><span class="btn btn--red btn--sm col__btn">La carte</span></a>
+      <a class="col" href="carte.html#mer">{plate('f1', 'Crevettes au sel et poivre', lazy=False)}<span class="col__label">Fruits de mer</span><span class="btn btn--red btn--sm col__btn">La carte</span></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plats-titre">
+    <div class="wrap">
+      {sechead('人气菜', 'plats-titre', "Les plats qu'on commande le plus")}
+      <div class="wheel" data-wheel>
+        <div class="wheel__ring">
+          <div class="wheel__plate">{''.join(f'<img src="assets/img/plats/{ITEMS[c][4]["photo"]}.webp" alt="{e(ITEMS[c][1])}" width="408" height="408" loading="lazy" decoding="async" data-i="{n}"{"" if n == 0 else " hidden"}>' for n, c in enumerate(featured))}</div>
+          <ul class="wheel__names" role="tablist" aria-label="Plats">{''.join(f'<li style="--a:{n * 45}deg"><button type="button" role="tab" data-i="{n}" aria-selected="{"true" if n == 0 else "false"}">{e(short[c])}</button></li>' for n, c in enumerate(featured))}</ul>
+        </div>
+        <div class="wheel__info" aria-live="polite">{''.join(f'<div class="wheel__item" data-i="{n}"{"" if n == 0 else " hidden"}><p class="wheel__code">{c}</p><h3>{e(ITEMS[c][1])}</h3><p class="wheel__en" lang="en">{e(ITEMS[c][2])}</p><p class="wheel__price">{ITEMS[c][3]} €</p><a class="btn btn--red" href="carte.html#{c}">Voir sur la carte</a></div>' for n, c in enumerate(featured))}</div>
       </div>
     </div>
   </section>
 
-  <section class="section dark" aria-labelledby="plats-titre">
-    <div class="wrap">
-      <div class="rowhead"><h2 id="plats-titre">Les plats qu'on commande le plus</h2><a class="textlink" href="carte.html">Toute la carte</a></div>
-      <div class="tiles">{''.join(tiles)}</div>
-    </div>
-  </section>
-
-  <nav class="strip light" aria-label="Rubriques de la carte">
-    <div class="wrap strip__inner">{strip}</div>
+  <nav class="chips-band" aria-label="Rubriques de la carte">
+    <div class="wrap chips">{strip}</div>
   </nav>
 
-  <section class="section light" aria-labelledby="canard-titre">
+  <section class="section" aria-labelledby="canard-titre">
     <div class="wrap">
+      {sechead('北京烤鸭', 'canard-titre', 'Le canard laqué pékinois')}
       <div class="duck">
         <div class="duck__head reveal">
           <p class="duck__price">75 €<span>pour 2</span></p>
-          <h2 id="canard-titre">Le canard laqué pékinois</h2>
           <p class="duck__lead">Notre spécialité : un demi canard à partager à deux, servi en trois services. Pensez à le commander en réservant votre table.</p>
-          <p><a class="pill pill--red" href="{TEL}">Réserver le canard</a></p>
+          <p><a class="btn btn--red" href="{TEL}">Réserver le canard</a></p>
         </div>
         <ol class="steps reveal">
           <li><b>Les crêpes</b><span>Le canard tranché, roulé dans une crêpe de blé avec sauce barbecue, poireau, concombre et carotte.</span></li>
@@ -296,50 +313,49 @@ def build_index():
           <li><b>Le bouillon</b><span>Un bol de bouillon de canard pour finir.</span></li>
         </ol>
       </div>
-      <div class="plates">
-        <article class="plateau reveal">
-          <img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async">
-          <div>
-            <h3>Les fondues, pour deux</h3>
-            <p>À partager, avec légumes et vermicelles.</p>
-            <ul class="plateau__list">
-              <li><span>S2 Royale aux fruits de mer</span><b>89 €</b></li>
-              <li><span>S3 Variée, mer et viandes</span><b>79 €</b></li>
-            </ul>
-          </div>
+      <div class="dishes">
+        <article class="dish reveal">
+          <div class="dish__media"><img src="assets/img/plats/fondue.webp" alt="Légumes, champignons et fruits de mer de la fondue" width="784" height="262" loading="lazy" decoding="async"></div>
+          <p class="tag">Pour deux</p>
+          <h3>Les fondues</h3>
+          <p>À partager, avec légumes et vermicelles.</p>
+          <ul class="dish__list"><li><span>S2 Royale aux fruits de mer</span><b>89 €</b></li><li><span>S3 Variée, mer et viandes</span><b>79 €</b></li></ul>
         </article>
-        <article class="plateau reveal">
-          <img src="assets/img/plats/langouste.webp" alt="Deux queues de langouste" width="799" height="389" loading="lazy" decoding="async">
-          <div>
-            <h3>La queue de langouste</h3>
-            <p>Sautée au sel et poivre, ou au gingembre et à la ciboulette.</p>
-            <ul class="plateau__list">
-              <li><span>S4 Queue de langouste sautée</span><b>49 €</b></li>
-            </ul>
-          </div>
+        <article class="dish reveal">
+          <div class="dish__media"><img src="assets/img/plats/langouste.webp" alt="Deux queues de langouste" width="799" height="389" loading="lazy" decoding="async"></div>
+          <p class="tag">Sur réservation</p>
+          <h3>La queue de langouste</h3>
+          <p>Sautée au sel et poivre, ou au gingembre et à la ciboulette.</p>
+          <ul class="dish__list"><li><span>S4 Queue de langouste sautée</span><b>49 €</b></li></ul>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section dark pavilion" aria-labelledby="maison-titre">
-    <div class="wrap">
-      <div class="pavilion__head reveal">
-        <h2 id="maison-titre">Sous le toit vert</h2>
-        <p>Le pavillon se repère de loin sur l'avenue, avec son toit de pagode, son auvent rouge et ses deux lions à l'entrée. Dedans, le bassin aux carpes koï.</p>
-      </div>
-      <ul class="cards">
-        <li class="card reveal"><h3>Terrasse</h3><p>Pour manger dehors aux beaux jours.</p></li>
-        <li class="card reveal"><h3>Salle climatisée</h3><p>Accessible aux personnes à mobilité réduite.</p></li>
-        <li class="card reveal"><h3>Paiement</h3><p>Carte bancaire, espèces et tickets restaurant.</p></li>
-        <li class="card reveal"><h3>Livraison</h3><p>Dès 30 € à Villecresnes, Mandres-les-Roses, Marolles-en-Brie et Santeny.</p></li>
+  <section class="section collage" aria-labelledby="maison-titre">
+    <div class="collage__pics" aria-hidden="true">
+      <img class="p1" src="assets/img/koi-960.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
+      <img class="p2" src="assets/img/plats/17.webp" alt="" width="408" height="408" loading="lazy" decoding="async">
+      <img class="p3" src="assets/img/plats/v7.webp" alt="" width="408" height="408" loading="lazy" decoding="async">
+      <img class="p4" src="assets/img/plats/shumai.webp" alt="" width="759" height="285" loading="lazy" decoding="async">
+      <img class="p5" src="assets/img/plats/33.webp" alt="" width="408" height="408" loading="lazy" decoding="async">
+    </div>
+    <div class="wrap collage__text reveal">
+      <span class="ghost" aria-hidden="true" lang="zh">锦鲤</span>
+      <h2 id="maison-titre">Un pavillon au toit vert, au bord d'un bassin de carpes koï</h2>
+      <p>Le pavillon se repère de loin sur l'avenue, avec son toit de pagode, son auvent rouge et ses deux lions à l'entrée.</p>
+      <ul class="facts">
+        <li><b>Terrasse</b> aux beaux jours</li>
+        <li><b>Salle climatisée</b> et accessible</li>
+        <li><b>Paiement</b> CB, espèces, tickets restaurant</li>
+        <li><b>Livraison</b> dès 30 €</li>
       </ul>
     </div>
   </section>
 
-  <section id="menus" class="section light" aria-labelledby="menus-titre">
+  <section id="menus" class="section" aria-labelledby="menus-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="menus-titre">Deux menus complets</h2><p class="rowhead__aside">Une entrée, un plat, un accompagnement et un dessert, à choisir dans chaque liste</p></div>
+      {sechead('套餐', 'menus-titre', 'Deux menus complets', "Une entrée, un plat, un accompagnement et un dessert, à choisir dans chaque liste.")}
       <div class="menus">{''.join(menu_block(m) for m in DATA['menus'])}</div>
     </div>
   </section>
@@ -347,6 +363,7 @@ def build_index():
   <section id="commander" class="order" aria-labelledby="commander-titre">
     <div class="wrap order__inner">
       <div class="order__head reveal">
+        <span class="ghost ghost--light" aria-hidden="true" lang="zh">外卖</span>
         <h2 id="commander-titre">Envie de manger chez vous ?</h2>
         <a class="order__phone" href="{TEL}">{PHONE}</a>
         <p>Un appel suffit, le midi comme le soir, du mardi au dimanche.</p>
@@ -358,16 +375,16 @@ def build_index():
     </div>
   </section>
 
-  <section id="questions" class="section light" aria-labelledby="faq-titre">
+  <section id="questions" class="section" aria-labelledby="faq-titre">
     <div class="wrap faq">
-      <h2 id="faq-titre" class="faq__title">Vos questions</h2>
+      {sechead('问答', 'faq-titre', 'Vos questions')}
       <div class="faq__list">{''.join(f'<details class="qa"><summary>{e(q)}<span class="qa__icon" aria-hidden="true"></span></summary><p>{e(a)}</p></details>' for q, a in FAQ)}</div>
     </div>
   </section>
 
-  <section id="infos" class="section dark" aria-labelledby="infos-titre">
+  <section id="infos" class="section section--panel" aria-labelledby="infos-titre">
     <div class="wrap">
-      <div class="rowhead"><h2 id="infos-titre">Infos pratiques</h2></div>
+      {sechead('地址', 'infos-titre', 'Infos pratiques')}
       <div class="info-cards">
         <div class="info-card">
           <h3>Horaires</h3>
@@ -375,7 +392,7 @@ def build_index():
         </div>
         <div class="info-card">
           <h3>Réserver, commander</h3>
-          <p><a class="info-card__big" href="{TEL}">{PHONE}</a></p>
+          <p><a class="info-card__phone" href="{TEL}">{PHONE}</a></p>
           <p>Par téléphone, aux heures d'ouverture.</p>
         </div>
         <div class="info-card">
@@ -391,8 +408,8 @@ def build_index():
           <p>Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive des données de navigation, comme votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
           <p><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
           <div class="map__actions">
-            <button class="pill pill--light" type="button" data-map-accept>Accepter et afficher le plan</button>
-            <a class="pill pill--ghost" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+            <button class="btn btn--red" type="button" data-map-accept>Accepter et afficher le plan</button>
+            <a class="btn btn--line" href="{MAPS}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
           </div>
         </div>
       </div>
@@ -413,7 +430,7 @@ def row(item):
 
 
 def build_carte():
-    tabs = '<a href="#specialites">Spécialités</a><a href="#menus">Menus</a>' + "".join(f'<a href="#{s["id"]}">{e(s["title"])}</a>' for s in DATA["sections"])
+    tabs = f'<a href="#specialites">Spécialités<span>{len(DATA["specials"])}</span></a><a href="#menus">Menus<span>{len(DATA["menus"])}</span></a>' + "".join(f'<a href="#{s["id"]}">{e(s["title"])}<span>{len(s["items"])}</span></a>' for s in DATA["sections"])
     sections = []
     for s in DATA["sections"]:
         photos = [i for i in s["items"] if len(i) > 4 and i[4].get("photo")]
@@ -432,11 +449,11 @@ def build_carte():
         "carte.html", schema=restaurant_schema(full_menu=True), image="assets/img/plats/canard.webp", page="page-carte",
     ) + header("carte") + f"""
 <main id="main">
-  <section class="carte-hero dark" aria-labelledby="carte-titre">
-    <h1 id="carte-titre" class="carte-hero__title"><span class="wordmark">la carte</span> <span class="hero__small hero__small--end">du restaurant chinois Les Merveilles de Chine</span></h1>
-    <div class="wrap carte-hero__foot">
-      <p>{COUNT} plats, quatre spécialités<br>et deux menus. Prix nets.</p>
-      <p>Pour commander, notez le numéro en rouge<br>et appelez le <a href="{TEL}">{PHONE}</a>.</p>
+  <section class="carte-hero" aria-labelledby="carte-titre">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true" lang="zh">菜单</span>
+      <h1 id="carte-titre">La carte</h1>
+      <p class="carte-hero__lead">{COUNT} plats, quatre spécialités et deux menus. Prix nets. Pour commander, notez le numéro en rouge et appelez le <a href="{TEL}">{PHONE}</a>.</p>
     </div>
   </section>
 
@@ -451,7 +468,7 @@ def build_carte():
     </div>
   </nav>
 
-  <div class="carte-body light">
+  <div class="carte-body">
     <div class="wrap">
       <p class="legend"><span>{CHILI} Épicé</span><span>« Sur plaque chauffante » : servi grésillant à table.</span><span id="search-status" role="status" aria-live="polite"></span></p>
     </div>
@@ -486,7 +503,7 @@ def build_carte():
 def build_privacy():
     html = head("Confidentialité | Les Merveilles de Chine", "Cookies, données personnelles et Google Maps sur le site des Merveilles de Chine.",
                 "confidentialite.html", robots="noindex, follow", page="page-plain") + header("privacy") + """
-<main id="main" class="section light plain">
+<main id="main" class="section plain">
   <div class="wrap">
     <h1>Confidentialité</h1>
     """ + split("Cookies.", "<p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères et les images sont hébergées sur le site lui-même.</p>") + """
@@ -502,11 +519,12 @@ def build_privacy():
 def build_404():
     html = head("Page introuvable | Les Merveilles de Chine", "Cette page n'existe pas. Retrouvez la carte et les infos du restaurant.", "404.html",
                 robots="noindex", page="page-plain") + header("404") + """
-<main id="main" class="section dark notfound">
+<main id="main" class="section notfound">
   <div class="wrap">
-    <h1><span class="wordmark">introuvable</span></h1>
+    <span class="ghost" aria-hidden="true" lang="zh">迷路</span>
+    <h1>Page introuvable</h1>
     """ + split("Erreur 404.", """<p class="big">Cette page n'existe pas ou a changé d'adresse.</p>
-      <p><a class="pill pill--light" href="carte.html">Voir la carte</a> <a class="pill pill--ghost" href="index.html">Accueil</a></p>""") + """
+      <p><a class="btn btn--red" href="carte.html">Voir la carte</a> <a class="btn btn--line" href="index.html">Accueil</a></p>""") + """
   </div>
 </main>
 """ + footer()

@@ -25,6 +25,31 @@
     burger && burger.addEventListener('click', solid);
   }
 
+  /* Roue des plats : un clic sur un nom affiche le plat ; défilement automatique sauf si le visiteur interagit */
+  $$('[data-wheel]').forEach((wheel) => {
+    const tabs = $$('.wheel__names button', wheel);
+    const imgs = $$('.wheel__plate img', wheel);
+    const items = $$('.wheel__item', wheel);
+    let cur = 0, timer = null;
+    const show = (i) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, n) => t.setAttribute('aria-selected', String(n === cur)));
+      imgs.forEach((im, n) => { im.hidden = n !== cur; });
+      items.forEach((it, n) => { it.hidden = n !== cur; });
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    tabs.forEach((t, n) => t.addEventListener('click', () => { stop(); show(n); }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      let touched = false;
+      wheel.addEventListener('pointerdown', () => { touched = true; stop(); });
+      wheel.addEventListener('focusin', () => { touched = true; stop(); });
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting && !touched && !timer) timer = setInterval(() => show(cur + 1), 4500);
+        else if (!en.isIntersecting) stop();
+      }, { threshold: 0.4 }).observe(wheel);
+    }
+  });
+
   /* Apparition douce */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
