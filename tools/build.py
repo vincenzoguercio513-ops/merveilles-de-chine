@@ -6,11 +6,17 @@ Pages produites : index.html, carte.html, confidentialite.html, 404.html,
 plus robots.txt, sitemap.xml et llms.txt.
 """
 import datetime
+import hashlib
 import json
 from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def ver(rel):
+    """Empreinte du fichier, ajoutée à l'URL pour que chaque mise à jour soit rechargée tout de suite."""
+    return rel + "?v=" + hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
 DATA = json.loads((ROOT / "data/menu.json").read_text(encoding="utf-8"))
 SITE = "https://merveilles-de-chine.onrender.com"
 
@@ -132,8 +138,8 @@ def head(title, desc, path, schema=None, image="assets/img/koi-1920.webp", robot
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/youngserif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="{ver('assets/css/fonts.css')}">
+<link rel="stylesheet" href="{ver('assets/css/styles.css')}">
 {ld}</head>
 <body class="{page}">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -198,7 +204,7 @@ def footer():
   <a class="btn btn--line" href="carte.html">La carte</a>
   <a class="btn btn--red" href="{TEL}">Appeler</a>
 </div>
-<script src="assets/js/main.js" defer></script>
+<script src="{ver('assets/js/main.js')}" defer></script>
 </body>
 </html>
 """

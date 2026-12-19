@@ -286,7 +286,7 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- Barre d'action mobile ---------- */
 .mobile-bar { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .mobile-bar { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(17, 17, 16, .97); border-top: 1px solid var(--line-strong); }
   body { padding-bottom: 74px; }
 }
@@ -403,3 +403,10 @@ p:last-child { margin-bottom: 0; }
   .wheel__names, .wheel__names button, .wheel__plate { animation: none; }
   .collage__pics img, .dish__media img { translate: none; }
 }
+
+/* Numéros de téléphone : écriture standard, lisible partout */
+.order__phone, .info-card__phone, .header__call span, .nav__call, .carte-hero__lead a {
+  font-family: Arial, Helvetica, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700; letter-spacing: .01em; font-variant-numeric: lining-nums;
+}
+.order__phone, .info-card__phone { font-size: 1.2rem; line-height: 1.4; }
