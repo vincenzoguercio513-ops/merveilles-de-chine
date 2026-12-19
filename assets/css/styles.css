@@ -220,8 +220,8 @@ p:last-child { margin-bottom: 0; }
 .order__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .ghost--light { color: rgba(255, 255, 255, .2); margin-bottom: -.35em; }
 .order h2 { position: relative; font-size: clamp(2.2rem, 4.6vw, 3.9rem); margin-bottom: 1.25rem; }
-.order__phone { display: inline-block; font: 400 clamp(2.4rem, 5.8vw, 5rem)/1 var(--f-title); color: #fff; text-decoration: none; margin-bottom: 1rem; border-bottom: 2px solid rgba(255, 255, 255, .5); }
-.order__phone:hover { border-color: #fff; }
+.order__phone { display: inline-block; font: 700 1.2rem/1.4 var(--f-body); color: #fff; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 1rem; }
+.order__phone:hover { text-decoration-thickness: 2px; }
 .order__head p { font-size: 1.15rem; margin: 0; }
 .order__ways { display: grid; gap: 1rem; }
 .order__ways > div { padding: 1.4rem 1.5rem; background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .25); }
@@ -253,7 +253,7 @@ p:last-child { margin-bottom: 0; }
 .info-card h3 { font-size: 1.6rem; color: var(--gold); margin-bottom: 1rem; }
 .info-card p { font-size: 1.05rem; margin-bottom: .5rem; }
 .info-card__big { font: 700 clamp(1.25rem, 1.9vw, 1.5rem)/1.3 var(--f-body); }
-.info-card__phone { font: 400 clamp(2rem, 3.1vw, 2.6rem)/1 var(--f-title); color: var(--text); text-decoration: none; border-bottom: 2px solid var(--red); }
+.info-card__phone { font: 700 1.2rem/1.4 var(--f-body); color: var(--text); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 .info-card__phone:hover { color: var(--gold); }
 .hours { border-collapse: collapse; font-size: 1.08rem; }
 .hours th, .hours td { text-align: left; padding: .2rem .9rem .5rem 0; vertical-align: top; white-space: nowrap; }
