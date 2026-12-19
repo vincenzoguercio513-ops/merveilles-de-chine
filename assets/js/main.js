@@ -38,17 +38,39 @@
       items.forEach((it, n) => { it.hidden = n !== cur; });
     };
     const stop = () => { clearInterval(timer); timer = null; };
-    tabs.forEach((t, n) => t.addEventListener('click', () => { stop(); show(n); }));
+    tabs.forEach((t, n) => t.addEventListener('click', () => show(n)));
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      let touched = false;
-      wheel.addEventListener('pointerdown', () => { touched = true; stop(); });
-      wheel.addEventListener('focusin', () => { touched = true; stop(); });
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting && !touched && !timer) timer = setInterval(() => show(cur + 1), 4500);
-        else if (!en.isIntersecting) stop();
-      }, { threshold: 0.4 }).observe(wheel);
+      let visible = false, hover = false;
+      const ring = $('.wheel__ring', wheel) || wheel;
+      const sync = () => {
+        if (visible && !hover) { if (!timer) timer = setInterval(() => show(cur + 1), 3500); }
+        else stop();
+      };
+      ring.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') { hover = true; sync(); } });
+      ring.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { hover = false; sync(); } });
+      ring.addEventListener('focusin', () => { hover = true; sync(); });
+      ring.addEventListener('focusout', () => { hover = false; sync(); });
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }, { threshold: 0.3 }).observe(wheel);
     }
   });
+
+  /* Photos qui bougent au défilement */
+  const movers = [...$$('.collage'), ...$$('.dish__media')];
+  if (movers.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      movers.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const t = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2) * -1));
+        el.style.setProperty(el.classList.contains('collage') ? '--t' : '--py', t.toFixed(3));
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update(); addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  }
 
   /* Apparition douce */
   const reveals = $$('.reveal');

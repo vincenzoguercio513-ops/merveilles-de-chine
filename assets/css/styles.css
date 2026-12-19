@@ -378,3 +378,28 @@ p:last-child { margin-bottom: 0; }
   body { background: #fff; color: #000; padding: 0; }
 }
 [hidden] { display: none !important; }
+
+/* Roue : les plats tournent en continu, tout s'arrête au survol */
+.wheel__names { position: absolute; inset: 0; animation: spin 48s linear infinite; }
+.wheel__names button { animation: spin 48s linear infinite reverse; }
+.wheel__plate { animation: spin 90s linear infinite; }
+.wheel__ring:hover .wheel__names, .wheel__ring:hover .wheel__names button, .wheel__ring:hover .wheel__plate,
+.wheel__ring:focus-within .wheel__names, .wheel__ring:focus-within .wheel__names button, .wheel__ring:focus-within .wheel__plate { animation-play-state: paused; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Photos qui s'écartent au défilement (--t va de -1 à 1, piloté par main.js) */
+.collage { --t: 0; }
+.collage .p1 { --dx: -1; --dy: -.8; }
+.collage .p2 { --dx: -.9; --dy: 1; }
+.collage .p3 { --dx: 1; --dy: -.9; }
+.collage .p4 { --dx: 1; --dy: .8; }
+.collage .p5 { --dx: -.2; --dy: -1; }
+.collage__pics img { translate: calc(var(--dx) * var(--t) * 90px) calc(var(--dy) * var(--t) * 70px); will-change: translate; }
+.dish__media img { scale: 1.14; translate: 0 calc(var(--py, 0) * 6%); }
+@media (max-width: 900px) {
+  .collage__pics img { translate: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel__names, .wheel__names button, .wheel__plate { animation: none; }
+  .collage__pics img, .dish__media img { translate: none; }
+}
